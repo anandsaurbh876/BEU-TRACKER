@@ -1,1362 +1,1456 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>BEU 5th Sem EE — GEC Madhubani Tracker</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="theme-color" content="#1A73E8" />
+<title>BEU 5th Sem EE — Attendance & Syllabus Tracker</title>
 <style>
   :root {
-    --md-sys-color-primary: #3B5BA9;
-    --md-sys-color-on-primary: #FFFFFF;
-    --md-sys-color-primary-container: #DAE2FF;
-    --md-sys-color-on-primary-container: #001848;
-    --md-sys-color-secondary: #565E71;
-    --md-sys-color-secondary-container: #DBE2F9;
-    --md-sys-color-on-secondary-container: #131B2C;
-    --md-sys-color-tertiary: #715573;
-    --md-sys-color-tertiary-container: #FCD7FB;
-    --md-sys-color-on-tertiary-container: #2A132D;
-    --md-sys-color-surface: #F8F9FF;
-    --md-sys-color-surface-container-lowest: #FFFFFF;
-    --md-sys-color-surface-container-low: #F2F3FA;
-    --md-sys-color-surface-container: #ECEEF4;
-    --md-sys-color-surface-container-high: #E6E8EE;
-    --md-sys-color-on-surface: #191C20;
-    --md-sys-color-on-surface-variant: #44474F;
-    --md-sys-color-outline: #74777F;
-    --md-sys-color-outline-variant: #C4C6D0;
-    --status-safe: #0D8A4E;
-    --status-safe-bg: #D4F7E2;
-    --status-warn: #B86E00;
-    --status-warn-bg: #FFE8C2;
-    --status-danger: #BA1A1A;
-    --status-danger-bg: #FFDAD6;
-    --hero-gradient: linear-gradient(135deg, #2B4C9B 0%, #4E3B99 52%, #7D3C8D 100%);
-    --card-shadow: 0 8px 24px -6px rgba(25, 28, 32, 0.08), 0 2px 6px -1px rgba(25, 28, 32, 0.04);
-    --card-shadow-hover: 0 14px 32px -6px rgba(59, 91, 169, 0.16), 0 4px 10px -2px rgba(25, 28, 32, 0.06);
+    --primary: #1A73E8;
+    --primary-dark: #1557B0;
+    --primary-container: #D2E3FC;
+    --on-primary-container: #041E49;
+    --secondary-container: #E8F0FE;
+    --surface: #F8FAFD;
+    --surface-card: #FFFFFF;
+    --surface-variant: #F1F3F4;
+    --outline: #DADCE0;
+    --text-main: #202124;
+    --text-muted: #5F6368;
+    --green: #1E8E3E;
+    --green-bg: #E6F4EA;
+    --red: #D93025;
+    --red-bg: #FCE8E6;
+    --amber: #E37400;
+    --amber-bg: #FEF7E0;
+    --purple: #8430CE;
+    --purple-bg: #F3E8FD;
+    --shadow-1: 0 1px 2px rgba(60,64,67,0.15), 0 1px 3px 1px rgba(60,64,67,0.08);
+    --shadow-2: 0 2px 6px rgba(60,64,67,0.18);
+    --radius-lg: 20px;
+    --radius-md: 14px;
+    --radius-pill: 999px;
   }
 
-  [data-theme="dark"] {
-    --md-sys-color-primary: #B1C5FF;
-    --md-sys-color-on-primary: #002C71;
-    --md-sys-color-primary-container: #1F428F;
-    --md-sys-color-on-primary-container: #DAE2FF;
-    --md-sys-color-secondary: #BEC6DC;
-    --md-sys-color-secondary-container: #3E4759;
-    --md-sys-color-on-secondary-container: #DBE2F9;
-    --md-sys-color-tertiary: #DFBBDF;
-    --md-sys-color-tertiary-container: #583E5B;
-    --md-sys-color-on-tertiary-container: #FCD7FB;
-    --md-sys-color-surface: #0D1017;
-    --md-sys-color-surface-container-lowest: #131722;
-    --md-sys-color-surface-container-low: #171B26;
-    --md-sys-color-surface-container: #1D222F;
-    --md-sys-color-surface-container-high: #262B3A;
-    --md-sys-color-on-surface: #E2E2E9;
-    --md-sys-color-on-surface-variant: #C4C6D0;
-    --md-sys-color-outline: #8E9099;
-    --md-sys-color-outline-variant: #44474F;
-    --status-safe: #5CDB95;
-    --status-safe-bg: rgba(13, 138, 78, 0.22);
-    --status-warn: #FFB951;
-    --status-warn-bg: rgba(184, 110, 0, 0.24);
-    --status-danger: #FFB4AB;
-    --status-danger-bg: rgba(186, 26, 26, 0.26);
-    --hero-gradient: linear-gradient(135deg, #172B5E 0%, #2D2066 52%, #4B1F57 100%);
-    --card-shadow: 0 10px 28px -6px rgba(0, 0, 0, 0.45);
-    --card-shadow-hover: 0 16px 36px -6px rgba(177, 197, 255, 0.14);
-  }
-
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    -webkit-tap-highlight-color: transparent;
-  }
-
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    background-color: var(--md-sys-color-surface);
-    color: var(--md-sys-color-on-surface);
-    min-height: 100vh;
-    padding-bottom: 92px;
-    transition: background-color 0.35s ease, color 0.35s ease;
-    overflow-x: hidden;
+    margin: 0;
+    font-family: 'Google Sans', Roboto, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--surface);
+    color: var(--text-main);
+    padding-bottom: 84px;
+    font-variant-numeric: tabular-nums;
   }
 
-  h1, h2, h3, .font-display {
-    font-family: 'Outfit', sans-serif;
-  }
-
-  /* Animated Top App Bar */
-  .top-bar {
+  /* App Bar */
+  .app-bar {
     position: sticky;
     top: 0;
-    z-index: 50;
+    z-index: 40;
+    background: rgba(248, 250, 253, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--outline);
+    padding: 10px 16px;
+  }
+  .app-bar-top {
+    max-width: 960px;
+    margin: 0 auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 12px 16px;
-    background: color-mix(in srgb, var(--md-sys-color-surface) 82%, transparent);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border-bottom: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 45%, transparent);
+    gap: 10px;
   }
-
-  .brand-wrap {
+  .brand {
     display: flex;
     align-items: center;
     gap: 10px;
   }
-
-  .brand-badge {
+  .g-badge {
     width: 38px;
     height: 38px;
     border-radius: 12px;
-    background: var(--hero-gradient);
-    color: #fff;
+    background: #fff;
+    box-shadow: var(--shadow-1);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-family: 'Outfit', sans-serif;
-    font-weight: 800;
-    font-size: 15px;
-    box-shadow: 0 4px 12px rgba(59, 91, 169, 0.35);
-    animation: pulseGlow 4s infinite ease-in-out;
+    flex-shrink: 0;
   }
-
-  @keyframes pulseGlow {
-    0%, 100% { transform: scale(1); box-shadow: 0 4px 12px rgba(59, 91, 169, 0.35); }
-    50% { transform: scale(1.04); box-shadow: 0 6px 18px rgba(125, 60, 141, 0.45); }
-  }
-
   .brand-title {
     font-size: 16px;
     font-weight: 700;
-    line-height: 1.15;
+    line-height: 1.2;
+    color: var(--text-main);
   }
-
   .brand-sub {
     font-size: 11px;
-    color: var(--md-sys-color-on-surface-variant);
-    font-weight: 500;
-  }
-
-  .top-actions {
+    color: var(--text-muted);
     display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .icon-btn {
-    border: none;
-    background: var(--md-sys-color-surface-container-high);
-    color: var(--md-sys-color-on-surface);
-    height: 36px;
-    padding: 0 12px;
-    border-radius: 999px;
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 12px;
-    font-weight: 600;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    cursor: pointer;
-    transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.2s;
-  }
-
-  .icon-btn:active {
-    transform: scale(0.92);
-  }
-
-  .icon-btn.round {
-    width: 36px;
-    padding: 0;
-    justify-content: center;
-  }
-
-  .container {
-    max-width: 680px;
-    margin: 0 auto;
-    padding: 14px 16px;
-  }
-
-  /* Hero Material You Expressive Card */
-  .hero-card {
-    position: relative;
-    border-radius: 28px;
-    padding: 22px;
-    background: var(--hero-gradient);
-    color: #FFFFFF;
-    overflow: hidden;
-    box-shadow: 0 16px 36px -8px rgba(43, 76, 155, 0.42);
-    margin-bottom: 18px;
-    animation: cardEntrance 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-
-  .hero-orb-1 {
-    position: absolute;
-    width: 180px;
-    height: 180px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 70%);
-    top: -60px;
-    right: -40px;
-    animation: floatOrb 7s infinite alternate ease-in-out;
-    pointer-events: none;
-  }
-
-  .hero-orb-2 {
-    position: absolute;
-    width: 140px;
-    height: 140px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(130, 210, 255, 0.25) 0%, rgba(255,255,255,0) 70%);
-    bottom: -50px;
-    left: -20px;
-    animation: floatOrb 9s infinite alternate-reverse ease-in-out;
-    pointer-events: none;
-  }
-
-  @keyframes floatOrb {
-    0% { transform: translate(0, 0) scale(1); }
-    100% { transform: translate(-14px, 12px) scale(1.12); }
-  }
-
-  .hero-grid {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-  }
-
-  .hero-pill {
-    display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: rgba(255, 255, 255, 0.16);
-    backdrop-filter: blur(8px);
-    padding: 5px 12px;
-    border-radius: 999px;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.3px;
-    margin-bottom: 10px;
+    margin-top: 2px;
   }
-
-  .hero-heading {
-    font-size: 22px;
-    font-weight: 800;
-    line-height: 1.2;
-    margin-bottom: 6px;
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--green);
+    display: inline-block;
   }
-
-  .hero-desc {
-    font-size: 12.5px;
-    opacity: 0.88;
-    line-height: 1.4;
-    margin-bottom: 14px;
-  }
-
-  .hero-stats-row {
+  .header-actions {
     display: flex;
-    gap: 10px;
+    align-items: center;
+    gap: 6px;
     flex-wrap: wrap;
   }
 
-  .mini-stat {
-    background: rgba(255, 255, 255, 0.14);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 16px;
-    padding: 8px 12px;
-    min-width: 82px;
-  }
-
-  .mini-stat-val {
-    font-family: 'Outfit', sans-serif;
-    font-size: 16px;
-    font-weight: 700;
-  }
-
-  .mini-stat-lbl {
-    font-size: 10.5px;
-    opacity: 0.85;
-  }
-
-  /* Circular Progress Ring in Hero */
-  .hero-ring-wrap {
-    position: relative;
-    width: 104px;
-    height: 104px;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .hero-ring-wrap svg {
-    transform: rotate(-90deg);
-    width: 104px;
-    height: 104px;
-  }
-
-  .hero-ring-text {
-    position: absolute;
-    text-align: center;
-  }
-
-  .hero-ring-pct {
-    font-family: 'Outfit', sans-serif;
-    font-size: 21px;
-    font-weight: 800;
-    display: block;
-    line-height: 1;
-  }
-
-  .hero-ring-sub {
-    font-size: 10px;
-    opacity: 0.85;
+  /* Buttons & Pills */
+  .btn {
+    border: 1px solid var(--outline);
+    background: #fff;
+    color: var(--text-main);
+    font-size: 12px;
     font-weight: 600;
+    padding: 7px 12px;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: transform 0.08s ease, background 0.15s ease;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .btn-tonal {
+    background: var(--secondary-container);
+    color: var(--primary);
+    border-color: transparent;
+  }
+  .btn-green {
+    background: var(--green-bg);
+    color: var(--green);
+    border-color: transparent;
   }
 
-  /* Section Views */
-  .tab-view {
-    display: none;
+  .seg-group {
+    display: inline-flex;
+    background: var(--surface-variant);
+    padding: 3px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--outline);
+  }
+  .seg-btn {
+    border: none;
+    background: transparent;
+    padding: 5px 11px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+  }
+  .seg-btn.active {
+    background: #fff;
+    color: var(--primary);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.12);
   }
 
-  .tab-view.active {
-    display: block;
+  /* Container & Cards */
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 14px 16px;
   }
-
-  /* Animated Material You Subject Cards */
-  .section-header {
+  .control-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--surface-card);
+    border: 1px solid var(--outline);
+    border-radius: var(--radius-md);
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow-1);
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 640px) {
+    .kpi-grid { grid-template-columns: 1fr; }
+  }
+  .kpi-card {
+    background: var(--surface-card);
+    border-radius: var(--radius-lg);
+    padding: 14px 16px;
+    box-shadow: var(--shadow-1);
+    border: 1px solid #EEF1F5;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .kpi-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin: 6px 2px 12px;
   }
-
-  .section-title {
-    font-size: 17px;
+  .kpi-val {
+    font-size: 26px;
     font-weight: 700;
+    margin: 6px 0 4px;
+    color: var(--text-main);
+  }
+  .kpi-sub {
+    font-size: 12px;
+    color: var(--text-muted);
   }
 
-  .target-chip {
+  .card {
+    background: var(--surface-card);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    box-shadow: var(--shadow-1);
+    border: 1px solid #EEF1F5;
+    margin-bottom: 14px;
+  }
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .card-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  /* Progress Bar */
+  .progress-track {
+    width: 100%;
+    height: 8px;
+    background: var(--surface-variant);
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  .progress-fill {
+    height: 100%;
+    border-radius: var(--radius-pill);
+    transition: width 0.25s ease;
+  }
+
+  /* Badges */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: var(--radius-pill);
     font-size: 11px;
     font-weight: 700;
-    padding: 4px 10px;
-    border-radius: 999px;
-    background: var(--md-sys-color-primary-container);
-    color: var(--md-sys-color-on-primary-container);
   }
+  .badge-green { background: var(--green-bg); color: var(--green); }
+  .badge-red { background: var(--red-bg); color: var(--red); }
+  .badge-amber { background: var(--amber-bg); color: var(--amber); }
+  .badge-purple { background: var(--purple-bg); color: var(--purple); }
+  .badge-blue { background: var(--secondary-container); color: var(--primary); }
 
-  .subject-card {
-    background: var(--md-sys-color-surface-container-lowest);
-    border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 42%, transparent);
-    border-radius: 24px;
-    padding: 16px;
-    margin-bottom: 14px;
-    box-shadow: var(--card-shadow);
-    transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease, border-color 0.25s ease;
-    animation: cardEntrance 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .subject-card:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--card-shadow-hover);
-  }
-
-  @keyframes cardEntrance {
-    from {
-      opacity: 0;
-      transform: translateY(18px) scale(0.98);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-  }
-
-  .card-top {
+  /* Class Rows */
+  .class-item {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    margin-bottom: 12px;
+    padding: 12px;
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    border: 1px solid var(--outline);
+    margin-bottom: 10px;
+    flex-wrap: wrap;
   }
-
-  .sub-meta {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .sub-code-row {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    margin-bottom: 4px;
-  }
-
-  .sub-code {
+  .class-info { flex: 1; min-width: 200px; }
+  .class-time {
     font-size: 11px;
     font-weight: 700;
-    padding: 3px 8px;
-    border-radius: 8px;
-    background: var(--md-sys-color-secondary-container);
-    color: var(--md-sys-color-on-secondary-container);
+    color: var(--primary);
+    margin-bottom: 2px;
   }
-
-  .sub-type {
-    font-size: 10.5px;
-    font-weight: 600;
-    color: var(--md-sys-color-on-surface-variant);
-  }
-
-  .sub-name {
-    font-family: 'Outfit', sans-serif;
-    font-size: 16px;
-    font-weight: 700;
-    line-height: 1.25;
-    margin-bottom: 4px;
-  }
-
-  .sub-advice {
-    font-size: 12px;
-    font-weight: 600;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    padding: 3px 9px;
-    border-radius: 999px;
-  }
-
-  .status-safe { background: var(--status-safe-bg); color: var(--status-safe); }
-  .status-warn { background: var(--status-warn-bg); color: var(--status-warn); }
-  .status-danger { background: var(--status-danger-bg); color: var(--status-danger); }
-
-  /* Small SVG Gauge per Card */
-  .card-gauge {
-    position: relative;
-    width: 64px;
-    height: 64px;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .card-gauge svg {
-    transform: rotate(-90deg);
-    width: 64px;
-    height: 64px;
-  }
-
-  .card-gauge-val {
-    position: absolute;
-    font-family: 'Outfit', sans-serif;
-    font-size: 13.5px;
-    font-weight: 800;
-  }
-
-  /* Animated Progress Bar */
-  .progress-track {
-    width: 100%;
-    height: 8px;
-    border-radius: 999px;
-    background: var(--md-sys-color-surface-container-high);
-    overflow: hidden;
-    margin-bottom: 14px;
-    position: relative;
-  }
-
-  .progress-fill {
-    height: 100%;
-    border-radius: 999px;
-    transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease;
-    position: relative;
-  }
-
-  .progress-fill::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.35) 50%, rgba(255,255,255,0) 100%);
-    animation: shimmer 2.4s infinite;
-  }
-
-  @keyframes shimmer {
-    0% { transform: translateX(-100%); }
-    100% { transform: translateX(100%); }
-  }
-
-  .card-actions {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-  }
-
-  .count-pill {
-    font-size: 12.5px;
-    font-weight: 700;
-    color: var(--md-sys-color-on-surface-variant);
-    background: var(--md-sys-color-surface-container-low);
-    padding: 7px 12px;
-    border-radius: 14px;
-  }
-
-  .btn-group {
-    display: flex;
-    gap: 8px;
-  }
-
-  .act-btn {
-    border: none;
-    border-radius: 14px;
-    padding: 9px 14px;
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 12.5px;
-    font-weight: 700;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.2s;
-  }
-
-  .act-btn:active {
-    transform: scale(0.91);
-  }
-
-  .btn-present {
-    background: var(--md-sys-color-primary);
-    color: var(--md-sys-color-on-primary);
-    box-shadow: 0 4px 12px color-mix(in srgb, var(--md-sys-color-primary) 35%, transparent);
-  }
-
-  .btn-absent {
-    background: var(--status-danger-bg);
-    color: var(--status-danger);
-  }
-
-  .btn-undo {
-    background: var(--md-sys-color-surface-container-high);
-    color: var(--md-sys-color-on-surface-variant);
-    padding: 9px 10px;
-  }
-
-  /* Timetable & Biometric Cards */
-  .day-chips {
-    display: flex;
-    gap: 8px;
-    overflow-x: auto;
-    padding-bottom: 8px;
-    margin-bottom: 12px;
-    scrollbar-width: none;
-  }
-
-  .day-chips::-webkit-scrollbar { display: none; }
-
-  .day-chip {
-    border: none;
-    padding: 9px 16px;
-    border-radius: 999px;
-    font-family: 'Outfit', sans-serif;
-    font-size: 13px;
-    font-weight: 700;
-    background: var(--md-sys-color-surface-container-high);
-    color: var(--md-sys-color-on-surface-variant);
-    cursor: pointer;
-    flex-shrink: 0;
-    transition: all 0.22s ease;
-  }
-
-  .day-chip.active {
-    background: var(--md-sys-color-primary);
-    color: var(--md-sys-color-on-primary);
-    box-shadow: 0 4px 14px color-mix(in srgb, var(--md-sys-color-primary) 35%, transparent);
-    transform: scale(1.04);
-  }
-
-  .slot-card {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    background: var(--md-sys-color-surface-container-lowest);
-    border-radius: 22px;
-    padding: 15px 16px;
-    margin-bottom: 11px;
-    border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 42%, transparent);
-    box-shadow: var(--card-shadow);
-    animation: cardEntrance 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-
-  .slot-time {
-    background: var(--md-sys-color-tertiary-container);
-    color: var(--md-sys-color-on-tertiary-container);
-    padding: 8px 10px;
-    border-radius: 14px;
-    font-family: 'Outfit', sans-serif;
-    font-size: 11.5px;
-    font-weight: 700;
-    text-align: center;
-    min-width: 78px;
-    line-height: 1.25;
-  }
-
-  /* Syllabus Accordion Card */
-  .syl-card {
-    background: var(--md-sys-color-surface-container-lowest);
-    border-radius: 22px;
-    padding: 16px;
-    margin-bottom: 12px;
-    border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 42%, transparent);
-    box-shadow: var(--card-shadow);
-    animation: cardEntrance 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-
-  .syl-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    cursor: pointer;
-    gap: 10px;
-  }
-
-  .syl-modules {
-    margin-top: 12px;
-    padding-top: 10px;
-    border-top: 1px dashed var(--md-sys-color-outline-variant);
-    display: none;
-  }
-
-  .syl-modules.open {
-    display: block;
-    animation: fadeIn 0.28s ease;
-  }
-
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(-6px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .mod-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 9px 10px;
-    border-radius: 14px;
-    margin-bottom: 6px;
-    background: var(--md-sys-color-surface-container-low);
-    cursor: pointer;
-    transition: background-color 0.2s;
-  }
-
-  .mod-item input[type="checkbox"] {
-    width: 18px;
-    height: 18px;
-    accent-color: var(--md-sys-color-primary);
-    cursor: pointer;
-  }
-
-  .mod-item.done span {
-    text-decoration: line-through;
-    opacity: 0.65;
-  }
-
-  /* Biometric Punch Card */
-  .bio-card {
-    background: var(--md-sys-color-surface-container-lowest);
-    border-radius: 24px;
-    padding: 18px;
-    margin-bottom: 14px;
-    border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 42%, transparent);
-    box-shadow: var(--card-shadow);
-  }
-
-  .bio-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-top: 12px;
-  }
-
-  .bio-punch-btn {
-    border: none;
-    border-radius: 18px;
-    padding: 14px 12px;
-    font-family: 'Outfit', sans-serif;
+  .class-name {
     font-size: 14px;
     font-weight: 700;
+    color: var(--text-main);
+  }
+  .class-meta {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .att-btn-group {
+    display: flex;
+    gap: 6px;
+  }
+  .att-btn {
+    border: 1px solid var(--outline);
+    background: #fff;
+    color: var(--text-muted);
+    font-weight: 700;
+    font-size: 12px;
+    padding: 8px 14px;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+  }
+  .att-btn.active-P { background: var(--green); color: #fff; border-color: var(--green); }
+  .att-btn.active-A { background: var(--red); color: #fff; border-color: var(--red); }
+  .att-btn.active-NC { background: #5F6368; color: #fff; border-color: #5F6368; }
+  .att-btn.active-H { background: var(--purple); color: #fff; border-color: var(--purple); }
+
+  /* Inputs */
+  input[type="date"], input[type="time"], input[type="text"], input[type="number"], select {
+    border: 1px solid var(--outline);
+    border-radius: 10px;
+    padding: 7px 10px;
+    font-size: 13px;
+    font-family: inherit;
+    background: #fff;
+    color: var(--text-main);
+  }
+
+  /* Subject Grid */
+  .sub-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 12px;
+  }
+
+  /* Calendar Grid */
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .cal-head {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    padding: 4px 0;
+  }
+  .cal-cell {
+    border: 1px solid var(--outline);
+    border-radius: 12px;
+    min-height: 54px;
+    padding: 6px;
+    background: #fff;
     cursor: pointer;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    transition: transform 0.16s ease;
-  }
-
-  .bio-punch-btn:active { transform: scale(0.94); }
-
-  .bio-in {
-    background: var(--status-safe-bg);
-    color: var(--status-safe);
-  }
-
-  .bio-out {
-    background: var(--md-sys-color-primary-container);
-    color: var(--md-sys-color-on-primary-container);
-  }
-
-  .bio-log-row {
-    display: flex;
     justify-content: space-between;
-    align-items: center;
-    padding: 10px 12px;
-    border-radius: 14px;
-    background: var(--md-sys-color-surface-container-low);
-    margin-top: 8px;
-    font-size: 12.5px;
-    font-weight: 600;
+    font-size: 12px;
   }
+  .cal-cell.empty { background: transparent; border-color: transparent; cursor: default; }
+  .cal-cell.selected { border: 2px solid var(--primary); }
+  .cal-cell.good { background: var(--green-bg); border-color: #CEEAD6; }
+  .cal-cell.warn { background: var(--amber-bg); border-color: #FEEFC3; }
+  .cal-cell.bad { background: var(--red-bg); border-color: #FAD2CF; }
 
-  /* Material You Bottom Navigation Bar */
+  /* Syllabus */
+  .unit-box {
+    border: 1px solid var(--outline);
+    border-radius: var(--radius-md);
+    padding: 12px;
+    margin-bottom: 10px;
+    background: var(--surface);
+  }
+  .topic-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 7px 4px;
+    border-bottom: 1px solid #EAECEF;
+    cursor: pointer;
+    font-size: 13px;
+  }
+  .topic-row:last-child { border-bottom: none; }
+  .topic-row input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    margin-top: 2px;
+    accent-color: var(--primary);
+    flex-shrink: 0;
+  }
+  .topic-done { text-decoration: line-through; color: var(--text-muted); }
+
+  /* Bottom Navigation (Material Design 3) */
   .bottom-nav {
     position: fixed;
     bottom: 0;
     left: 0;
     right: 0;
-    z-index: 60;
-    background: color-mix(in srgb, var(--md-sys-color-surface-container) 90%, transparent);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border-top: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 45%, transparent);
+    background: #FFFFFF;
+    border-top: 1px solid var(--outline);
     display: flex;
     justify-content: space-around;
-    padding: 8px 6px 12px;
+    padding: 6px 4px 8px;
+    z-index: 50;
   }
-
   .nav-item {
+    flex: 1;
     border: none;
     background: transparent;
-    color: var(--md-sys-color-on-surface-variant);
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 4px;
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 11px;
-    font-weight: 700;
+    gap: 3px;
     cursor: pointer;
-    flex: 1;
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 0;
   }
-
   .nav-pill {
     width: 56px;
-    height: 30px;
-    border-radius: 999px;
+    height: 28px;
+    border-radius: var(--radius-pill);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 16px;
-    transition: background-color 0.25s ease, transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition: background 0.15s ease;
   }
-
-  .nav-item.active {
-    color: var(--md-sys-color-on-surface);
-  }
-
+  .nav-item.active { color: var(--on-primary-container); }
   .nav-item.active .nav-pill {
-    background: var(--md-sys-color-secondary-container);
-    color: var(--md-sys-color-on-secondary-container);
-    transform: scale(1.06);
+    background: var(--primary-container);
+    color: var(--on-primary-container);
   }
 
-  /* Toast Notification */
-  .toast {
+  /* Snackbar */
+  .snackbar {
     position: fixed;
-    bottom: 84px;
+    bottom: 78px;
     left: 50%;
     transform: translateX(-50%) translateY(20px);
-    background: var(--md-sys-color-on-surface);
-    color: var(--md-sys-color-surface);
+    background: #323232;
+    color: #fff;
     padding: 10px 18px;
-    border-radius: 999px;
-    font-size: 12.5px;
-    font-weight: 600;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 500;
+    box-shadow: var(--shadow-2);
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.25s ease, transform 0.25s ease;
-    z-index: 100;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 60;
     white-space: nowrap;
   }
-
-  .toast.show {
+  .snackbar.show {
     opacity: 1;
     transform: translateX(-50%) translateY(0);
   }
 
-  /* Confetti Canvas */
-  #confetti-canvas {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 99;
-  }
+  .hidden { display: none !important; }
 </style>
 </head>
 <body>
 
-<canvas id="confetti-canvas"></canvas>
-
-<!-- Top App Bar -->
-<header class="top-bar">
-  <div class="brand-wrap">
-    <div class="brand-badge">EE</div>
-    <div>
-      <div class="brand-title font-display">BEU 5th Sem EE</div>
-      <div class="brand-sub">GEC Madhubani • Material You</div>
+<header class="app-bar">
+  <div class="app-bar-top">
+    <div class="brand">
+      <div class="g-badge" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24">
+          <path fill="#4285F4" d="M13 2L4 14h7l-1 8 9-12h-7z"/>
+          <circle cx="19" cy="5" r="2.2" fill="#34A853"/>
+          <circle cx="5" cy="19" r="2.2" fill="#FBBC05"/>
+          <circle cx="19" cy="19" r="2.2" fill="#EA4335"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">BEU 5th Sem EE Tracker</div>
+        <div class="brand-sub">
+          <span class="status-dot"></span>
+          <span>GEC Madhubani • Room DH-02 • Offline Ready</span>
+        </div>
+      </div>
     </div>
-  </div>
-  <div class="top-actions">
-    <button class="icon-btn" onclick="exportBackup()" title="Download JSON Backup">💾 Backup</button>
-    <button class="icon-btn" onclick="document.getElementById('restoreFile').click()" title="Restore JSON Backup">📂</button>
-    <button class="icon-btn round" id="themeBtn" onclick="toggleTheme()" title="Toggle Dark/Light Mode">🌙</button>
-    <input type="file" id="restoreFile" accept=".json" style="display:none" onchange="importBackup(event)">
+    <div class="header-actions">
+      <button class="btn btn-tonal" data-action="export-csv" title="Download Excel/CSV Report">CSV</button>
+      <button class="btn" data-action="backup-json" title="Backup Data">Backup</button>
+      <button class="btn" data-action="trigger-restore" title="Restore Data">Restore</button>
+      <input type="file" id="restoreFileInput" accept=".json" class="hidden" />
+    </div>
   </div>
 </header>
 
 <main class="container">
+  <!-- Global Controls Strip -->
+  <div class="control-strip">
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <span style="font-size:12px;font-weight:700;color:var(--text-muted);">Lab Group:</span>
+      <div class="seg-group">
+        <button class="seg-btn" id="grpG1" data-action="set-group" data-group="G1">Group G1</button>
+        <button class="seg-btn" id="grpG2" data-action="set-group" data-group="G2">Group G2</button>
+      </div>
+    </div>
 
-  <!-- Expressive Hero Summary Card -->
-  <section class="hero-card">
-    <div class="hero-orb-1"></div>
-    <div class="hero-orb-2"></div>
-    <div class="hero-grid">
-      <div>
-        <div class="hero-pill">⚡ 75% BEU Attendance Shield</div>
-        <h1 class="hero-heading" id="heroGreeting">Stay Exam Ready!</h1>
-        <p class="hero-desc" id="heroStatusText">Track lectures, labs &amp; biometric punches smoothly.</p>
-        <div class="hero-stats-row">
-          <div class="mini-stat">
-            <div class="mini-stat-val" id="totalAttendedVal">0/0</div>
-            <div class="mini-stat-lbl">Total Classes</div>
-          </div>
-          <div class="mini-stat">
-            <div class="mini-stat-val" id="syllabusPctVal">0%</div>
-            <div class="mini-stat-lbl">Syllabus Done</div>
-          </div>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <span style="font-size:12px;font-weight:700;color:var(--text-muted);">Mandatory Target:</span>
+      <div class="seg-group">
+        <button class="seg-btn" id="tgt75" data-action="set-target" data-target="75">75%</button>
+        <button class="seg-btn" id="tgt25" data-action="set-target" data-target="25">25%</button>
+      </div>
+      <input type="number" id="customTargetInput" min="1" max="100" style="width:64px;" title="Custom Mandatory %" />
+      <span style="font-size:12px;color:var(--text-muted);">%</span>
+    </div>
+  </div>
+
+  <!-- Executive KPI Ribbon -->
+  <section class="kpi-grid" id="kpiRibbon"></section>
+
+  <!-- TAB 1: DAILY ATTENDANCE -->
+  <section id="tab-daily">
+    <div class="card">
+      <div class="card-header">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <button class="btn" data-action="shift-date" data-delta="-1">◀ Prev</button>
+          <input type="date" id="selectedDateInput" />
+          <button class="btn" data-action="shift-date" data-delta="1">Next ▶</button>
+          <button class="btn btn-tonal" data-action="set-today">Today</button>
+        </div>
+        <span class="badge badge-blue" id="dayNameBadge">Monday</span>
+      </div>
+
+      <!-- Selected Date Live Summary -->
+      <div id="dailySummaryBanner" style="background:var(--secondary-container);border-radius:14px;padding:12px 14px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;"></div>
+
+      <!-- Daily Biometric Quick Strip -->
+      <div style="background:var(--purple-bg);border-radius:14px;padding:12px 14px;margin-bottom:14px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+          <strong style="font-size:13px;color:var(--purple);">Daily Biometric Punch</strong>
+          <div class="att-btn-group" id="dailyBioBtns"></div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <label style="font-size:11px;font-weight:600;color:var(--text-muted);">In: <input type="time" id="bioInTime" /></label>
+          <label style="font-size:11px;font-weight:600;color:var(--text-muted);">Out: <input type="time" id="bioOutTime" /></label>
+          <input type="text" id="bioRemarkInput" placeholder="Optional remark (e.g., Morning punch done)" style="flex:1;min-width:160px;" />
         </div>
       </div>
-      <div class="hero-ring-wrap">
-        <svg viewBox="0 0 100 100">
-          <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="9"></circle>
-          <circle id="heroRingCircle" cx="50" cy="50" r="42" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="263.89" style="transition: stroke-dashoffset 0.8s cubic-bezier(0.22, 1, 0.36, 1);"></circle>
-        </svg>
-        <div class="hero-ring-text">
-          <span class="hero-ring-pct" id="overallPctVal">0%</span>
-          <span class="hero-ring-sub">OVERALL</span>
+
+      <!-- Class Actions -->
+      <div class="card-header">
+        <h3 class="card-title">Scheduled Classes (w.e.f. 26-11-2026)</h3>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn btn-green" data-action="mark-all-present">✓ All Present</button>
+          <button class="btn btn-primary" data-action="toggle-extra-form">+ Extra Class</button>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- TAB 1: ATTENDANCE -->
-  <section id="tab-attendance" class="tab-view active">
-    <div class="section-header">
-      <h2 class="section-title">5th Sem Subjects &amp; Labs</h2>
-      <span class="target-chip">Target: 75%</span>
-    </div>
-    <div id="subjectsContainer"></div>
-  </section>
-
-  <!-- TAB 2: TIMETABLE -->
-  <section id="tab-timetable" class="tab-view">
-    <div class="section-header">
-      <h2 class="section-title">Weekly Routine</h2>
-      <span class="target-chip" id="todayBadge">Today</span>
-    </div>
-    <div class="day-chips" id="dayChips"></div>
-    <div id="timetableContainer"></div>
-  </section>
-
-  <!-- TAB 3: SYLLABUS -->
-  <section id="tab-syllabus" class="tab-view">
-    <div class="section-header">
-      <h2 class="section-title">BEU 5th Sem Syllabus</h2>
-      <span class="target-chip" id="sylCountBadge">0 / 30 Modules</span>
-    </div>
-    <div id="syllabusContainer"></div>
-  </section>
-
-  <!-- TAB 4: BIOMETRIC -->
-  <section id="tab-biometric" class="tab-view">
-    <div class="section-header">
-      <h2 class="section-title">Biometric Punch Log</h2>
-      <span class="target-chip" id="bioMonthBadge">75% Rule</span>
-    </div>
-    <div class="bio-card">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <div>
-          <h3 style="font-size:16px; font-weight:700;">Today's Biometric</h3>
-          <p style="font-size:12px; color:var(--md-sys-color-on-surface-variant);" id="todayDateLabel"></p>
+      <!-- Add Extra Class Drawer -->
+      <div id="extraClassDrawer" class="hidden" style="background:var(--surface-variant);padding:12px;border-radius:14px;margin-bottom:12px;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <select id="extraSubjectSelect" style="flex:1;min-width:180px;"></select>
+          <input type="text" id="extraTimeInput" placeholder="Time (e.g. 05:00-06:00)" style="width:160px;" />
+          <button class="btn btn-primary" data-action="add-extra-class">Add</button>
         </div>
-        <span class="sub-advice status-safe" id="bioTotalDaysBadge">0 Days Logged</span>
       </div>
-      <div class="bio-grid">
-        <button class="bio-punch-btn bio-in" onclick="logBiometric('IN')">
-          <span>🟢 Punch IN</span>
-          <span style="font-size:11px; opacity:0.85;">Morning Entry</span>
-        </button>
-        <button class="bio-punch-btn bio-out" onclick="logBiometric('OUT')">
-          <span>🔵 Punch OUT</span>
-          <span style="font-size:11px; opacity:0.85;">Departure</span>
-        </button>
-      </div>
+
+      <div id="dailyClassList"></div>
     </div>
-    <div id="bioHistoryContainer"></div>
   </section>
 
+  <!-- TAB 2: BIOMETRIC ATTENDANCE -->
+  <section id="tab-biometric" class="hidden">
+    <div class="card" id="bioOverviewCard"></div>
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">Biometric Punch Log</h3>
+        <div class="seg-group">
+          <button class="seg-btn active" data-action="set-bio-filter" data-filter="ALL">All</button>
+          <button class="seg-btn" data-action="set-bio-filter" data-filter="P">Present</button>
+          <button class="seg-btn" data-action="set-bio-filter" data-filter="A">Absent</button>
+          <button class="seg-btn" data-action="set-bio-filter" data-filter="H">Holiday</button>
+        </div>
+      </div>
+      <div id="bioLogList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: SUBJECT SUMMARY -->
+  <section id="tab-subjects" class="hidden">
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">Subject-Wise Attendance</h3>
+        <div class="seg-group">
+          <button class="seg-btn active" data-action="set-sub-filter" data-filter="ALL">All</button>
+          <button class="seg-btn" data-action="set-sub-filter" data-filter="THEORY">Theory</button>
+          <button class="seg-btn" data-action="set-sub-filter" data-filter="LAB">Labs</button>
+          <button class="seg-btn" data-action="set-sub-filter" data-filter="LOW">Below Target</button>
+        </div>
+      </div>
+      <div class="sub-grid" id="subjectSummaryGrid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: HISTORY & CALENDAR -->
+  <section id="tab-history" class="hidden">
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title" id="calMonthLabel">November 2026</h3>
+        <div style="display:flex;gap:6px;">
+          <button class="btn" data-action="shift-cal-month" data-delta="-1">◀ Month</button>
+          <button class="btn" data-action="shift-cal-month" data-delta="1">Month ▶</button>
+        </div>
+      </div>
+      <div class="cal-grid" id="calendarGrid"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">Date-Wise Combined Log</h3>
+        <div class="seg-group">
+          <button class="seg-btn active" data-action="set-hist-filter" data-filter="ALL">All Days</button>
+          <button class="seg-btn" data-action="set-hist-filter" data-filter="ABSENT">Class Absent</button>
+          <button class="seg-btn" data-action="set-hist-filter" data-filter="BIO_P">Bio Present</button>
+          <button class="seg-btn" data-action="set-hist-filter" data-filter="BIO_A">Bio Absent</button>
+        </div>
+      </div>
+      <div id="historyLogList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: BEU SYLLABUS -->
+  <section id="tab-syllabus" class="hidden">
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">BEU Patna — 5th Sem EE Syllabus</h3>
+        <select id="syllabusSubjectSelect" style="min-width:220px;"></select>
+      </div>
+      <div id="syllabusSubjectHeader" style="margin-bottom:14px;"></div>
+      <div id="syllabusUnitsContainer"></div>
+    </div>
+  </section>
 </main>
 
-<!-- Bottom Navigation -->
-<nav class="bottom-nav">
-  <button class="nav-item active" onclick="switchTab('attendance', this)">
-    <div class="nav-pill">📊</div>
-    <span>Attendance</span>
+<!-- Bottom Navigation Bar -->
+<nav class="bottom-nav" aria-label="Main Navigation">
+  <button class="nav-item active" data-action="switch-tab" data-tab="daily">
+    <div class="nav-pill">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/></svg>
+    </div>
+    <span>Daily</span>
   </button>
-  <button class="nav-item" onclick="switchTab('timetable', this)">
-    <div class="nav-pill">📅</div>
-    <span>Routine</span>
-  </button>
-  <button class="nav-item" onclick="switchTab('syllabus', this)">
-    <div class="nav-pill">📚</div>
-    <span>Syllabus</span>
-  </button>
-  <button class="nav-item" onclick="switchTab('biometric', this)">
-    <div class="nav-pill">👆</div>
+  <button class="nav-item" data-action="switch-tab" data-tab="biometric">
+    <div class="nav-pill">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.81 4.47c-.08 0-.16-.02-.23-.06C15.66 3.42 14 3 12.01 3c-1.98 0-3.86.47-5.57 1.41-.24.13-.54.04-.68-.2-.13-.24-.04-.55.2-.68C7.82 2.52 9.86 2 12.01 2c2.13 0 3.99.47 6.03 1.52.25.13.34.43.21.67-.09.18-.26.28-.44.28zM3.5 9.72c-.1 0-.2-.03-.29-.09-.23-.16-.28-.47-.12-.7.99-1.4 2.25-2.5 3.75-3.27C9.98 4.04 14 4.03 17.15 5.65c1.5.77 2.76 1.86 3.75 3.25.16.22.11.54-.12.7-.23.16-.54.11-.7-.12-.9-1.26-2.04-2.25-3.39-2.94-2.87-1.47-6.54-1.47-9.4.01-1.36.7-2.5 1.7-3.4 2.96-.08.14-.23.21-.39.21zm6.25 12.07c-.13 0-.26-.05-.35-.15-.87-.87-1.34-1.43-2.01-2.64-.69-1.23-1.05-2.73-1.05-4.34 0-2.97 2.54-5.39 5.66-5.39s5.66 2.42 5.66 5.39c0 .28-.22.5-.5.5s-.5-.22-.5-.5c0-2.42-2.09-4.39-4.66-4.39-2.57 0-4.66 1.97-4.66 4.39 0 1.44.32 2.77.93 3.85.64 1.15 1.08 1.64 1.85 2.42.19.2.19.51 0 .71-.11.1-.24.15-.37.15zm7.17-1.85c-1.19 0-2.24-.3-3.1-.89-1.49-1.01-2.38-2.65-2.38-4.39 0-.28.22-.5.5-.5s.5.22.5.5c0 1.41.72 2.74 1.94 3.56.71.48 1.54.71 2.54.71.24 0 .64-.03 1.04-.1.27-.05.53.13.58.41.05.27-.13.53-.41.58-.57.11-1.07.12-1.21.12z"/></svg>
+    </div>
     <span>Biometric</span>
+  </button>
+  <button class="nav-item" data-action="switch-tab" data-tab="subjects">
+    <div class="nav-pill">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>
+    </div>
+    <span>Subjects</span>
+  </button>
+  <button class="nav-item" data-action="switch-tab" data-tab="history">
+    <div class="nav-pill">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.954 8.954 0 0 0 13 21a9 9 0 0 0 0-18zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg>
+    </div>
+    <span>History</span>
+  </button>
+  <button class="nav-item" data-action="switch-tab" data-tab="syllabus">
+    <div class="nav-pill">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg>
+    </div>
+    <span>Syllabus</span>
   </button>
 </nav>
 
-<div class="toast" id="toastMsg">Saved!</div>
+<div id="snackbar" class="snackbar"></div>
 
 <script>
-const DEFAULT_SUBJECTS = [
-  { id: 'ps1', code: '103501', name: 'Power Systems-I (Apparatus & Modelling)', type: 'Theory + Lab', attended: 18, total: 22 },
-  { id: 'cs', code: '103502', name: 'Control Systems', type: 'Theory + Lab', attended: 16, total: 20 },
-  { id: 'mp', code: '103503', name: 'Microprocessors & Microcontrollers', type: 'Theory + Lab', attended: 15, total: 21 },
-  { id: 'pe', code: '103504', name: 'Power Electronics', type: 'Theory + Lab', attended: 19, total: 24 },
-  { id: 'pelec1', code: '103505', name: 'Program Elective-I (High Voltage / Renewable)', type: 'Theory', attended: 12, total: 16 },
-  { id: 'oelec1', code: '103506', name: 'Open Elective-I / Professional Practice', type: 'Theory', attended: 11, total: 14 }
-];
+(function() {
+  'use strict';
 
-const ROUTINE = {
-  Mon: [
-    { time: '10:00 - 11:00', subject: 'Power Systems-I', room: 'Room 204 • Theory' },
-    { time: '11:00 - 12:00', subject: 'Control Systems', room: 'Room 204 • Theory' },
-    { time: '12:00 - 01:00', subject: 'Power Electronics', room: 'Room 204 • Theory' },
-    { time: '02:00 - 04:00', subject: 'Power Systems-I Lab', room: 'HV & PS Lab' }
-  ],
-  Tue: [
-    { time: '10:00 - 11:00', subject: 'Microprocessors', room: 'Room 204 • Theory' },
-    { time: '11:00 - 12:00', subject: 'Program Elective-I', room: 'Room 204 • Theory' },
-    { time: '12:00 - 01:00', subject: 'Control Systems', room: 'Room 204 • Theory' },
-    { time: '02:00 - 04:00', subject: 'Control Systems Lab', room: 'Control & Sim Lab' }
-  ],
-  Wed: [
-    { time: '10:00 - 11:00', subject: 'Power Electronics', room: 'Room 204 • Theory' },
-    { time: '11:00 - 12:00', subject: 'Power Systems-I', room: 'Room 204 • Theory' },
-    { time: '12:00 - 01:00', subject: 'Open Elective-I', room: 'Room 205 • Theory' },
-    { time: '02:00 - 04:00', subject: 'Microprocessors Lab', room: '8085/8086 Lab' }
-  ],
-  Thu: [
-    { time: '10:00 - 11:00', subject: 'Control Systems', room: 'Room 204 • Theory' },
-    { time: '11:00 - 12:00', subject: 'Microprocessors', room: 'Room 204 • Theory' },
-    { time: '12:00 - 01:00', subject: 'Program Elective-I', room: 'Room 204 • Theory' },
-    { time: '02:00 - 04:00', subject: 'Power Electronics Lab', room: 'PE Drives Lab' }
-  ],
-  Fri: [
-    { time: '10:00 - 11:00', subject: 'Power Systems-I', room: 'Room 204 • Theory' },
-    { time: '11:00 - 12:00', subject: 'Power Electronics', room: 'Room 204 • Theory' },
-    { time: '12:00 - 01:00', subject: 'Open Elective-I', room: 'Room 205 • Theory' },
-    { time: '02:00 - 04:00', subject: 'Mini Project / Seminar', room: 'EE Dept Hall' }
-  ],
-  Sat: [
-    { time: '10:00 - 11:30', subject: 'GATE EE Practice & Tutorial', room: 'Dept Library' },
-    { time: '11:30 - 01:00', subject: 'Remedial / Doubt Session', room: 'Room 204' }
-  ]
-};
+  const SUBJECTS = [
+    { id: '103501', code: '103501', name: 'Power System-I', short: 'PS-I', type: 'THEORY', credits: 4, teacher: 'Mr. Ajeet Kumar (AK)' },
+    { id: '103502', code: '103502', name: 'Power Electronics', short: 'PE', type: 'THEORY', credits: 4, teacher: 'Dr. Pritam Kumar (PrK)' },
+    { id: '103503', code: '103503', name: 'Microprocessor & Microcontroller', short: 'MP&MC', type: 'THEORY', credits: 4, teacher: 'Mrs. Kavita Yadav (KY)' },
+    { id: '103504', code: '103504', name: 'Electrical Measurement & Instrumentation', short: 'EM&I', type: 'THEORY', credits: 4, teacher: 'Mr. Md Shadab Husain (SH)' },
+    { id: '103505', code: '103505', name: 'Entrepreneurship and Startups', short: 'E&S', type: 'THEORY', credits: 3, teacher: 'Mr. Krishna Kant Kumar (KK)' },
+    { id: '103506', code: '103506', name: 'Indian Constitution', short: 'IC', type: 'THEORY', credits: 0, teacher: 'Mrs. Rashmi Kumari (RsK) / AK' },
+    { id: '103501P', code: '103501P', name: 'Power System-I Lab', short: 'PS-I Lab', type: 'LAB', credits: 1, teacher: 'AK / RsK' },
+    { id: '103502P', code: '103502P', name: 'Power Electronics Lab', short: 'PE Lab', type: 'LAB', credits: 1, teacher: 'PrK / RaK' },
+    { id: '103503P', code: '103503P', name: 'MP&MC Lab', short: 'MP&MC Lab', type: 'LAB', credits: 1, teacher: 'KY / RaK' },
+    { id: '103504P', code: '103504P', name: 'EM&I Lab', short: 'EM&I Lab', type: 'LAB', credits: 1, teacher: 'SH / RsK' },
+    { id: 'GATE', code: 'GATE', name: 'GATE / Extra Classes', short: 'GATE', type: 'THEORY', credits: 0, teacher: 'KY / SH' }
+  ];
 
-const SYLLABUS_DATA = [
-  { id: 'ps1', title: 'Power Systems-I', modules: ['Mod 1: Basic Concepts & Generation', 'Mod 2: Transmission Line Parameters', 'Mod 3: Performance of Lines', 'Mod 4: Overhead Insulators & Corona', 'Mod 5: Underground Cables & Tariff'] },
-  { id: 'cs', title: 'Control Systems', modules: ['Mod 1: Mathematical Modelling & Transfer Function', 'Mod 2: Time Response Analysis', 'Mod 3: Stability & Routh-Hurwitz Criterion', 'Mod 4: Root Locus & Frequency Response', 'Mod 5: State Variable Analysis'] },
-  { id: 'mp', title: 'Microprocessors & Microcontrollers', modules: ['Mod 1: 8085 Architecture & Pin Diagram', 'Mod 2: 8085 Instruction Set & Programming', 'Mod 3: Interfacing Memory & I/O', 'Mod 4: 8086 Architecture & Addressing', 'Mod 5: 8051 Microcontroller Basics'] },
-  { id: 'pe', title: 'Power Electronics', modules: ['Mod 1: Power Semiconductor Devices (SCR, MOSFET, IGBT)', 'Mod 2: Phase Controlled Rectifiers', 'Mod 3: DC-DC Choppers', 'Mod 4: Single & Three Phase Inverters', 'Mod 5: AC Voltage Controllers'] },
-  { id: 'pelec1', title: 'Program Elective-I', modules: ['Mod 1: Fundamentals & System Architecture', 'Mod 2: Steady State Operation', 'Mod 3: Protection & Control', 'Mod 4: Grid Integration', 'Mod 5: Case Studies & Applications'] },
-  { id: 'oelec1', title: 'Open Elective-I', modules: ['Mod 1: Core Principles', 'Mod 2: Analytical Methods', 'Mod 3: System Design', 'Mod 4: Standards & Safety', 'Mod 5: Emerging Trends'] }
-];
+  // Official GEC Madhubani B.Tech 5th Sem EE Time Table (w.e.f. 26-11-2026, Room DH-02)
+  const TIMETABLE = {
+    1: [ // Monday
+      { slotId: 'mon-1', time: '10:00 - 11:00', subjectId: '103505', label: 'E&S (KK)', group: 'ALL' },
+      { slotId: 'mon-2', time: '11:00 - 12:00', subjectId: '103502', label: 'PE (PrK)', group: 'ALL' },
+      { slotId: 'mon-3', time: '12:00 - 01:00', subjectId: '103504', label: 'EM&I (SH)', group: 'ALL' },
+      { slotId: 'mon-4', time: '02:00 - 03:00', subjectId: '103506', label: 'Indian Constitution (RsK)', group: 'ALL' },
+      { slotId: 'mon-5g1', time: '03:00 - 05:00', subjectId: '103501P', label: 'PS-I Lab [G1] (AK/RsK)', group: 'G1' }
+    ],
+    2: [ // Tuesday
+      { slotId: 'tue-1', time: '10:00 - 11:00', subjectId: '103504', label: 'EM&I (SH)', group: 'ALL' },
+      { slotId: 'tue-2', time: '11:00 - 12:00', subjectId: '103501', label: 'PS-I Tutorial (AK)', group: 'ALL' },
+      { slotId: 'tue-3', time: '12:00 - 01:00', subjectId: '103506', label: 'Indian Constitution (AK)', group: 'ALL' },
+      { slotId: 'tue-4', time: '02:00 - 03:00', subjectId: 'GATE', label: 'GATE Class (KY)', group: 'ALL' },
+      { slotId: 'tue-5g2', time: '03:00 - 05:00', subjectId: '103502P', label: 'PE Lab [G2] (PrK/RaK)', group: 'G2' }
+    ],
+    3: [ // Wednesday
+      { slotId: 'wed-1', time: '10:00 - 11:00', subjectId: '103502', label: 'PE (PrK)', group: 'ALL' },
+      { slotId: 'wed-2', time: '11:00 - 12:00', subjectId: '103504', label: 'EM&I Tutorial (SH)', group: 'ALL' },
+      { slotId: 'wed-3', time: '12:00 - 01:00', subjectId: '103503', label: 'MP&MC (KY)', group: 'ALL' },
+      { slotId: 'wed-4', time: '02:00 - 03:00', subjectId: '103501', label: 'PS-I (AK)', group: 'ALL' },
+      { slotId: 'wed-5g2', time: '03:00 - 05:00', subjectId: '103503P', label: 'MP&MC Lab [G2] (KY/RaK)', group: 'G2' }
+    ],
+    4: [ // Thursday
+      { slotId: 'thu-1', time: '10:00 - 11:00', subjectId: '103503', label: 'MP&MC (KY)', group: 'ALL' },
+      { slotId: 'thu-2', time: '11:00 - 12:00', subjectId: '103504', label: 'EM&I (SH)', group: 'ALL' },
+      { slotId: 'thu-3', time: '12:00 - 01:00', subjectId: '103501', label: 'PS-I (AK)', group: 'ALL' },
+      { slotId: 'thu-4', time: '02:00 - 03:00', subjectId: '103502', label: 'PE Tutorial (PrK)', group: 'ALL' },
+      { slotId: 'thu-5g1', time: '03:00 - 05:00', subjectId: '103504P', label: 'EM&I Lab [G1] (SH/RsK)', group: 'G1' },
+      { slotId: 'thu-5g2', time: '03:00 - 05:00', subjectId: '103501P', label: 'PS-I Lab [G2] (AK/RsK)', group: 'G2' }
+    ],
+    5: [ // Friday
+      { slotId: 'fri-1', time: '10:00 - 11:00', subjectId: '103501', label: 'PS-I (AK)', group: 'ALL' },
+      { slotId: 'fri-2', time: '11:00 - 12:00', subjectId: '103505', label: 'E&S (KK)', group: 'ALL' },
+      { slotId: 'fri-3', time: '12:00 - 01:00', subjectId: '103503', label: 'MP&MC (KY)', group: 'ALL' },
+      { slotId: 'fri-4', time: '02:00 - 03:00', subjectId: '103503', label: 'MP&MC Tutorial (KY)', group: 'ALL' },
+      { slotId: 'fri-5g1', time: '03:00 - 05:00', subjectId: '103502P', label: 'PE Lab [G1] (PrK/RaK)', group: 'G1' },
+      { slotId: 'fri-5g2', time: '03:00 - 05:00', subjectId: '103504P', label: 'EM&I Lab [G2] (SH/RsK)', group: 'G2' }
+    ],
+    6: [ // Saturday
+      { slotId: 'sat-1', time: '10:00 - 11:00', subjectId: '103502', label: 'PE (PrK)', group: 'ALL' },
+      { slotId: 'sat-2', time: '11:00 - 12:00', subjectId: '103505', label: 'E&S (KK)', group: 'ALL' },
+      { slotId: 'sat-3', time: '12:00 - 01:00', subjectId: '103506', label: 'Indian Constitution (AK)', group: 'ALL' },
+      { slotId: 'sat-4', time: '02:00 - 03:00', subjectId: 'GATE', label: 'GATE Class (SH)', group: 'ALL' },
+      { slotId: 'sat-5g1', time: '03:00 - 05:00', subjectId: '103503P', label: 'MP&MC Lab [G1] (KY/RaK)', group: 'G1' }
+    ],
+    0: [] // Sunday
+  };
 
-let appState = JSON.parse(localStorage.getItem('beu_5th_ee_m3_v2')) || {
-  subjects: DEFAULT_SUBJECTS,
-  history: [],
-  completedModules: {},
-  biometricLogs: [],
-  theme: 'light'
-};
+  const SYLLABUS = {
+    '103501': [
+      { unit: 'Unit 1: Introduction to Power System (6 hrs)', topics: ['Conventional & Renewable Energy Sources', 'Single Line Diagram (SLD)', 'Per-Unit Representation & Base Quantities', 'Advantages of Per-Unit System'] },
+      { unit: 'Unit 2: Transmission Line Parameters (10 hrs)', topics: ['Resistance, Inductance, Capacitance & Conductance', 'Single-Phase & 3-Phase Inductance (Symmetrical & Unsymmetrical)', 'GMD, GMR, Composite, Stranded, Bundled & Double Circuit Lines', 'Capacitance Calculations & Effect of Earth', 'Skin Effect, Proximity Effect, Ferranti Effect & Interference'] },
+      { unit: 'Unit 3: Line Representation (6 hrs)', topics: ['Short, Medium & Long Line Models (Pi & T)', 'ABCD Constants & Measurement', 'Travelling Wave Interpretation & Tuned Lines'] },
+      { unit: 'Unit 4: Transmission Line Structure & Cables (8 hrs)', topics: ['Conductors, Line Supports, Poles, Towers, Stay & Guy Wires', 'Sag & Tension Calculations, Stringing Chart & Sag Template', 'Insulators (Pin & Disc Type) & Applications', 'Underground Cables: Construction, Belted Cables, Dielectric Loss & Heating'] },
+      { unit: 'Unit 5: Aspects of Electrical Supply (6 hrs)', topics: ['Legal Aspects: Electricity Acts, Rules, Codes & Safety', 'Commercial Aspects: Expenditure, Tariffs & Consumer Types', 'Administrative Setup & Power Sector Organizations in India'] },
+      { unit: 'Unit 6: HVDC Transmission (6 hrs)', topics: ['Comparison of AC and DC Transmission', 'Applications & Types of HVDC Systems', 'Components of HVDC, LCC & VSC-based Systems'] }
+    ],
+    '103502': [
+      { unit: 'Unit 1: Power Switching Devices (9 hrs)', topics: ['Diode, Thyristor, MOSFET, IGBT I-V Characteristics', 'Firing Circuit for Thyristor', 'Voltage & Current Commutation of Thyristor', 'Gate Drive Circuits for MOSFET & IGBT'] },
+      { unit: 'Unit 2: Thyristor Rectifiers (8 hrs)', topics: ['1-Phase Half-Wave & Full-Wave Rectifiers', '1-Phase Full-Bridge Rectifier (R & Highly Inductive Load)', '3-Phase Full-Bridge Rectifier (R & Highly Inductive Load)', 'Input Current Waveshape & Power Factor'] },
+      { unit: 'Unit 3: DC-DC Converter (4 hrs)', topics: ['Elementary Chopper with Active Switch & Diode', 'Concepts of Duty Ratio & Average Voltage'] },
+      { unit: 'Unit 4: Buck-Boost Converter (6 hrs)', topics: ['Buck Converter Power Circuit, Steady-State Waveforms & Control', 'Boost Converter Power Circuit, Waveforms & Voltage Relation'] },
+      { unit: 'Unit 5: Single-Phase Voltage Source Inverter (8 hrs)', topics: ['1-Phase VSI Power Circuit & Switch States', 'Square Wave Operation & Average Voltage', 'Bipolar & Unipolar Sinusoidal PWM, Modulation Index'] },
+      { unit: 'Unit 6: 3-Phase Voltage Source Inverter (7 hrs)', topics: ['3-Phase VSI Power Circuit & Instantaneous Voltages', '3-Phase Sinusoidal Modulation & Current Source Inverter (CSI)'] }
+    ],
+    '103503': [
+      { unit: 'Unit 1: Fundamentals of Microprocessors & Microcontrollers (7 hrs)', topics: ['8-bit Microprocessor & Microcontroller Architecture', 'Comparison of 8-bit, 16-bit & 32-bit Microcontrollers', 'Embedded Systems Characteristics & Overview of 8051 Family'] },
+      { unit: 'Unit 2: The 8086 Microprocessor (8 hrs)', topics: ['8086 Architecture, Addressing Modes & Instruction Set', 'Assembler Directives, Assembly Programs, Procedures & Macros', '8086 Pin Diagram: Minimum & Maximum Mode Operation'] },
+      { unit: 'Unit 3: The 8051 Architecture (8 hrs)', topics: ['Internal Block Diagram, CPU, ALU, Buses, Registers & SFRs', 'Clock, RESET, Stack Pointer, Program Counter & I/O Ports', 'Data & Program Memory Structures, Timing Diagrams'] },
+      { unit: 'Unit 4: 8051 Instruction Set & Programming (9 hrs)', topics: ['All 8051 Addressing Modes & Data Types', 'Data Transfer, Arithmetic, Logical, Branch & Bit Manipulation Instructions', 'Assembly & C Language Programs, Debugging Tools'] },
+      { unit: 'Unit 5: 8051 Memory & I/O Interfacing (7 hrs)', topics: ['Memory/I/O Expansion Buses & Wait States', 'Interfacing GPIO, ADC, DAC, Timers, Counters, Keyboard & Display', 'Sensors, Actuators, RS232, USB, Interrupt & DMA Controllers'] },
+      { unit: 'Unit 6: External Communication Interface (6 hrs)', topics: ['Synchronous & Asynchronous Communication', 'RS232, SPI, I2C, Bluetooth & ZigBee Protocols'] }
+    ],
+    '103504': [
+      { unit: 'Unit 1: Measurement, Error & Instruments (7 hrs)', topics: ['Accuracy, Precision, Significant Figures & Types of Errors', 'IEEE & Electrical Standards of Measurement', 'Deflecting Torque: PMMC, MI, Dynamometer & Induction Meters', 'Wattmeters, Energy Meters, Frequency & Power Factor Meters'] },
+      { unit: 'Unit 2: Measurement of Resistance (7 hrs)', topics: ['Low Resistance by Kelvin Double Bridge', 'Medium & High Resistance, Insulation Resistance & Megohmmeter', 'Online Insulation Testing & Earth Resistance Measurement'] },
+      { unit: 'Unit 3: Measurement of Inductance (7 hrs)', topics: ['Self Inductance by Ammeter-Voltmeter & AC Bridges (Maxwell, Hay, Anderson)', 'Mutual Inductance by Felici Method'] },
+      { unit: 'Unit 4: Galvanometers (7 hrs)', topics: ['D’Arsonval, Vibration & Ballistic Galvanometers', 'Damping, Logarithmic Decrement, Calibration & Constants', 'Measurement of Flux & Magnetic Field'] },
+      { unit: 'Unit 5: Potentiometers (7 hrs)', topics: ['DC Potentiometers (Crompton, Vernier, Constant Resistance, Deflection)', 'AC Potentiometers (Drysdale-Tinsley & Gall-Tinsley)'] },
+      { unit: 'Unit 6: Instrument Transformers & Electronic Instruments (7 hrs)', topics: ['CT & PT Construction, Theory, Characteristics & Testing', 'Amplified DC Meters, True RMS Voltmeter, DVM & Q-Meter', 'Analog & Digital Storage Oscilloscopes (DSO), Phase & Frequency Measurement'] }
+    ],
+    '103505': [
+      { unit: 'Unit 1: Introduction to Entrepreneurship (7 hrs)', topics: ['Concepts, Significance & Historical Perspectives', 'Key Theories of Entrepreneurship'] },
+      { unit: 'Unit 2: Idea Generation & Evaluation (7 hrs)', topics: ['Generating Innovative Business Ideas', 'Feasibility & Viability Criteria, Problem-Solving'] },
+      { unit: 'Unit 3: Business Planning (7 hrs)', topics: ['Marketing, HR, Operations & Financial Projections', 'Use of AI & Technology in Business Planning'] },
+      { unit: 'Unit 4: Financing and Funding (7 hrs)', topics: ['Bootstrapping, Venture Capital & Angel Investors', 'Evaluating Funding Pros/Cons & Startup Financial Plan'] },
+      { unit: 'Unit 5: Field Work and Projects (7 hrs)', topics: ['Interviews, Surveys & Market Observations', 'Group Startup Simulation Projects & Recommendations'] },
+      { unit: 'Unit 6: Case Studies & Contemporary Topics (7 hrs)', topics: ['Startup Success & Failure Case Studies', 'Sustainability, Social Entrepreneurship & Ethics'] }
+    ],
+    '103506': [
+      { unit: 'Unit 1: Indian Constitution Core Modules', topics: ['Preamble, Salient Features & Fundamental Rights', 'Directive Principles of State Policy (DPSP) & Fundamental Duties', 'Union & State Executive, Parliament & Judiciary', 'Emergency Provisions, Amendments & Local Self-Government'] }
+    ],
+    '103501P': [{ unit: 'Power System-I Lab Practicals', topics: ['ABCD Parameters of Transmission Line', 'Ferranti Effect & String Efficiency of Insulators', 'Earth Resistance & Cable Dielectric Testing', 'Per-Unit & Load Flow Simulation'] }],
+    '103502P': [{ unit: 'Power Electronics Lab Practicals', topics: ['SCR, MOSFET & IGBT Characteristics & Firing Circuits', '1-Phase & 3-Phase Controlled Rectifiers', 'Buck & Boost DC-DC Converter Waveforms', '1-Phase & 3-Phase PWM Inverter Experiments'] }],
+    '103503P': [{ unit: 'MP&MC Lab Practicals', topics: ['8086 Arithmetic & Logical Assembly Programs', '8051 Data Transfer, Timer & Counter Programming', 'LED, Seven-Segment, LCD & Keyboard Interfacing', 'ADC/DAC & Stepper Motor Interfacing with 8051'] }],
+    '103504P': [{ unit: 'EM&I Lab Practicals', topics: ['Calibration of Wattmeter & Energy Meter', 'Low Resistance Measurement via Kelvin Double Bridge', 'Inductance Measurement via Maxwell & Anderson Bridges', 'CT/PT Testing & DSO Phase/Frequency Measurement'] }]
+  };
 
-let selectedDay = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date().getDay()];
-if (selectedDay === 'Sun') selectedDay = 'Mon';
+  const STORAGE_KEY = 'beu_ee_5th_tracker_v3';
+  const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
-function saveState() {
-  localStorage.setItem('beu_5th_ee_m3_v2', JSON.stringify(appState));
-}
-
-function showToast(msg) {
-  const t = document.getElementById('toastMsg');
-  t.textContent = msg;
-  t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 2200);
-}
-
-function applyTheme() {
-  document.documentElement.setAttribute('data-theme', appState.theme);
-  document.getElementById('themeBtn').textContent = appState.theme === 'dark' ? '☀️' : '🌙';
-}
-
-function toggleTheme() {
-  appState.theme = appState.theme === 'dark' ? 'light' : 'dark';
-  applyTheme();
-  saveState();
-  showToast(appState.theme === 'dark' ? 'AMOLED Dark Theme Active' : 'Vibrant Light Theme Active');
-}
-
-function switchTab(tabName, btnEl) {
-  document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active'));
-  document.getElementById('tab-' + tabName).classList.add('active');
-  document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
-  btnEl.classList.add('active');
-}
-
-function getAdvice(attended, total) {
-  if (total === 0) return { text: 'No classes yet', cls: 'status-safe', color: '#0D8A4E' };
-  const pct = (attended / total) * 100;
-  if (pct >= 75) {
-    const canBunk = Math.floor((attended - 0.75 * total) / 0.75);
-    return {
-      text: canBunk > 0 ? `Safe • Can bunk ${canBunk} class${canBunk > 1 ? 'es' : ''}` : 'On Border • Attend next',
-      cls: canBunk > 0 ? 'status-safe' : 'status-warn',
-      color: canBunk > 0 ? '#0D8A4E' : '#B86E00'
-    };
-  } else {
-    const need = Math.ceil((0.75 * total - attended) / 0.25);
-    return {
-      text: `Shortage • Attend next ${need} class${need > 1 ? 'es' : ''}`,
-      cls: 'status-danger',
-      color: '#BA1A1A'
-    };
+  function getTodayISO() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
   }
-}
 
-function markAttendance(subId, isPresent) {
-  const sub = appState.subjects.find(s => s.id === subId);
-  if (!sub) return;
-  const prevPct = sub.total > 0 ? (sub.attended / sub.total) * 100 : 0;
-  appState.history.push({ subId, prevAttended: sub.attended, prevTotal: sub.total });
-  if (appState.history.length > 30) appState.history.shift();
-  sub.total += 1;
-  if (isPresent) sub.attended += 1;
-  const newPct = (sub.attended / sub.total) * 100;
-  saveState();
-  renderAll();
-  showToast(isPresent ? `✅ Marked Present in ${sub.name.split(' ')[0]}` : `❌ Marked Absent in ${sub.name.split(' ')[0]}`);
-  if (isPresent && prevPct < 75 && newPct >= 75) {
-    triggerConfetti();
-    showToast(`🎉 75% Target Reached in ${sub.name.split(' ')[0]}!`);
+  let state = {
+    group: 'G1',
+    target: 75,
+    selectedDate: getTodayISO(),
+    activeTab: 'daily',
+    calYear: 2026,
+    calMonth: 10, // 0-indexed (10 = November)
+    bioFilter: 'ALL',
+    subFilter: 'ALL',
+    histFilter: 'ALL',
+    syllabusSubject: '103501',
+    attendance: {}, // { 'YYYY-MM-DD': { slotId: 'P'|'A'|'NC' } }
+    extraClasses: {}, // { 'YYYY-MM-DD': [ { slotId, time, subjectId, label } ] }
+    biometric: {}, // { 'YYYY-MM-DD': { status: 'P'|'A'|'H', inTime, outTime, remark } }
+    syllabusDone: {} // { 'subId_uIdx_tIdx': true }
+  };
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('beu_ee_5th_tracker_v2') || localStorage.getItem('beu_ee_5th_tracker_v1');
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        state = Object.assign({}, state, parsed);
+      }
+    } catch (e) {}
+    const dParts = state.selectedDate.split('-');
+    if (dParts.length === 3) {
+      state.calYear = parseInt(dParts[0], 10);
+      state.calMonth = parseInt(dParts[1], 10) - 1;
+    }
   }
-}
 
-function undoAttendance(subId) {
-  for (let i = appState.history.length - 1; i >= 0; i--) {
-    if (appState.history[i].subId === subId) {
-      const item = appState.history.splice(i, 1)[0];
-      const sub = appState.subjects.find(s => s.id === subId);
-      if (sub) {
-        sub.attended = item.prevAttended;
-        sub.total = item.prevTotal;
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {}
+  }
+
+  let snackTimer = null;
+  function showSnack(msg) {
+    const el = document.getElementById('snackbar');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(snackTimer);
+    snackTimer = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+
+  function getSlotsForDate(dateStr) {
+    const [y, m, d] = dateStr.split('-').map(Number);
+    const dow = new Date(y, m - 1, d).getDay();
+    const base = (TIMETABLE[dow] || []).filter(s => s.group === 'ALL' || s.group === state.group);
+    const extras = state.extraClasses[dateStr] || [];
+    return [...base, ...extras];
+  }
+
+  function computeMetrics() {
+    const subStats = {};
+    SUBJECTS.forEach(s => { subStats[s.id] = { present: 0, total: 0 }; });
+
+    let totalPresent = 0;
+    let totalConducted = 0;
+
+    Object.keys(state.attendance).forEach(dateStr => {
+      const dayMap = state.attendance[dateStr] || {};
+      const slots = getSlotsForDate(dateStr);
+      const slotSubMap = {};
+      slots.forEach(sl => { slotSubMap[sl.slotId] = sl.subjectId; });
+
+      Object.keys(dayMap).forEach(slotId => {
+        const status = dayMap[slotId];
+        const subId = slotSubMap[slotId];
+        if (!subId || !subStats[subId]) return;
+        if (status === 'P') {
+          subStats[subId].present++;
+          subStats[subId].total++;
+          totalPresent++;
+          totalConducted++;
+        } else if (status === 'A') {
+          subStats[subId].total++;
+          totalConducted++;
+        }
+      });
+    });
+
+    let bioPresent = 0;
+    let bioWorking = 0;
+    Object.keys(state.biometric).forEach(dateStr => {
+      const b = state.biometric[dateStr];
+      if (!b || !b.status) return;
+      if (b.status === 'P') { bioPresent++; bioWorking++; }
+      else if (b.status === 'A') { bioWorking++; }
+    });
+
+    let sylTotal = 0;
+    let sylDone = 0;
+    Object.keys(SYLLABUS).forEach(subId => {
+      SYLLABUS[subId].forEach((u, uIdx) => {
+        u.topics.forEach((_, tIdx) => {
+          sylTotal++;
+          if (state.syllabusDone[`${subId}_${uIdx}_${tIdx}`]) sylDone++;
+        });
+      });
+    });
+
+    return { subStats, totalPresent, totalConducted, bioPresent, bioWorking, sylDone, sylTotal };
+  }
+
+  function getGuidance(present, total, targetPct) {
+    if (total === 0) return { text: 'No classes recorded yet', cls: 'badge-blue' };
+    const pct = (present / total) * 100;
+    const req = targetPct / 100;
+    if (pct >= targetPct) {
+      const canMiss = Math.floor((present - req * total) / req);
+      return {
+        text: canMiss > 0 ? `Safe • Can miss ${canMiss} class${canMiss > 1 ? 'es' : ''}` : 'On track • Do not miss next class',
+        cls: 'badge-green'
+      };
+    } else {
+      const need = Math.ceil((req * total - present) / (1 - req));
+      return {
+        text: `Short • Attend next ${need} class${need > 1 ? 'es' : ''}`,
+        cls: 'badge-red'
+      };
+    }
+  }
+
+  function renderKPIs(m) {
+    const classPct = m.totalConducted ? ((m.totalPresent / m.totalConducted) * 100).toFixed(1) : '0.0';
+    const bioPct = m.bioWorking ? ((m.bioPresent / m.bioWorking) * 100).toFixed(1) : '0.0';
+    const sylPct = m.sylTotal ? ((m.sylDone / m.sylTotal) * 100).toFixed(1) : '0.0';
+
+    const cColor = m.totalConducted === 0 ? 'var(--primary)' : (parseFloat(classPct) >= state.target ? 'var(--green)' : 'var(--red)');
+    const bColor = m.bioWorking === 0 ? 'var(--purple)' : (parseFloat(bioPct) >= state.target ? 'var(--green)' : 'var(--red)');
+
+    document.getElementById('kpiRibbon').innerHTML = `
+      <div class="kpi-card">
+        <div class="kpi-label"><span>Class Attendance</span><span class="badge ${parseFloat(classPct) >= state.target || m.totalConducted === 0 ? 'badge-green' : 'badge-red'}">Target ${state.target}%</span></div>
+        <div class="kpi-val" style="color:${cColor}">${classPct}%</div>
+        <div class="kpi-sub">${m.totalPresent} / ${m.totalConducted} Classes Present</div>
+        <div class="progress-track"><div class="progress-fill" style="width:${Math.min(100, classPct)}%;background:${cColor};"></div></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label"><span>Biometric Attendance</span><span class="badge badge-purple">GEC Punch</span></div>
+        <div class="kpi-val" style="color:${bColor}">${bioPct}%</div>
+        <div class="kpi-sub">${m.bioPresent} / ${m.bioWorking} Working Days</div>
+        <div class="progress-track"><div class="progress-fill" style="width:${Math.min(100, bioPct)}%;background:${bColor};"></div></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label"><span>BEU Syllabus Progress</span><span class="badge badge-blue">Sem V EE</span></div>
+        <div class="kpi-val" style="color:var(--primary)">${sylPct}%</div>
+        <div class="kpi-sub">${m.sylDone} / ${m.sylTotal} Topics Completed</div>
+        <div class="progress-track"><div class="progress-fill" style="width:${Math.min(100, sylPct)}%;background:var(--primary);"></div></div>
+      </div>
+    `;
+  }
+
+  function renderDaily() {
+    const dateStr = state.selectedDate;
+    document.getElementById('selectedDateInput').value = dateStr;
+    const [y, m, d] = dateStr.split('-').map(Number);
+    const dow = new Date(y, m - 1, d).getDay();
+    document.getElementById('dayNameBadge').textContent = `${DAYS[dow]} • ${dateStr}`;
+
+    const slots = getSlotsForDate(dateStr);
+    const dayMap = state.attendance[dateStr] || {};
+    let pCount = 0, aCount = 0, ncCount = 0;
+
+    slots.forEach(sl => {
+      const st = dayMap[sl.slotId];
+      if (st === 'P') pCount++;
+      else if (st === 'A') aCount++;
+      else if (st === 'NC') ncCount++;
+    });
+
+    const conducted = pCount + aCount;
+    const dayPct = conducted ? Math.round((pCount / conducted) * 100) : 0;
+
+    document.getElementById('dailySummaryBanner').innerHTML = `
+      <div>
+        <div style="font-size:12px;font-weight:700;color:var(--primary);">Selected Date Summary (${dateStr})</div>
+        <div style="font-size:18px;font-weight:700;margin-top:2px;">${pCount} / ${conducted} Classes Present (${dayPct}%)</div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <span class="badge badge-green">Present: ${pCount}</span>
+        <span class="badge badge-red">Absent: ${aCount}</span>
+        <span class="badge badge-blue">No Class: ${ncCount}</span>
+      </div>
+    `;
+
+    // Biometric strip
+    const bio = state.biometric[dateStr] || { status: '', inTime: '', outTime: '', remark: '' };
+    document.getElementById('dailyBioBtns').innerHTML = `
+      <button class="att-btn ${bio.status === 'P' ? 'active-P' : ''}" data-action="mark-bio" data-status="P">Present (P)</button>
+      <button class="att-btn ${bio.status === 'A' ? 'active-A' : ''}" data-action="mark-bio" data-status="A">Absent (A)</button>
+      <button class="att-btn ${bio.status === 'H' ? 'active-H' : ''}" data-action="mark-bio" data-status="H">Holiday</button>
+    `;
+    document.getElementById('bioInTime').value = bio.inTime || '';
+    document.getElementById('bioOutTime').value = bio.outTime || '';
+    document.getElementById('bioRemarkInput').value = bio.remark || '';
+
+    // Class list
+    const listEl = document.getElementById('dailyClassList');
+    if (slots.length === 0) {
+      listEl.innerHTML = `<div style="text-align:center;padding:24px;color:var(--text-muted);font-size:13px;">Sunday / Holiday — No regular classes scheduled. Use <strong>+ Extra Class</strong> if needed.</div>`;
+      return;
+    }
+
+    listEl.innerHTML = slots.map(sl => {
+      const sub = SUBJECTS.find(s => s.id === sl.subjectId) || { name: sl.label, code: '' };
+      const st = dayMap[sl.slotId] || '';
+      return `
+        <div class="class-item">
+          <div class="class-info">
+            <div class="class-time">${sl.time} • ${sub.code}</div>
+            <div class="class-name">${sl.label}</div>
+            <div class="class-meta">${sub.name}</div>
+          </div>
+          <div class="att-btn-group">
+            <button class="att-btn ${st === 'P' ? 'active-P' : ''}" data-action="mark-class" data-slot="${sl.slotId}" data-status="P">P</button>
+            <button class="att-btn ${st === 'A' ? 'active-A' : ''}" data-action="mark-class" data-slot="${sl.slotId}" data-status="A">A</button>
+            <button class="att-btn ${st === 'NC' ? 'active-NC' : ''}" data-action="mark-class" data-slot="${sl.slotId}" data-status="NC">NC</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderBiometricTab(m) {
+    const bioPct = m.bioWorking ? ((m.bioPresent / m.bioWorking) * 100).toFixed(1) : '0.0';
+    const guide = getGuidance(m.bioPresent, m.bioWorking, state.target);
+
+    document.getElementById('bioOverviewCard').innerHTML = `
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">Biometric Attendance Overview</h3>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">Mandatory Target: ${state.target}%</div>
+        </div>
+        <span class="badge ${guide.cls}">${guide.text}</span>
+      </div>
+      <div style="font-size:28px;font-weight:700;color:var(--purple);">${m.bioPresent} / ${m.bioWorking} Days (${bioPct}%)</div>
+      <div class="progress-track"><div class="progress-fill" style="width:${Math.min(100, bioPct)}%;background:var(--purple);"></div></div>
+    `;
+
+    const dates = Object.keys(state.biometric).filter(d => state.biometric[d] && state.biometric[d].status).sort().reverse();
+    const filtered = dates.filter(d => state.bioFilter === 'ALL' || state.biometric[d].status === state.bioFilter);
+
+    const logEl = document.getElementById('bioLogList');
+    if (filtered.length === 0) {
+      logEl.innerHTML = `<div style="text-align:center;padding:20px;color:var(--text-muted);font-size:13px;">No biometric records found for this filter.</div>`;
+      return;
+    }
+
+    logEl.innerHTML = filtered.map(d => {
+      const b = state.biometric[d];
+      const badgeCls = b.status === 'P' ? 'badge-green' : (b.status === 'A' ? 'badge-red' : 'badge-purple');
+      const label = b.status === 'P' ? 'Present' : (b.status === 'A' ? 'Absent' : 'Holiday');
+      return `
+        <div class="class-item">
+          <div class="class-info">
+            <div class="class-name">${d} <span class="badge ${badgeCls}" style="margin-left:6px;">${label}</span></div>
+            <div class="class-meta">In: ${b.inTime || '--:--'} • Out: ${b.outTime || '--:--'} ${b.remark ? '• ' + b.remark : ''}</div>
+          </div>
+          <button class="btn btn-tonal" data-action="jump-date" data-date="${d}">Edit →</button>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderSubjects(m) {
+    const grid = document.getElementById('subjectSummaryGrid');
+    const items = SUBJECTS.filter(sub => {
+      const st = m.subStats[sub.id];
+      const pct = st.total ? (st.present / st.total) * 100 : 100;
+      if (state.subFilter === 'THEORY') return sub.type === 'THEORY';
+      if (state.subFilter === 'LAB') return sub.type === 'LAB';
+      if (state.subFilter === 'LOW') return st.total > 0 && pct < state.target;
+      return true;
+    });
+
+    if (items.length === 0) {
+      grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:20px;color:var(--text-muted);font-size:13px;">No subjects match this filter.</div>`;
+      return;
+    }
+
+    grid.innerHTML = items.map(sub => {
+      const st = m.subStats[sub.id];
+      const pct = st.total ? ((st.present / st.total) * 100).toFixed(1) : '0.0';
+      const isOk = st.total === 0 || parseFloat(pct) >= state.target;
+      const guide = getGuidance(st.present, st.total, state.target);
+      return `
+        <div class="kpi-card">
+          <div class="kpi-label">
+            <span>${sub.code} • ${sub.type}</span>
+            <span class="badge ${isOk ? 'badge-green' : 'badge-red'}">${pct}%</span>
+          </div>
+          <div style="font-size:15px;font-weight:700;margin-top:6px;">${sub.name}</div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">${sub.teacher}</div>
+          <div style="font-size:13px;font-weight:700;margin-top:8px;">${st.present} / ${st.total} Classes</div>
+          <div class="progress-track"><div class="progress-fill" style="width:${Math.min(100, pct)}%;background:${isOk ? 'var(--green)' : 'var(--red)'};"></div></div>
+          <div style="margin-top:8px;"><span class="badge ${guide.cls}">${guide.text}</span></div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderHistory() {
+    // Calendar
+    const y = state.calYear;
+    const m = state.calMonth;
+    document.getElementById('calMonthLabel').textContent = `${MONTHS[m]} ${y}`;
+    const firstDay = new Date(y, m, 1).getDay();
+    const daysInMonth = new Date(y, m + 1, 0).getDate();
+
+    let calHTML = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(d => `<div class="cal-head">${d}</div>`).join('');
+    for (let i = 0; i < firstDay; i++) calHTML += `<div class="cal-cell empty"></div>`;
+
+    for (let day = 1; day <= daysInMonth; day++) {
+      const dStr = `${y}-${String(m + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+      const dayMap = state.attendance[dStr] || {};
+      const slots = getSlotsForDate(dStr);
+      let p = 0, a = 0;
+      slots.forEach(sl => {
+        if (dayMap[sl.slotId] === 'P') p++;
+        else if (dayMap[sl.slotId] === 'A') a++;
+      });
+      const tot = p + a;
+      let cls = '';
+      if (tot > 0) {
+        const pct = (p / tot) * 100;
+        cls = pct >= state.target ? 'good' : (pct >= 50 ? 'warn' : 'bad');
+      }
+      if (dStr === state.selectedDate) cls += ' selected';
+      const bio = state.biometric[dStr];
+      const bioDot = bio && bio.status ? `<span style="font-size:10px;font-weight:700;color:var(--purple);">B:${bio.status}</span>` : '';
+
+      calHTML += `
+        <div class="cal-cell ${cls}" data-action="jump-date" data-date="${dStr}">
+          <div style="display:flex;justify-content:space-between;font-weight:700;"><span>${day}</span>${bioDot}</div>
+          <div style="font-size:10px;color:var(--text-muted);">${tot > 0 ? `${p}/${tot}` : ''}</div>
+        </div>
+      `;
+    }
+    document.getElementById('calendarGrid').innerHTML = calHTML;
+
+    // Combined Date List
+    const allDates = Array.from(new Set([...Object.keys(state.attendance), ...Object.keys(state.biometric)])).sort().reverse();
+    const listEl = document.getElementById('historyLogList');
+
+    const rows = allDates.map(dStr => {
+      const dayMap = state.attendance[dStr] || {};
+      const slots = getSlotsForDate(dStr);
+      let p = 0, a = 0;
+      const tags = [];
+      slots.forEach(sl => {
+        const st = dayMap[sl.slotId];
+        if (st === 'P') { p++; tags.push(`<span class="badge badge-green">${sl.label}: P</span>`); }
+        else if (st === 'A') { a++; tags.push(`<span class="badge badge-red">${sl.label}: A</span>`); }
+        else if (st === 'NC') { tags.push(`<span class="badge badge-blue">${sl.label}: NC</span>`); }
+      });
+      const bio = state.biometric[dStr] || {};
+      if (tags.length === 0 && !bio.status) return null;
+
+      if (state.histFilter === 'ABSENT' && a === 0) return null;
+      if (state.histFilter === 'BIO_P' && bio.status !== 'P') return null;
+      if (state.histFilter === 'BIO_A' && bio.status !== 'A') return null;
+
+      const tot = p + a;
+      const pct = tot ? Math.round((p / tot) * 100) : 0;
+      const bioBadge = bio.status ? `<span class="badge ${bio.status === 'P' ? 'badge-purple' : 'badge-red'}">Biometric: ${bio.status}</span>` : '';
+
+      return `
+        <div class="class-item" style="align-items:flex-start;">
+          <div class="class-info">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+              <strong style="font-size:14px;">${dStr}</strong>
+              <span class="badge badge-blue">${p} / ${tot} Present (${pct}%)</span>
+              ${bioBadge}
+            </div>
+            <div style="display:flex;gap:5px;flex-wrap:wrap;">${tags.join('')}</div>
+          </div>
+          <button class="btn btn-tonal" data-action="jump-date" data-date="${dStr}">Edit →</button>
+        </div>
+      `;
+    }).filter(Boolean);
+
+    listEl.innerHTML = rows.length ? rows.join('') : `<div style="text-align:center;padding:20px;color:var(--text-muted);font-size:13px;">No recorded history entries for this filter yet.</div>`;
+  }
+
+  function renderSyllabus() {
+    const sel = document.getElementById('syllabusSubjectSelect');
+    if (sel.options.length === 0) {
+      Object.keys(SYLLABUS).forEach(subId => {
+        const sub = SUBJECTS.find(s => s.id === subId);
+        const opt = document.createElement('option');
+        opt.value = subId;
+        opt.textContent = `${sub.code} — ${sub.name}`;
+        sel.appendChild(opt);
+      });
+    }
+    sel.value = state.syllabusSubject;
+
+    const units = SYLLABUS[state.syllabusSubject] || [];
+    let tot = 0, done = 0;
+    units.forEach((u, uIdx) => u.topics.forEach((_, tIdx) => {
+      tot++;
+      if (state.syllabusDone[`${state.syllabusSubject}_${uIdx}_${tIdx}`]) done++;
+    }));
+    const pct = tot ? Math.round((done / tot) * 100) : 0;
+
+    document.getElementById('syllabusSubjectHeader').innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;">
+        <span>Completed: ${done} / ${tot} Topics</span>
+        <span style="color:var(--primary);">${pct}%</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" style="width:${pct}%;background:var(--primary);"></div></div>
+    `;
+
+    document.getElementById('syllabusUnitsContainer').innerHTML = units.map((u, uIdx) => `
+      <div class="unit-box">
+        <div style="font-size:14px;font-weight:700;margin-bottom:8px;color:var(--primary);">${u.unit}</div>
+        ${u.topics.map((t, tIdx) => {
+          const key = `${state.syllabusSubject}_${uIdx}_${tIdx}`;
+          const checked = !!state.syllabusDone[key];
+          return `
+            <label class="topic-row">
+              <input type="checkbox" data-action="toggle-topic" data-key="${key}" ${checked ? 'checked' : ''} />
+              <span class="${checked ? 'topic-done' : ''}">${t}</span>
+            </label>
+          `;
+        }).join('')}
+      </div>
+    `).join('');
+  }
+
+  function renderAll() {
+    document.getElementById('grpG1').classList.toggle('active', state.group === 'G1');
+    document.getElementById('grpG2').classList.toggle('active', state.group === 'G2');
+    document.getElementById('tgt75').classList.toggle('active', state.target === 75);
+    document.getElementById('tgt25').classList.toggle('active', state.target === 25);
+    document.getElementById('customTargetInput').value = state.target;
+
+    const tabs = ['daily', 'biometric', 'subjects', 'history', 'syllabus'];
+    tabs.forEach(t => {
+      document.getElementById(`tab-${t}`).classList.toggle('hidden', state.activeTab !== t);
+    });
+    document.querySelectorAll('.nav-item').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.tab === state.activeTab);
+    });
+
+    const extraSel = document.getElementById('extraSubjectSelect');
+    if (extraSel.options.length === 0) {
+      SUBJECTS.forEach(s => {
+        const opt = document.createElement('option');
+        opt.value = s.id;
+        opt.textContent = `${s.code} - ${s.name}`;
+        extraSel.appendChild(opt);
+      });
+    }
+
+    const metrics = computeMetrics();
+    renderKPIs(metrics);
+    if (state.activeTab === 'daily') renderDaily();
+    if (state.activeTab === 'biometric') renderBiometricTab(metrics);
+    if (state.activeTab === 'subjects') renderSubjects(metrics);
+    if (state.activeTab === 'history') renderHistory();
+    if (state.activeTab === 'syllabus') renderSyllabus();
+  }
+
+  // Global Delegated Click Handler
+  document.addEventListener('click', function(e) {
+    const target = e.target.closest('[data-action]');
+    if (!target) return;
+    const action = target.dataset.action;
+
+    if (action === 'switch-tab') {
+      state.activeTab = target.dataset.tab;
+      saveState();
+      renderAll();
+    } else if (action === 'set-group') {
+      state.group = target.dataset.group;
+      saveState();
+      renderAll();
+      showSnack(`Switched to Group ${state.group}`);
+    } else if (action === 'set-target') {
+      state.target = parseInt(target.dataset.target, 10);
+      saveState();
+      renderAll();
+      showSnack(`Mandatory target set to ${state.target}%`);
+    } else if (action === 'shift-date') {
+      const delta = parseInt(target.dataset.delta, 10);
+      const [y, m, d] = state.selectedDate.split('-').map(Number);
+      const dt = new Date(y, m - 1, d + delta);
+      state.selectedDate = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+      saveState();
+      renderAll();
+    } else if (action === 'set-today') {
+      state.selectedDate = getTodayISO();
+      saveState();
+      renderAll();
+    } else if (action === 'mark-class') {
+      const slotId = target.dataset.slot;
+      const st = target.dataset.status;
+      if (!state.attendance[state.selectedDate]) state.attendance[state.selectedDate] = {};
+      if (state.attendance[state.selectedDate][slotId] === st) {
+        delete state.attendance[state.selectedDate][slotId];
+      } else {
+        state.attendance[state.selectedDate][slotId] = st;
       }
       saveState();
       renderAll();
-      showToast('↩️ Last entry undone');
-      return;
+    } else if (action === 'mark-all-present') {
+      const slots = getSlotsForDate(state.selectedDate);
+      if (!state.attendance[state.selectedDate]) state.attendance[state.selectedDate] = {};
+      slots.forEach(sl => { state.attendance[state.selectedDate][sl.slotId] = 'P'; });
+      saveState();
+      renderAll();
+      showSnack('All classes marked Present');
+    } else if (action === 'toggle-extra-form') {
+      document.getElementById('extraClassDrawer').classList.toggle('hidden');
+    } else if (action === 'add-extra-class') {
+      const subId = document.getElementById('extraSubjectSelect').value;
+      const timeVal = document.getElementById('extraTimeInput').value.trim() || 'Extra Class';
+      const sub = SUBJECTS.find(s => s.id === subId);
+      if (!state.extraClasses[state.selectedDate]) state.extraClasses[state.selectedDate] = [];
+      state.extraClasses[state.selectedDate].push({
+        slotId: 'ext-' + Date.now(),
+        time: timeVal,
+        subjectId: subId,
+        label: `${sub.short} (Extra)`,
+        group: 'ALL'
+      });
+      document.getElementById('extraTimeInput').value = '';
+      document.getElementById('extraClassDrawer').classList.add('hidden');
+      saveState();
+      renderAll();
+      showSnack('Extra class added');
+    } else if (action === 'mark-bio') {
+      const st = target.dataset.status;
+      const cur = state.biometric[state.selectedDate] || {};
+      cur.status = cur.status === st ? '' : st;
+      state.biometric[state.selectedDate] = cur;
+      saveState();
+      renderAll();
+      showSnack(`Biometric updated: ${cur.status || 'Cleared'}`);
+    } else if (action === 'jump-date') {
+      state.selectedDate = target.dataset.date;
+      state.activeTab = 'daily';
+      saveState();
+      renderAll();
+    } else if (action === 'set-bio-filter') {
+      state.bioFilter = target.dataset.filter;
+      target.parentElement.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+      target.classList.add('active');
+      renderAll();
+    } else if (action === 'set-sub-filter') {
+      state.subFilter = target.dataset.filter;
+      target.parentElement.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+      target.classList.add('active');
+      renderAll();
+    } else if (action === 'set-hist-filter') {
+      state.histFilter = target.dataset.filter;
+      target.parentElement.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+      target.classList.add('active');
+      renderAll();
+    } else if (action === 'shift-cal-month') {
+      state.calMonth += parseInt(target.dataset.delta, 10);
+      if (state.calMonth < 0) { state.calMonth = 11; state.calYear--; }
+      if (state.calMonth > 11) { state.calMonth = 0; state.calYear++; }
+      renderHistory();
+    } else if (action === 'backup-json') {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `BEU_5th_Sem_Backup_${getTodayISO()}.json`;
+      a.click();
+      showSnack('Backup JSON downloaded');
+    } else if (action === 'trigger-restore') {
+      document.getElementById('restoreFileInput').click();
+    } else if (action === 'export-csv') {
+      const m = computeMetrics();
+      let csv = 'Course Code,Subject,Type,Present,Conducted,Percentage\n';
+      SUBJECTS.forEach(s => {
+        const st = m.subStats[s.id];
+        const pct = st.total ? ((st.present / st.total) * 100).toFixed(1) : '0.0';
+        csv += `"${s.code}","${s.name}","${s.type}",${st.present},${st.total},${pct}%\n`;
+      });
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `BEU_Attendance_Report_${getTodayISO()}.csv`;
+      a.click();
+      showSnack('CSV Report exported');
     }
-  }
-  showToast('Nothing to undo for this subject');
-}
-
-function renderSubjects() {
-  const container = document.getElementById('subjectsContainer');
-  container.innerHTML = '';
-  let sumAtt = 0, sumTot = 0;
-
-  appState.subjects.forEach((sub, idx) => {
-    sumAtt += sub.attended;
-    sumTot += sub.total;
-    const pct = sub.total > 0 ? ((sub.attended / sub.total) * 100) : 0;
-    const pctStr = pct.toFixed(1) + '%';
-    const advice = getAdvice(sub.attended, sub.total);
-    const circ = 2 * Math.PI * 26;
-    const offset = circ - (Math.min(pct, 100) / 100) * circ;
-
-    const card = document.createElement('div');
-    card.className = 'subject-card';
-    card.style.animationDelay = `${idx * 0.06}s`;
-    card.innerHTML = `
-      <div class="card-top">
-        <div class="sub-meta">
-          <div class="sub-code-row">
-            <span class="sub-code">${sub.code}</span>
-            <span class="sub-type">${sub.type}</span>
-          </div>
-          <div class="sub-name">${sub.name}</div>
-          <span class="sub-advice ${advice.cls}">${advice.text}</span>
-        </div>
-        <div class="card-gauge">
-          <svg viewBox="0 0 64 64">
-            <circle cx="32" cy="32" r="26" fill="none" stroke="var(--md-sys-color-surface-container-high)" stroke-width="6"></circle>
-            <circle cx="32" cy="32" r="26" fill="none" stroke="${advice.color}" stroke-width="6" stroke-linecap="round"
-              stroke-dasharray="${circ.toFixed(2)}" stroke-dashoffset="${offset.toFixed(2)}"
-              style="transition: stroke-dashoffset 0.6s cubic-bezier(0.22, 1, 0.36, 1);"></circle>
-          </svg>
-          <span class="card-gauge-val" style="color:${advice.color}">${Math.round(pct)}%</span>
-        </div>
-      </div>
-      <div class="progress-track">
-        <div class="progress-fill" style="width:${Math.min(pct, 100)}%; background:${advice.color};"></div>
-      </div>
-      <div class="card-actions">
-        <div class="count-pill">${sub.attended} / ${sub.total} (${pctStr})</div>
-        <div class="btn-group">
-          <button class="act-btn btn-present" onclick="markAttendance('${sub.id}', true)">+ Present</button>
-          <button class="act-btn btn-absent" onclick="markAttendance('${sub.id}', false)">+ Absent</button>
-          <button class="act-btn btn-undo" onclick="undoAttendance('${sub.id}')" title="Undo">↩</button>
-        </div>
-      </div>
-    `;
-    container.appendChild(card);
   });
 
-  // Update Hero Ring & Stats
-  const overallPct = sumTot > 0 ? (sumAtt / sumTot) * 100 : 0;
-  document.getElementById('overallPctVal').textContent = overallPct.toFixed(1) + '%';
-  document.getElementById('totalAttendedVal').textContent = `${sumAtt}/${sumTot}`;
-  const heroCirc = 2 * Math.PI * 42;
-  const heroOffset = heroCirc - (Math.min(overallPct, 100) / 100) * heroCirc;
-  document.getElementById('heroRingCircle').style.strokeDashoffset = heroOffset.toFixed(2);
-
-  const heroGreet = document.getElementById('heroGreeting');
-  const heroText = document.getElementById('heroStatusText');
-  if (overallPct >= 75) {
-    heroGreet.textContent = 'You Are Above 75%! ⚡';
-    heroText.textContent = 'Great consistency! Your BEU end-sem eligibility is secure.';
-  } else {
-    heroGreet.textContent = 'Attendance Alert ⚠️';
-    heroText.textContent = 'Attend upcoming lectures to push your aggregate back above 75%.';
-  }
-}
-
-function renderTimetable() {
-  const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-  const chipsWrap = document.getElementById('dayChips');
-  chipsWrap.innerHTML = '';
-  days.forEach(d => {
-    const btn = document.createElement('button');
-    btn.className = 'day-chip' + (d === selectedDay ? ' active' : '');
-    btn.textContent = d;
-    btn.onclick = () => { selectedDay = d; renderTimetable(); };
-    chipsWrap.appendChild(btn);
-  });
-
-  const list = document.getElementById('timetableContainer');
-  list.innerHTML = '';
-  (ROUTINE[selectedDay] || []).forEach((slot, i) => {
-    const el = document.createElement('div');
-    el.className = 'slot-card';
-    el.style.animationDelay = `${i * 0.05}s`;
-    el.innerHTML = `
-      <div class="slot-time">${slot.time}</div>
-      <div>
-        <div style="font-family:'Outfit',sans-serif; font-weight:700; font-size:15px;">${slot.subject}</div>
-        <div style="font-size:12px; color:var(--md-sys-color-on-surface-variant); margin-top:2px;">${slot.room}</div>
-      </div>
-    `;
-    list.appendChild(el);
-  });
-}
-
-function toggleModule(key) {
-  appState.completedModules[key] = !appState.completedModules[key];
-  saveState();
-  renderSyllabus();
-  if (appState.completedModules[key]) showToast('📘 Module completed!');
-}
-
-function renderSyllabus() {
-  const container = document.getElementById('syllabusContainer');
-  container.innerHTML = '';
-  let doneCount = 0, totalCount = 0;
-
-  SYLLABUS_DATA.forEach((sub, idx) => {
-    let subDone = 0;
-    sub.modules.forEach((_, mIdx) => {
-      totalCount++;
-      if (appState.completedModules[`${sub.id}_${mIdx}`]) {
-        doneCount++;
-        subDone++;
-      }
-    });
-
-    const card = document.createElement('div');
-    card.className = 'syl-card';
-    card.style.animationDelay = `${idx * 0.05}s`;
-    const modHtml = sub.modules.map((m, mIdx) => {
-      const k = `${sub.id}_${mIdx}`;
-      const checked = !!appState.completedModules[k];
-      return `
-        <label class="mod-item ${checked ? 'done' : ''}">
-          <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleModule('${k}')">
-          <span style="font-size:13px; font-weight:600;">${m}</span>
-        </label>
-      `;
-    }).join('');
-
-    card.innerHTML = `
-      <div class="syl-header" onclick="this.nextElementSibling.classList.toggle('open')">
-        <div>
-          <div style="font-family:'Outfit',sans-serif; font-weight:700; font-size:15.5px;">${sub.title}</div>
-          <div style="font-size:12px; color:var(--md-sys-color-on-surface-variant);">${subDone} of ${sub.modules.length} modules completed</div>
-        </div>
-        <span class="sub-code">${Math.round((subDone / sub.modules.length) * 100)}% ▾</span>
-      </div>
-      <div class="syl-modules ${idx === 0 ? 'open' : ''}">${modHtml}</div>
-    `;
-    container.appendChild(card);
-  });
-
-  const sylPct = totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0;
-  document.getElementById('syllabusPctVal').textContent = sylPct + '%';
-  document.getElementById('sylCountBadge').textContent = `${doneCount} / ${totalCount} Modules`;
-}
-
-function logBiometric(type) {
-  const now = new Date();
-  const dateStr = now.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
-  const timeStr = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
-  appState.biometricLogs.unshift({ date: dateStr, time: timeStr, type });
-  if (appState.biometricLogs.length > 60) appState.biometricLogs.pop();
-  saveState();
-  renderBiometric();
-  showToast(`👆 Biometric ${type} punched at ${timeStr}`);
-}
-
-function renderBiometric() {
-  document.getElementById('todayDateLabel').textContent = new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' });
-  const uniqueDays = new Set(appState.biometricLogs.map(l => l.date)).size;
-  document.getElementById('bioTotalDaysBadge').textContent = `${uniqueDays} Day${uniqueDays === 1 ? '' : 's'} Logged`;
-
-  const wrap = document.getElementById('bioHistoryContainer');
-  if (appState.biometricLogs.length === 0) {
-    wrap.innerHTML = `<div class="bio-card" style="text-align:center; color:var(--md-sys-color-on-surface-variant); font-size:13px;">No biometric punches recorded yet. Tap Punch IN when you reach college!</div>`;
-    return;
-  }
-  wrap.innerHTML = appState.biometricLogs.slice(0, 15).map(log => `
-    <div class="bio-log-row">
-      <span>${log.type === 'IN' ? '🟢 Punch IN' : '🔵 Punch OUT'} • ${log.date}</span>
-      <span class="sub-code">${log.time}</span>
-    </div>
-  `).join('');
-}
-
-function exportBackup() {
-  const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `BEU_5th_Sem_EE_Backup_${new Date().toISOString().slice(0,10)}.json`;
-  a.click();
-  URL.revokeObjectURL(url);
-  showToast('💾 Backup downloaded!');
-}
-
-function importBackup(event) {
-  const file = event.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = e => {
-    try {
-      const parsed = JSON.parse(e.target.result);
-      if (parsed.subjects) {
-        appState = parsed;
-        saveState();
-        applyTheme();
-        renderAll();
-        showToast('✅ Backup restored successfully!');
-      }
-    } catch {
-      showToast('❌ Invalid backup file');
+  // Input / Change Handlers
+  document.addEventListener('change', function(e) {
+    if (e.target.id === 'selectedDateInput' && e.target.value) {
+      state.selectedDate = e.target.value;
+      saveState();
+      renderAll();
+    } else if (e.target.id === 'customTargetInput') {
+      const val = Math.min(100, Math.max(1, parseInt(e.target.value, 10) || 75));
+      state.target = val;
+      saveState();
+      renderAll();
+    } else if (e.target.id === 'bioInTime' || e.target.id === 'bioOutTime' || e.target.id === 'bioRemarkInput') {
+      const cur = state.biometric[state.selectedDate] || {};
+      cur.inTime = document.getElementById('bioInTime').value;
+      cur.outTime = document.getElementById('bioOutTime').value;
+      cur.remark = document.getElementById('bioRemarkInput').value;
+      state.biometric[state.selectedDate] = cur;
+      saveState();
+    } else if (e.target.id === 'syllabusSubjectSelect') {
+      state.syllabusSubject = e.target.value;
+      saveState();
+      renderSyllabus();
+    } else if (e.target.dataset.action === 'toggle-topic') {
+      const k = e.target.dataset.key;
+      if (e.target.checked) state.syllabusDone[k] = true;
+      else delete state.syllabusDone[k];
+      saveState();
+      renderAll();
+    } else if (e.target.id === 'restoreFileInput' && e.target.files[0]) {
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        try {
+          const imported = JSON.parse(ev.target.result);
+          state = Object.assign({}, state, imported);
+          saveState();
+          renderAll();
+          showSnack('Backup restored successfully');
+        } catch (err) {
+          showSnack('Invalid backup file');
+        }
+      };
+      reader.readAsText(e.target.files[0]);
     }
-  };
-  reader.readAsText(file);
-}
+  });
 
-function triggerConfetti() {
-  const canvas = document.getElementById('confetti-canvas');
-  const ctx = canvas.getContext('2d');
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-  const pieces = Array.from({ length: 65 }, () => ({
-    x: Math.random() * canvas.width,
-    y: -20 - Math.random() * 100,
-    r: 5 + Math.random() * 6,
-    c: ['#3B5BA9', '#0D8A4E', '#FFB951', '#7D3C8D', '#00B4D8'][Math.floor(Math.random() * 5)],
-    vx: -2 + Math.random() * 4,
-    vy: 3 + Math.random() * 4
-  }));
-  let frame = 0;
-  function draw() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    pieces.forEach(p => {
-      p.x += p.vx;
-      p.y += p.vy;
-      ctx.fillStyle = p.c;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fill();
-    });
-    frame++;
-    if (frame < 75) requestAnimationFrame(draw);
-    else ctx.clearRect(0, 0, canvas.width, canvas.height);
-  }
-  draw();
-}
-
-function renderAll() {
-  renderSubjects();
-  renderTimetable();
-  renderSyllabus();
-  renderBiometric();
-}
-
-applyTheme();
-renderAll();
+  loadState();
+  renderAll();
+})();
 </script>
 </body>
 </html>
