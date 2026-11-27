@@ -39,6 +39,29 @@
     --card-shadow-hover: 0 22px 44px -10px rgba(53, 88, 196, 0.26), 0 8px 18px -4px rgba(143, 43, 138, 0.14);
     --accent-glow: rgba(53, 88, 196, 0.28);
     --glass-border: rgba(255, 255, 255, 0.72);
+    --tab-accent: #3558C4;
+  }
+
+  /* Dynamic Tab Mood Themes */
+  body[data-active-tab="attendance"] {
+    --tab-accent: #3558C4;
+    --hero-gradient: linear-gradient(125deg, #1E3FA3 0%, #4E2FA8 38%, #8F2B8A 72%, #0E7490 100%);
+  }
+  body[data-active-tab="timetable"] {
+    --tab-accent: #0284C7;
+    --hero-gradient: linear-gradient(125deg, #0369A1 0%, #0EA5E9 42%, #2563EB 78%, #1D4ED8 100%);
+  }
+  body[data-active-tab="syllabus"] {
+    --tab-accent: #7C3AED;
+    --hero-gradient: linear-gradient(125deg, #5B21B6 0%, #7C3AED 42%, #C026D3 78%, #6D28D9 100%);
+  }
+  body[data-active-tab="biometric"] {
+    --tab-accent: #059669;
+    --hero-gradient: linear-gradient(125deg, #065F46 0%, #059669 44%, #0D9488 78%, #047857 100%);
+  }
+  body[data-active-tab="history"] {
+    --tab-accent: #D97706;
+    --hero-gradient: linear-gradient(125deg, #9A3412 0%, #D97706 44%, #E11D48 78%, #B45309 100%);
   }
 
   [data-theme="dark"] {
@@ -67,11 +90,31 @@
     --status-warn-bg: rgba(184, 107, 0, 0.28);
     --status-danger: #FF8F98;
     --status-danger-bg: rgba(194, 24, 37, 0.28);
-    --hero-gradient: linear-gradient(125deg, #0E1F54 0%, #2C176B 40%, #591659 74%, #0B4659 100%);
     --card-shadow: 0 14px 36px -6px rgba(0, 0, 0, 0.65);
     --card-shadow-hover: 0 22px 46px -8px rgba(169, 194, 255, 0.22);
     --accent-glow: rgba(169, 194, 255, 0.26);
     --glass-border: rgba(255, 255, 255, 0.09);
+  }
+
+  [data-theme="dark"][data-active-tab="attendance"] {
+    --tab-accent: #A9C2FF;
+    --hero-gradient: linear-gradient(125deg, #0E1F54 0%, #2C176B 40%, #591659 74%, #0B4659 100%);
+  }
+  [data-theme="dark"][data-active-tab="timetable"] {
+    --tab-accent: #38BDF8;
+    --hero-gradient: linear-gradient(125deg, #082F49 0%, #0369A1 44%, #1E3A8A 78%, #0C4A6E 100%);
+  }
+  [data-theme="dark"][data-active-tab="syllabus"] {
+    --tab-accent: #C084FC;
+    --hero-gradient: linear-gradient(125deg, #2E1065 0%, #581C87 44%, #701A75 78%, #3B0764 100%);
+  }
+  [data-theme="dark"][data-active-tab="biometric"] {
+    --tab-accent: #34D399;
+    --hero-gradient: linear-gradient(125deg, #022C22 0%, #065F46 44%, #115E59 78%, #064E3B 100%);
+  }
+  [data-theme="dark"][data-active-tab="history"] {
+    --tab-accent: #FBBF24;
+    --hero-gradient: linear-gradient(125deg, #431407 0%, #7C2D12 44%, #881337 78%, #451A03 100%);
   }
 
   * {
@@ -92,42 +135,43 @@
     position: relative;
   }
 
-  /* Animated Electric Grid & Floating Aurora Orbs Background */
   .bg-grid-pattern {
     position: fixed;
     inset: 0;
     background-image:
-      radial-gradient(circle at 18% 12%, color-mix(in srgb, var(--md-sys-color-primary) 16%, transparent) 0%, transparent 42%),
+      radial-gradient(circle at 18% 12%, color-mix(in srgb, var(--tab-accent) 18%, transparent) 0%, transparent 45%),
       radial-gradient(circle at 85% 28%, color-mix(in srgb, var(--md-sys-color-tertiary) 15%, transparent) 0%, transparent 45%),
-      radial-gradient(circle at 50% 88%, rgba(14, 165, 233, 0.12) 0%, transparent 48%),
+      radial-gradient(circle at 50% 88%, color-mix(in srgb, var(--tab-accent) 14%, transparent) 0%, transparent 50%),
       linear-gradient(to right, color-mix(in srgb, var(--md-sys-color-outline-variant) 22%, transparent) 1px, transparent 1px),
       linear-gradient(to bottom, color-mix(in srgb, var(--md-sys-color-outline-variant) 22%, transparent) 1px, transparent 1px);
     background-size: 100% 100%, 100% 100%, 100% 100%, 34px 34px, 34px 34px;
     pointer-events: none;
     z-index: 0;
+    transition: background-image 0.5s ease;
   }
 
   .floating-spark {
     position: fixed;
     border-radius: 50%;
-    filter: blur(42px);
+    filter: blur(44px);
     pointer-events: none;
     z-index: 0;
-    opacity: 0.65;
+    opacity: 0.7;
+    transition: background 0.55s ease;
   }
 
   .spark-1 {
-    width: 240px;
-    height: 240px;
-    background: color-mix(in srgb, var(--md-sys-color-primary) 26%, transparent);
+    width: 250px;
+    height: 250px;
+    background: color-mix(in srgb, var(--tab-accent) 28%, transparent);
     top: 70px;
     left: -70px;
     animation: driftBlob1 14s infinite alternate ease-in-out;
   }
 
   .spark-2 {
-    width: 220px;
-    height: 220px;
+    width: 230px;
+    height: 230px;
     background: color-mix(in srgb, var(--md-sys-color-tertiary) 24%, transparent);
     bottom: 100px;
     right: -60px;
@@ -148,7 +192,6 @@
     font-family: 'Outfit', sans-serif;
   }
 
-  /* Glassmorphic Top App Bar */
   .top-bar {
     position: sticky;
     top: 0;
@@ -182,9 +225,10 @@
     font-family: 'Outfit', sans-serif;
     font-weight: 900;
     font-size: 16px;
-    box-shadow: 0 8px 20px rgba(53, 88, 196, 0.42), inset 0 1px 1px rgba(255,255,255,0.4);
+    box-shadow: 0 8px 20px color-mix(in srgb, var(--tab-accent) 42%, transparent), inset 0 1px 1px rgba(255,255,255,0.4);
     animation: pulseGlow 3.6s infinite ease-in-out, gradientShift 7s ease infinite;
     position: relative;
+    transition: background 0.45s ease;
   }
 
   .brand-badge::after {
@@ -282,7 +326,7 @@
     z-index: 1;
   }
 
-  /* Expressive Hero Banner with Animated Sine Wave & Glowing Gauge */
+  /* Expressive Hero Banner with Dynamic Tab Transition */
   .hero-card {
     position: relative;
     border-radius: 32px;
@@ -291,10 +335,21 @@
     background-size: 240% 240%;
     color: #FFFFFF;
     overflow: hidden;
-    box-shadow: 0 22px 46px -12px rgba(30, 63, 163, 0.52);
+    box-shadow: 0 22px 46px -12px color-mix(in srgb, var(--tab-accent) 52%, transparent);
     margin-bottom: 18px;
     animation: cardEntrance 0.55s cubic-bezier(0.22, 1, 0.36, 1) both, gradientShift 9s ease infinite;
     border: 1px solid rgba(255, 255, 255, 0.24);
+    transition: background 0.5s ease, box-shadow 0.5s ease;
+  }
+
+  .hero-card.hero-morph {
+    animation: heroPulseMorph 0.45s cubic-bezier(0.22, 1, 0.36, 1), gradientShift 9s ease infinite;
+  }
+
+  @keyframes heroPulseMorph {
+    0% { transform: scale(0.985); filter: brightness(1.08); }
+    50% { transform: scale(1.012); filter: brightness(1.14); }
+    100% { transform: scale(1); filter: brightness(1); }
   }
 
   .hero-orb-1 {
@@ -321,7 +376,6 @@
     pointer-events: none;
   }
 
-  /* Animated AC Sine Wave Decoration inside Hero */
   .hero-wave-svg {
     position: absolute;
     bottom: 0;
@@ -511,6 +565,7 @@
     bottom: 0;
     width: 4px;
     background: var(--hero-gradient);
+    transition: background 0.45s ease;
   }
 
   .next-class-left {
@@ -524,25 +579,53 @@
     width: 42px;
     height: 42px;
     border-radius: 15px;
-    background: var(--md-sys-color-primary-container);
-    color: var(--md-sys-color-on-primary-container);
+    background: color-mix(in srgb, var(--tab-accent) 16%, transparent);
+    color: var(--tab-accent);
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 19px;
     flex-shrink: 0;
-    box-shadow: 0 4px 12px var(--accent-glow);
+    transition: background 0.4s ease, color 0.4s ease;
   }
 
+  /* Tab View Transitions (Directional Slide + Zoom + Stagger) */
   .tab-view { display: none; }
-  .tab-view.active {
+  .tab-view.active.anim-right {
     display: block;
-    animation: tabFadeSlide 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: slideFromRight 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .tab-view.active.anim-left {
+    display: block;
+    animation: slideFromLeft 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .tab-view.active.anim-zoom {
+    display: block;
+    animation: zoomRise 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .tab-view.active.anim-flip {
+    display: block;
+    animation: flipReveal 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
-  @keyframes tabFadeSlide {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
+  @keyframes slideFromRight {
+    from { opacity: 0; transform: translateX(28px) scale(0.985); }
+    to { opacity: 1; transform: translateX(0) scale(1); }
+  }
+
+  @keyframes slideFromLeft {
+    from { opacity: 0; transform: translateX(-28px) scale(0.985); }
+    to { opacity: 1; transform: translateX(0) scale(1); }
+  }
+
+  @keyframes zoomRise {
+    from { opacity: 0; transform: translateY(22px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  @keyframes flipReveal {
+    from { opacity: 0; transform: perspective(800px) rotateX(-8deg) translateY(16px); }
+    to { opacity: 1; transform: perspective(800px) rotateX(0deg) translateY(0); }
   }
 
   .section-header {
@@ -571,8 +654,9 @@
     font-weight: 800;
     padding: 5px 11px;
     border-radius: 999px;
-    background: var(--md-sys-color-primary-container);
-    color: var(--md-sys-color-on-primary-container);
+    background: color-mix(in srgb, var(--tab-accent) 16%, transparent);
+    color: var(--tab-accent);
+    transition: background 0.4s ease, color 0.4s ease;
   }
 
   .add-sub-chip {
@@ -582,20 +666,19 @@
     font-weight: 700;
     padding: 7px 14px;
     border-radius: 999px;
-    background: var(--md-sys-color-primary);
-    color: var(--md-sys-color-on-primary);
+    background: var(--tab-accent);
+    color: #FFFFFF;
     cursor: pointer;
-    box-shadow: 0 5px 14px color-mix(in srgb, var(--md-sys-color-primary) 38%, transparent);
-    transition: transform 0.16s ease, box-shadow 0.2s ease;
+    box-shadow: 0 5px 14px color-mix(in srgb, var(--tab-accent) 38%, transparent);
+    transition: transform 0.16s ease, background 0.4s ease, box-shadow 0.4s ease;
   }
 
-  .add-sub-chip:hover {
-    transform: translateY(-1px);
+  [data-theme="dark"] .add-sub-chip {
+    color: #070A12;
   }
 
-  .add-sub-chip:active {
-    transform: scale(0.92);
-  }
+  .add-sub-chip:hover { transform: translateY(-1px); }
+  .add-sub-chip:active { transform: scale(0.92); }
 
   /* Group Selector Pill Bar */
   .group-bar {
@@ -630,9 +713,13 @@
   }
 
   .grp-btn.active {
-    background: var(--md-sys-color-primary);
-    color: var(--md-sys-color-on-primary);
-    box-shadow: 0 4px 12px color-mix(in srgb, var(--md-sys-color-primary) 38%, transparent);
+    background: var(--tab-accent);
+    color: #FFFFFF;
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--tab-accent) 38%, transparent);
+  }
+
+  [data-theme="dark"] .grp-btn.active {
+    color: #070A12;
   }
 
   /* Animated Glassmorphic Subject Cards */
@@ -961,11 +1048,15 @@
   }
 
   .day-chip.active {
-    background: var(--md-sys-color-primary);
-    color: var(--md-sys-color-on-primary);
+    background: var(--tab-accent);
+    color: #FFFFFF;
     border-color: transparent;
-    box-shadow: 0 5px 15px color-mix(in srgb, var(--md-sys-color-primary) 38%, transparent);
+    box-shadow: 0 5px 15px color-mix(in srgb, var(--tab-accent) 38%, transparent);
     transform: scale(1.05);
+  }
+
+  [data-theme="dark"] .day-chip.active {
+    color: #070A12;
   }
 
   .slot-card {
@@ -989,8 +1080,8 @@
   }
 
   .slot-time {
-    background: var(--md-sys-color-tertiary-container);
-    color: var(--md-sys-color-on-tertiary-container);
+    background: color-mix(in srgb, var(--tab-accent) 16%, transparent);
+    color: var(--tab-accent);
     padding: 9px 10px;
     border-radius: 15px;
     font-family: 'Outfit', sans-serif;
@@ -1056,7 +1147,7 @@
     width: 18px;
     height: 18px;
     margin-top: 2px;
-    accent-color: var(--md-sys-color-primary);
+    accent-color: var(--tab-accent);
     flex-shrink: 0;
   }
 
@@ -1148,10 +1239,14 @@
   }
 
   .hist-pill.active {
-    background: var(--md-sys-color-primary);
-    color: var(--md-sys-color-on-primary);
+    background: var(--tab-accent);
+    color: #FFFFFF;
     border-color: transparent;
-    box-shadow: 0 4px 12px color-mix(in srgb, var(--md-sys-color-primary) 34%, transparent);
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--tab-accent) 34%, transparent);
+  }
+
+  [data-theme="dark"] .hist-pill.active {
+    color: #070A12;
   }
 
   .hist-item-left {
@@ -1176,7 +1271,7 @@
     font-weight: 500;
   }
 
-  /* Floating Glass Pill Bottom Navigation */
+  /* Floating Glass Bottom Navigation with Sliding Pill Indicator */
   .bottom-nav {
     position: fixed;
     bottom: 10px;
@@ -1185,7 +1280,7 @@
     max-width: 656px;
     margin: 0 auto;
     z-index: 60;
-    background: color-mix(in srgb, var(--md-sys-color-surface-container-lowest) 82%, transparent);
+    background: color-mix(in srgb, var(--md-sys-color-surface-container-lowest) 84%, transparent);
     backdrop-filter: blur(24px) saturate(180%);
     -webkit-backdrop-filter: blur(24px) saturate(180%);
     border: 1px solid var(--glass-border);
@@ -1194,6 +1289,20 @@
     display: flex;
     justify-content: space-around;
     padding: 7px 6px;
+  }
+
+  .nav-slider {
+    position: absolute;
+    top: 6px;
+    bottom: 6px;
+    left: 6px;
+    width: calc((100% - 12px) / 5);
+    border-radius: 22px;
+    background: color-mix(in srgb, var(--tab-accent) 16%, transparent);
+    border: 1px solid color-mix(in srgb, var(--tab-accent) 28%, transparent);
+    transition: transform 0.36s cubic-bezier(0.34, 1.45, 0.64, 1), background 0.4s ease, border-color 0.4s ease;
+    pointer-events: none;
+    z-index: 0;
   }
 
   .nav-item {
@@ -1209,25 +1318,25 @@
     font-weight: 700;
     cursor: pointer;
     flex: 1;
+    position: relative;
+    z-index: 1;
+    transition: color 0.25s ease;
   }
 
   .nav-pill {
-    width: 46px;
-    height: 28px;
+    width: 44px;
+    height: 26px;
     border-radius: 999px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 15px;
-    transition: background-color 0.25s ease, transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+    font-size: 16px;
+    transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
-  .nav-item.active { color: var(--md-sys-color-primary); }
+  .nav-item.active { color: var(--tab-accent); }
   .nav-item.active .nav-pill {
-    background: var(--md-sys-color-primary-container);
-    color: var(--md-sys-color-on-primary-container);
-    transform: translateY(-2px) scale(1.08);
-    box-shadow: 0 4px 12px var(--accent-glow);
+    transform: translateY(-2px) scale(1.16);
   }
 
   .toast {
@@ -1259,7 +1368,7 @@
   }
 </style>
 </head>
-<body>
+<body data-active-tab="attendance">
 
 <div class="bg-grid-pattern"></div>
 <div class="floating-spark spark-1"></div>
@@ -1287,7 +1396,7 @@
 <main class="container">
 
   <!-- Expressive Hero Summary Card -->
-  <section class="hero-card">
+  <section class="hero-card" id="heroCard">
     <div class="hero-orb-1"></div>
     <div class="hero-orb-2"></div>
     <svg class="hero-wave-svg" viewBox="0 0 1200 60" preserveAspectRatio="none">
@@ -1331,7 +1440,7 @@
     <div class="next-class-left">
       <div class="next-icon-box">⚡</div>
       <div style="min-width:0;">
-        <div style="font-size:10.5px; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; color:var(--md-sys-color-primary);" id="nextClassLabel">TODAY'S SCHEDULE</div>
+        <div style="font-size:10.5px; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; color:var(--tab-accent);" id="nextClassLabel">TODAY'S SCHEDULE</div>
         <div style="font-family:'Outfit',sans-serif; font-size:14.5px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="nextClassTitle">Loading routine...</div>
         <div style="font-size:11.5px; color:var(--md-sys-color-on-surface-variant);" id="nextClassSub">Room DH-02</div>
       </div>
@@ -1340,7 +1449,7 @@
   </div>
 
   <!-- TAB 1: ATTENDANCE -->
-  <section id="tab-attendance" class="tab-view active">
+  <section id="tab-attendance" class="tab-view active anim-zoom">
     <div class="section-header">
       <h2 class="section-title">5th Sem Courses (2024 Batch)</h2>
       <div class="header-right-actions">
@@ -1445,8 +1554,9 @@
   </div>
 </div>
 
-<!-- Floating Glass Bottom Navigation -->
+<!-- Floating Glass Bottom Navigation with Sliding Capsule -->
 <nav class="bottom-nav">
+  <div class="nav-slider" id="navSlider"></div>
   <button class="nav-item active" onclick="switchTab('attendance', this)">
     <div class="nav-pill">📊</div>
     <span>Attendance</span>
@@ -1661,6 +1771,8 @@ let appState = JSON.parse(localStorage.getItem('beu_5th_ee_gec_v4')) || {
 let selectedDay = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date().getDay()];
 if (selectedDay === 'Sun') selectedDay = 'Mon';
 let historyFilter = 'all';
+let currentTabIdx = 0;
+const TAB_ORDER = ['attendance', 'timetable', 'syllabus', 'biometric', 'history'];
 
 function saveState() {
   localStorage.setItem('beu_5th_ee_gec_v4', JSON.stringify(appState));
@@ -1698,10 +1810,38 @@ function setHistoryFilter(filter) {
 }
 
 function switchTab(tabName, btnEl) {
-  document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active'));
-  document.getElementById('tab-' + tabName).classList.add('active');
+  const newIdx = TAB_ORDER.indexOf(tabName);
+  const directionClass = newIdx > currentTabIdx ? 'anim-right' : (newIdx < currentTabIdx ? 'anim-left' : 'anim-zoom');
+  currentTabIdx = newIdx >= 0 ? newIdx : 0;
+
+  // Update body mood color theme
+  document.body.setAttribute('data-active-tab', tabName);
+
+  // Trigger subtle hero morph pulse on tab change
+  const hero = document.getElementById('heroCard');
+  if (hero) {
+    hero.classList.remove('hero-morph');
+    void hero.offsetWidth;
+    hero.classList.add('hero-morph');
+  }
+
+  // Slide bottom nav capsule smoothly
+  const slider = document.getElementById('navSlider');
+  if (slider) {
+    slider.style.transform = `translateX(${currentTabIdx * 100}%)`;
+  }
+
+  document.querySelectorAll('.tab-view').forEach(v => {
+    v.classList.remove('active', 'anim-right', 'anim-left', 'anim-zoom', 'anim-flip');
+  });
+
+  const targetView = document.getElementById('tab-' + tabName);
+  void targetView.offsetWidth;
+  targetView.classList.add('active', directionClass);
+
   document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
-  btnEl.classList.add('active');
+  if (btnEl) btnEl.classList.add('active');
+
   if (tabName === 'history') renderFullHistory();
 }
 
