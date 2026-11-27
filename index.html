@@ -135,57 +135,112 @@
     position: relative;
   }
 
-  .bg-grid-pattern {
+  /* NEW BACKGROUND GRAPHICS: 3-Phase Electrical PCB Circuit, Phasor Rings & Live Energy Canvas */
+  .bg-graphics-layer {
     position: fixed;
     inset: 0;
-    background-image:
-      radial-gradient(circle at 18% 12%, color-mix(in srgb, var(--tab-accent) 18%, transparent) 0%, transparent 45%),
-      radial-gradient(circle at 85% 28%, color-mix(in srgb, var(--md-sys-color-tertiary) 15%, transparent) 0%, transparent 45%),
-      radial-gradient(circle at 50% 88%, color-mix(in srgb, var(--tab-accent) 14%, transparent) 0%, transparent 50%),
-      linear-gradient(to right, color-mix(in srgb, var(--md-sys-color-outline-variant) 22%, transparent) 1px, transparent 1px),
-      linear-gradient(to bottom, color-mix(in srgb, var(--md-sys-color-outline-variant) 22%, transparent) 1px, transparent 1px);
-    background-size: 100% 100%, 100% 100%, 100% 100%, 34px 34px, 34px 34px;
     pointer-events: none;
     z-index: 0;
-    transition: background-image 0.5s ease;
+    overflow: hidden;
   }
 
-  .floating-spark {
-    position: fixed;
+  .bg-circuit-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.55;
+    transition: opacity 0.4s ease;
+  }
+
+  [data-theme="dark"] .bg-circuit-svg {
+    opacity: 0.72;
+  }
+
+  .circuit-trace {
+    fill: none;
+    stroke: color-mix(in srgb, var(--tab-accent) 20%, transparent);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: stroke 0.5s ease;
+  }
+
+  .circuit-pulse {
+    fill: none;
+    stroke: var(--tab-accent);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-dasharray: 45 240;
+    opacity: 0.55;
+    animation: traceFlow 7s linear infinite;
+    transition: stroke 0.5s ease;
+  }
+
+  .circuit-pulse.delay-1 {
+    animation-delay: -2.5s;
+    animation-duration: 8.5s;
+  }
+
+  .circuit-pulse.delay-2 {
+    animation-delay: -5s;
+    animation-duration: 9.5s;
+  }
+
+  @keyframes traceFlow {
+    0% { stroke-dashoffset: 285; }
+    100% { stroke-dashoffset: 0; }
+  }
+
+  .circuit-node {
+    fill: color-mix(in srgb, var(--tab-accent) 32%, transparent);
+    transition: fill 0.5s ease;
+  }
+
+  .phasor-ring-1 {
+    position: absolute;
+    top: -110px;
+    right: -110px;
+    width: 340px;
+    height: 340px;
     border-radius: 50%;
-    filter: blur(44px);
-    pointer-events: none;
-    z-index: 0;
-    opacity: 0.7;
-    transition: background 0.55s ease;
+    border: 1.5px dashed color-mix(in srgb, var(--tab-accent) 26%, transparent);
+    animation: spinSlow 36s linear infinite;
+    transition: border-color 0.5s ease;
   }
 
-  .spark-1 {
-    width: 250px;
-    height: 250px;
-    background: color-mix(in srgb, var(--tab-accent) 28%, transparent);
-    top: 70px;
-    left: -70px;
-    animation: driftBlob1 14s infinite alternate ease-in-out;
+  .phasor-ring-2 {
+    position: absolute;
+    bottom: 40px;
+    left: -130px;
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    border: 1.5px dotted color-mix(in srgb, var(--md-sys-color-tertiary) 26%, transparent);
+    animation: spinReverse 44s linear infinite;
   }
 
-  .spark-2 {
-    width: 230px;
-    height: 230px;
-    background: color-mix(in srgb, var(--md-sys-color-tertiary) 24%, transparent);
-    bottom: 100px;
-    right: -60px;
-    animation: driftBlob2 16s infinite alternate ease-in-out;
+  @keyframes spinReverse {
+    from { transform: rotate(360deg); }
+    to { transform: rotate(0deg); }
   }
 
-  @keyframes driftBlob1 {
-    0% { transform: translate(0, 0) scale(1); }
-    100% { transform: translate(35px, 45px) scale(1.2); }
+  .bg-aurora-mesh {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 14% 16%, color-mix(in srgb, var(--tab-accent) 22%, transparent) 0%, transparent 46%),
+      radial-gradient(circle at 88% 24%, color-mix(in srgb, var(--md-sys-color-tertiary) 18%, transparent) 0%, transparent 48%),
+      radial-gradient(circle at 75% 84%, color-mix(in srgb, var(--tab-accent) 18%, transparent) 0%, transparent 50%),
+      radial-gradient(circle at 20% 78%, rgba(14, 165, 233, 0.12) 0%, transparent 44%);
+    transition: background 0.6s ease;
   }
 
-  @keyframes driftBlob2 {
-    0% { transform: translate(0, 0) scale(1); }
-    100% { transform: translate(-35px, -40px) scale(1.18); }
+  #bg-energy-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
   }
 
   h1, h2, h3, .font-display {
@@ -1370,9 +1425,38 @@
 </head>
 <body data-active-tab="attendance">
 
-<div class="bg-grid-pattern"></div>
-<div class="floating-spark spark-1"></div>
-<div class="floating-spark spark-2"></div>
+<!-- NEW ANIMATED BACKGROUND GRAPHICS LAYER -->
+<div class="bg-graphics-layer">
+  <div class="bg-aurora-mesh"></div>
+  <div class="phasor-ring-1"></div>
+  <div class="phasor-ring-2"></div>
+  <svg class="bg-circuit-svg" viewBox="0 0 800 900" preserveAspectRatio="xMidYMid slice">
+    <!-- Left Vertical Power Bus & Nodes -->
+    <path class="circuit-trace" d="M 55 0 L 55 210 L 95 250 L 95 540 L 45 590 L 45 900" />
+    <path class="circuit-pulse" d="M 55 0 L 55 210 L 95 250 L 95 540 L 45 590 L 45 900" />
+    <circle class="circuit-node" cx="55" cy="210" r="3.5" />
+    <circle class="circuit-node" cx="95" cy="250" r="3.5" />
+    <circle class="circuit-node" cx="95" cy="540" r="3.5" />
+
+    <!-- Right Transmission Line & Transformer Coil Accent -->
+    <path class="circuit-trace" d="M 745 0 L 745 170 L 700 215 L 700 480 L 750 530 L 750 900" />
+    <path class="circuit-pulse delay-1" d="M 745 0 L 745 170 L 700 215 L 700 480 L 750 530 L 750 900" />
+    <circle class="circuit-node" cx="745" cy="170" r="3.5" />
+    <circle class="circuit-node" cx="700" cy="480" r="3.5" />
+
+    <!-- Cross-Grid Signal Paths -->
+    <path class="circuit-trace" d="M 0 360 L 140 360 L 180 320 L 620 320 L 660 360 L 800 360" />
+    <path class="circuit-pulse delay-2" d="M 0 360 L 140 360 L 180 320 L 620 320 L 660 360 L 800 360" />
+    <path class="circuit-trace" d="M 0 690 L 190 690 L 230 650 L 570 650 L 610 690 L 800 690" />
+    <path class="circuit-pulse delay-1" d="M 0 690 L 190 690 L 230 650 L 570 650 L 610 690 L 800 690" />
+
+    <!-- Subtle Hexagonal Substation Rings -->
+    <polygon class="circuit-trace" points="400,115 445,140 445,190 400,215 355,190 355,140" />
+    <polygon class="circuit-trace" points="400,715 445,740 445,790 400,815 355,790 355,740" />
+  </svg>
+  <canvas id="bg-energy-canvas"></canvas>
+</div>
+
 <canvas id="confetti-canvas"></canvas>
 
 <!-- Top App Bar -->
@@ -1814,10 +1898,8 @@ function switchTab(tabName, btnEl) {
   const directionClass = newIdx > currentTabIdx ? 'anim-right' : (newIdx < currentTabIdx ? 'anim-left' : 'anim-zoom');
   currentTabIdx = newIdx >= 0 ? newIdx : 0;
 
-  // Update body mood color theme
   document.body.setAttribute('data-active-tab', tabName);
 
-  // Trigger subtle hero morph pulse on tab change
   const hero = document.getElementById('heroCard');
   if (hero) {
     hero.classList.remove('hero-morph');
@@ -1825,7 +1907,6 @@ function switchTab(tabName, btnEl) {
     hero.classList.add('hero-morph');
   }
 
-  // Slide bottom nav capsule smoothly
   const slider = document.getElementById('navSlider');
   if (slider) {
     slider.style.transform = `translateX(${currentTabIdx * 100}%)`;
@@ -2345,6 +2426,72 @@ function triggerConfetti() {
   }
   draw();
 }
+
+// Live Ambient Energy Particle & Wave Canvas for Background
+(function initEnergyBackground() {
+  const canvas = document.getElementById('bg-energy-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let w, h, particles = [];
+
+  function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  const count = 24;
+  for (let i = 0; i < count; i++) {
+    particles.push({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: 1.4 + Math.random() * 2.2,
+      vx: -0.25 + Math.random() * 0.5,
+      vy: -0.35 - Math.random() * 0.45,
+      alpha: 0.18 + Math.random() * 0.35
+    });
+  }
+
+  function animateBg() {
+    ctx.clearRect(0, 0, w, h);
+    const accent = getComputedStyle(document.body).getPropertyValue('--tab-accent').trim() || '#3558C4';
+    ctx.fillStyle = accent;
+    ctx.strokeStyle = accent;
+
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+      if (p.x < -10) p.x = w + 10;
+      if (p.x > w + 10) p.x = -10;
+
+      ctx.globalAlpha = p.alpha;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+
+      for (let j = i + 1; j < particles.length; j++) {
+        const p2 = particles[j];
+        const dx = p.x - p2.x;
+        const dy = p.y - p2.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 110) {
+          ctx.globalAlpha = (1 - dist / 110) * 0.12;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.stroke();
+        }
+      }
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(animateBg);
+  }
+  animateBg();
+})();
 
 function renderAll() {
   renderSubjects();
