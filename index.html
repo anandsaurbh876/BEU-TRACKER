@@ -1592,8 +1592,7 @@
     </div>
   </div>
   <div class="top-actions">
-    <button class="icon-btn" onclick="exportBackup()" title="Download JSON Backup">💾</button>
-    <button class="icon-btn" onclick="document.getElementById('restoreFile').click()" title="Restore JSON Backup">📂</button>
+    <button class="icon-btn" onclick="openBackupModal()" title="Backup & Restore Data">💾 Backup</button>
     <button class="icon-btn" onclick="resetAllToZero()" title="Reset All Counts to Zero">🔄 Reset</button>
     <button class="icon-btn round" id="themeBtn" onclick="toggleTheme()" title="Toggle Dark/Light Mode">🌙</button>
     <input type="file" id="restoreFile" accept=".json" style="display:none" onchange="importBackup(event)">
@@ -1797,6 +1796,37 @@
     <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:16px;">
       <button class="act-btn btn-undo" onclick="closeAddSubjectModal()">Cancel</button>
       <button class="act-btn btn-present" onclick="saveNewSubject()">Add Subject</button>
+    </div>
+  </div>
+</div>
+
+<!-- Backup & Restore Modal (Copy Text + Paste Restore + JSON File) -->
+<div class="modal-backdrop" id="backupModal" onclick="if(event.target===this) closeBackupModal()">
+  <div class="modal-card" style="max-width:460px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+      <h3 style="font-size:19px; font-weight:800;">Backup &amp; Restore</h3>
+      <button class="act-btn btn-undo" style="padding:6px 10px;" onclick="closeBackupModal()">✕</button>
+    </div>
+    <p style="font-size:12px; color:var(--md-sys-color-on-surface-variant); margin-bottom:12px;">
+      Works 100% offline inside your Android APK. Copy your backup text to save in Notes/WhatsApp, or paste saved text below to restore.
+    </p>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px;">
+      <button class="act-btn btn-present" style="justify-content:center; padding:10px;" onclick="copyBackupText()">📋 Copy Backup Text</button>
+      <button class="act-btn btn-undo" style="justify-content:center; padding:10px;" onclick="exportBackup()">💾 Download .JSON</button>
+    </div>
+
+    <div class="form-group" style="margin-bottom:10px;">
+      <label class="form-label">Backup Data (Copy or Paste JSON here)</label>
+      <textarea id="backupJsonBox" class="form-input" rows="5" style="font-family:monospace; font-size:11.5px; resize:vertical; line-height:1.35;" placeholder="Your backup JSON appears here automatically, or paste a saved backup to restore..."></textarea>
+    </div>
+
+    <div style="display:flex; gap:8px; justify-content:space-between; flex-wrap:wrap; margin-top:12px;">
+      <button class="act-btn btn-undo" onclick="document.getElementById('restoreFile').click()">📂 Load .JSON File</button>
+      <div style="display:flex; gap:8px;">
+        <button class="act-btn btn-undo" onclick="pasteFromClipboard()">📥 Paste</button>
+        <button class="act-btn btn-present" onclick="restoreFromBackupText()">✅ Restore Text</button>
+      </div>
     </div>
   </div>
 </div>
@@ -2714,6 +2744,96 @@ function renderFullHistory() {
   `).join('');
 }
 
+function openBackupModal() {
+  const box = document.getElementById('backupJsonBox');
+  if (box) {
+    box.value = JSON.stringify(appState);
+  }
+  document.getElementById('backupModal').classList.add('open');
+}
+
+function closeBackupModal() {
+  document.getElementById('backupModal').classList.remove('open');
+}
+
+function copyBackupText() {
+  const box = document.getElementById('backupJsonBox');
+  const jsonStr = JSON.stringify(appState);
+  if (box) {
+    box.value = jsonStr;
+    box.focus();
+    box.select();
+    box.setSelectionRange(0, jsonStr.length);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(jsonStr).then(() => {
+      showToast('📋 Backup text copied to clipboard!');
+    }).catch(() => {
+      try {
+        document.execCommand('copy');
+        showToast('📋 Backup text copied!');
+      } catch {
+        showToast('⚠️ Long-press the box & tap Copy');
+      }
+    });
+  } else {
+    try {
+      document.execCommand('copy');
+      showToast('📋 Backup text copied!');
+    } catch {
+      showToast('⚠️ Long-press the box & tap Copy');
+    }
+  }
+}
+
+async function pasteFromClipboard() {
+  const box = document.getElementById('backupJsonBox');
+  if (!box) return;
+  if (navigator.clipboard && navigator.clipboard.readText) {
+    try {
+      const txt = await navigator.clipboard.readText();
+      if (txt) {
+        box.value = txt;
+        showToast('📥 Pasted from clipboard! Tap Restore Text.');
+        return;
+      }
+    } catch {}
+  }
+  box.value = '';
+  box.focus();
+  showToast('Long-press the box & tap Paste');
+}
+
+function restoreFromBackupText() {
+  const box = document.getElementById('backupJsonBox');
+  if (!box) return;
+  const raw = box.value.trim();
+  if (!raw) {
+    showToast('⚠️ Paste your backup JSON text first');
+    return;
+  }
+  try {
+    const parsed = JSON.parse(raw);
+    if (parsed && Array.isArray(parsed.subjects)) {
+      appState = parsed;
+      if (typeof appState.biometricDaysPresent !== 'number') {
+        appState.biometricDaysPresent = 0;
+        appState.biometricTotalWorkingDays = 0;
+        appState.biometricDayHistory = [];
+      }
+      saveState();
+      applyTheme();
+      renderAll();
+      closeBackupModal();
+      showToast('✅ Data restored successfully!');
+    } else {
+      showToast('❌ Invalid backup format');
+    }
+  } catch {
+    showToast('❌ Invalid JSON text. Check copied text.');
+  }
+}
+
 function exportBackup() {
   const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
@@ -2742,6 +2862,7 @@ function importBackup(event) {
         saveState();
         applyTheme();
         renderAll();
+        closeBackupModal();
         showToast('✅ Backup restored successfully!');
       }
     } catch {
