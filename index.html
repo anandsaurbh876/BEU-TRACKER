@@ -135,7 +135,7 @@
     position: relative;
   }
 
-  /* NEW BACKGROUND GRAPHICS: 3-Phase Electrical PCB Circuit, Phasor Rings & Live Energy Canvas */
+  /* 3-Phase Electrical PCB Circuit, Phasor Rings & Live Energy Canvas */
   .bg-graphics-layer {
     position: fixed;
     inset: 0;
@@ -516,8 +516,8 @@
     backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.24);
     border-radius: 17px;
-    padding: 8px 12px;
-    min-width: 78px;
+    padding: 8px 11px;
+    min-width: 72px;
     transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.2s;
   }
 
@@ -528,12 +528,12 @@
 
   .mini-stat-val {
     font-family: 'Outfit', sans-serif;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 800;
   }
 
   .mini-stat-lbl {
-    font-size: 10px;
+    font-size: 9.5px;
     opacity: 0.9;
     font-weight: 600;
   }
@@ -644,7 +644,7 @@
     transition: background 0.4s ease, color 0.4s ease;
   }
 
-  /* Tab View Transitions (Directional Slide + Zoom + Stagger) */
+  /* Tab View Transitions */
   .tab-view { display: none; }
   .tab-view.active.anim-right {
     display: block;
@@ -1143,7 +1143,7 @@
     font-size: 11.5px;
     font-weight: 800;
     text-align: center;
-    min-width: 86px;
+    min-width: 88px;
     line-height: 1.25;
   }
 
@@ -1211,7 +1211,7 @@
     opacity: 0.65;
   }
 
-  /* Biometric Punch Card */
+  /* Biometric Attendance Card & Counter */
   .bio-card {
     background: var(--md-sys-color-surface-container-lowest);
     backdrop-filter: blur(14px);
@@ -1219,7 +1219,9 @@
     padding: 18px;
     margin-bottom: 14px;
     border: 1px solid var(--glass-border);
+    border-left: 5px solid var(--bio-accent, var(--tab-accent));
     box-shadow: var(--card-shadow);
+    transition: border-color 0.3s ease;
   }
 
   .bio-grid {
@@ -1232,7 +1234,7 @@
   .bio-punch-btn {
     border: none;
     border-radius: 20px;
-    padding: 16px 12px;
+    padding: 15px 12px;
     font-family: 'Outfit', sans-serif;
     font-size: 14.5px;
     font-weight: 800;
@@ -1425,32 +1427,28 @@
 </head>
 <body data-active-tab="attendance">
 
-<!-- NEW ANIMATED BACKGROUND GRAPHICS LAYER -->
+<!-- ANIMATED ELECTRICAL BACKGROUND GRAPHICS LAYER -->
 <div class="bg-graphics-layer">
   <div class="bg-aurora-mesh"></div>
   <div class="phasor-ring-1"></div>
   <div class="phasor-ring-2"></div>
   <svg class="bg-circuit-svg" viewBox="0 0 800 900" preserveAspectRatio="xMidYMid slice">
-    <!-- Left Vertical Power Bus & Nodes -->
     <path class="circuit-trace" d="M 55 0 L 55 210 L 95 250 L 95 540 L 45 590 L 45 900" />
     <path class="circuit-pulse" d="M 55 0 L 55 210 L 95 250 L 95 540 L 45 590 L 45 900" />
     <circle class="circuit-node" cx="55" cy="210" r="3.5" />
     <circle class="circuit-node" cx="95" cy="250" r="3.5" />
     <circle class="circuit-node" cx="95" cy="540" r="3.5" />
 
-    <!-- Right Transmission Line & Transformer Coil Accent -->
     <path class="circuit-trace" d="M 745 0 L 745 170 L 700 215 L 700 480 L 750 530 L 750 900" />
     <path class="circuit-pulse delay-1" d="M 745 0 L 745 170 L 700 215 L 700 480 L 750 530 L 750 900" />
     <circle class="circuit-node" cx="745" cy="170" r="3.5" />
     <circle class="circuit-node" cx="700" cy="480" r="3.5" />
 
-    <!-- Cross-Grid Signal Paths -->
     <path class="circuit-trace" d="M 0 360 L 140 360 L 180 320 L 620 320 L 660 360 L 800 360" />
     <path class="circuit-pulse delay-2" d="M 0 360 L 140 360 L 180 320 L 620 320 L 660 360 L 800 360" />
     <path class="circuit-trace" d="M 0 690 L 190 690 L 230 650 L 570 650 L 610 690 L 800 690" />
     <path class="circuit-pulse delay-1" d="M 0 690 L 190 690 L 230 650 L 570 650 L 610 690 L 800 690" />
 
-    <!-- Subtle Hexagonal Substation Rings -->
     <polygon class="circuit-trace" points="400,115 445,140 445,190 400,215 355,190 355,140" />
     <polygon class="circuit-trace" points="400,715 445,740 445,790 400,815 355,790 355,740" />
   </svg>
@@ -1495,6 +1493,10 @@
           <div class="mini-stat">
             <div class="mini-stat-val" id="totalAttendedVal">0/0</div>
             <div class="mini-stat-lbl">Classes</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-val" id="bioHeroStatVal">0/0</div>
+            <div class="mini-stat-lbl">Biometric</div>
           </div>
           <div class="mini-stat">
             <div class="mini-stat-val" id="safeSubsVal">0/11</div>
@@ -1548,7 +1550,7 @@
   <section id="tab-timetable" class="tab-view">
     <div class="section-header">
       <h2 class="section-title">GEC Madhubani Routine</h2>
-      <span class="target-chip">Room: DH-02</span>
+      <span class="target-chip">Room: DH-02 • Recess 1–2 PM</span>
     </div>
     <div class="group-bar">
       <span style="font-size:12.5px; font-weight:700; color:var(--md-sys-color-on-surface-variant);">Select Lab Group:</span>
@@ -1570,24 +1572,60 @@
     <div id="syllabusContainer"></div>
   </section>
 
-  <!-- TAB 4: BIOMETRIC -->
+  <!-- TAB 4: BIOMETRIC (WITH DAYS PRESENT VS TOTAL WORKING DAYS COUNTING) -->
   <section id="tab-biometric" class="tab-view">
     <div class="section-header">
-      <h2 class="section-title">Biometric Punch Log</h2>
+      <h2 class="section-title">Biometric Attendance &amp; Punch</h2>
       <span class="target-chip">75% Rule</span>
     </div>
+
+    <!-- Biometric Days Present vs Total Working Days Counter Card -->
+    <div class="bio-card" id="bioStatsCard">
+      <div class="card-top">
+        <div class="sub-meta">
+          <div class="sub-code-row">
+            <span class="sub-code">BIOMETRIC</span>
+            <span class="sub-type">GEC Madhubani Attendance</span>
+          </div>
+          <div class="sub-name">Days Present vs Working Days</div>
+          <span class="sub-advice status-neutral" id="bioAdviceBadge">Not started • 0/0 days</span>
+        </div>
+        <div class="card-gauge">
+          <svg viewBox="0 0 64 64">
+            <circle cx="32" cy="32" r="26" fill="none" stroke="var(--md-sys-color-surface-container-high)" stroke-width="6"></circle>
+            <circle id="bioGaugeCircle" cx="32" cy="32" r="26" fill="none" stroke="#737A91" stroke-width="6" stroke-linecap="round"
+              stroke-dasharray="163.36" stroke-dashoffset="163.36"
+              style="transition: stroke-dashoffset 0.6s cubic-bezier(0.22, 1, 0.36, 1);"></circle>
+          </svg>
+          <span class="card-gauge-val" id="bioGaugePct" style="color:#737A91">0%</span>
+        </div>
+      </div>
+      <div class="progress-track" title="75% Biometric Target Line">
+        <div class="progress-fill" id="bioProgressBar" style="width:0%; background:#737A91;"></div>
+      </div>
+      <div class="card-actions">
+        <div class="count-pill" id="bioCountPill">0 / 0 Days (0%)</div>
+        <div class="btn-group">
+          <button class="act-btn btn-present" onclick="markBiometricDay(true)">+ Present Day</button>
+          <button class="act-btn btn-absent" onclick="markBiometricDay(false)">+ Absent Day</button>
+          <button class="act-btn btn-undo" onclick="undoBiometricDay()" title="Undo last biometric day">↩</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Daily Punch IN / OUT Card -->
     <div class="bio-card">
       <div style="display:flex; justify-content:space-between; align-items:center;">
         <div>
-          <h3 style="font-size:16px; font-weight:800;">Today's Biometric</h3>
+          <h3 style="font-size:16px; font-weight:800;">Daily Biometric Punch</h3>
           <p style="font-size:12px; color:var(--md-sys-color-on-surface-variant);" id="todayDateLabel"></p>
         </div>
-        <span class="sub-advice status-neutral" id="bioTotalDaysBadge">0 Days Logged</span>
+        <span class="sub-advice status-neutral" id="bioTotalDaysBadge">0 Punches</span>
       </div>
       <div class="bio-grid">
         <button class="bio-punch-btn bio-in" onclick="logBiometric('IN')">
           <span>🟢 Punch IN</span>
-          <span style="font-size:11px; opacity:0.85;">10:00 AM Entry</span>
+          <span style="font-size:11px; opacity:0.85;">10:00 AM Entry (Auto +1 Day)</span>
         </button>
         <button class="bio-punch-btn bio-out" onclick="logBiometric('OUT')">
           <span>🔵 Punch OUT</span>
@@ -1680,93 +1718,97 @@ const DEFAULT_BEU_5TH_EE_SUBJECTS = [
   { id: 'intern2', code: '103507', name: 'Internship-II (4 Weeks)', type: '4 Credits • Evaluation', attended: 0, total: 0 }
 ];
 
+// Exact GEC Madhubani B.Tech 5th Semester EE (2024 Batch) Time Table w.e.f. 26-11-2026
+// Periods: 1st (10:00-11:00), 2nd (11:00-12:00), 3rd (12:00-01:00), Recess (01:00-02:00), 4th (02:00-03:00), 5th (03:00-04:00), 6th (04:00-05:00)
 const ROUTINE_BY_GROUP = {
   G1: {
     Mon: [
-      { time: '10:00 - 11:00', subject: 'Entrepreneurship & Startups (E&S)', room: 'DH-02 • Mr. Krishna Kant Kumar (KK)' },
-      { time: '11:00 - 12:00', subject: 'Power Electronics (PE)', room: 'DH-02 • Dr. Pritam Kumar (PrK)' },
-      { time: '12:00 - 01:00', subject: 'Electrical Measurement & Inst. (EM&I)', room: 'DH-02 • Mr. Md Shadab Husain (SH)' },
-      { time: '02:00 - 03:00', subject: 'Mentor-Mentee Interaction (G1)', room: 'Mrs. Rashmi Kumari (RsK)' },
-      { time: '04:00 - 05:00', subject: 'Indian Constitution (IC)', room: 'DH-02 • Mrs. Rashmi Kumari (RsK)' }
+      { time: '10:00 - 11:00', subject: 'Entrepreneurship & Startups (E&S)', room: '1st Period • DH-02 • Mr. Krishna Kant Kumar (KK)' },
+      { time: '11:00 - 12:00', subject: 'Power Electronics (PE)', room: '2nd Period • DH-02 • Dr. Pritam Kumar (PrK)' },
+      { time: '12:00 - 01:00', subject: 'Electrical Measurement & Inst. (EM&I)', room: '3rd Period • DH-02 • Mr. Md Shadab Husain (SH)' },
+      { time: '02:00 - 03:00', subject: 'Mentor-Mentee Interaction (G1)', room: '4th Period • Mrs. Rashmi Kumari (RsK)' },
+      { time: '03:00 - 04:00', subject: 'Free / Self-Study Slot (G1)', room: '5th Period • Library / Dept' },
+      { time: '04:00 - 05:00', subject: 'Indian Constitution (IC)', room: '6th Period • DH-02 • Mrs. Rashmi Kumari (RsK)' }
     ],
     Tue: [
-      { time: '10:00 - 11:00', subject: 'Electrical Measurement & Inst. (EM&I)', room: 'DH-02 • Mr. Md Shadab Husain (SH)' },
-      { time: '11:00 - 12:00', subject: 'Power System-I Tutorial (PS-I)', room: 'DH-02 • Mr. Ajeet Kumar (AK)' },
-      { time: '12:00 - 01:00', subject: 'Indian Constitution (IC)', room: 'DH-02 • Mr. Ajeet Kumar (AK)' },
-      { time: '02:00 - 04:00', subject: 'Power System-I Lab (G1)', room: 'PS Lab • AK / RsK' },
-      { time: '04:00 - 05:00', subject: 'GATE Class', room: 'DH-02 • Mrs. Kavita Yadav (KY)' }
+      { time: '10:00 - 11:00', subject: 'Electrical Measurement & Inst. (EM&I)', room: '1st Period • DH-02 • Mr. Md Shadab Husain (SH)' },
+      { time: '11:00 - 12:00', subject: 'Power System-I Tutorial (PS-I)', room: '2nd Period • DH-02 • Mr. Ajeet Kumar (AK)' },
+      { time: '12:00 - 01:00', subject: 'Indian Constitution (IC)', room: '3rd Period • DH-02 • Mr. Ajeet Kumar (AK)' },
+      { time: '02:00 - 04:00', subject: 'Power System-I Lab (G1)', room: '4th & 5th Period • PS Lab • AK / RsK' },
+      { time: '04:00 - 05:00', subject: 'GATE Class', room: '6th Period • DH-02 • Mrs. Kavita Yadav (KY)' }
     ],
     Wed: [
-      { time: '10:00 - 11:00', subject: 'Power Electronics (PE)', room: 'DH-02 • Dr. Pritam Kumar (PrK)' },
-      { time: '11:00 - 12:00', subject: 'EM&I Tutorial', room: 'DH-02 • Mr. Md Shadab Husain (SH)' },
-      { time: '12:00 - 01:00', subject: 'Microprocessor & Microcontroller (MP&MC)', room: 'DH-02 • Mrs. Kavita Yadav (KY)' },
-      { time: '02:00 - 03:00', subject: 'Power System-I (PS-I)', room: 'DH-02 • Mr. Ajeet Kumar (AK)' },
-      { time: '03:00 - 04:00', subject: 'Library Period (G1)', room: 'Central Library' }
+      { time: '10:00 - 11:00', subject: 'Power Electronics (PE)', room: '1st Period • DH-02 • Dr. Pritam Kumar (PrK)' },
+      { time: '11:00 - 12:00', subject: 'EM&I Tutorial', room: '2nd Period • DH-02 • Mr. Md Shadab Husain (SH)' },
+      { time: '12:00 - 01:00', subject: 'Microprocessor & Microcontroller (MP&MC)', room: '3rd Period • DH-02 • Mrs. Kavita Yadav (KY)' },
+      { time: '02:00 - 03:00', subject: 'Power System-I (PS-I)', room: '4th Period • DH-02 • Mr. Ajeet Kumar (AK)' },
+      { time: '03:00 - 04:00', subject: 'Library Period (G1)', room: '5th Period • Central Library' }
     ],
     Thu: [
-      { time: '10:00 - 11:00', subject: 'Microprocessor & Microcontroller (MP&MC)', room: 'DH-02 • Mrs. Kavita Yadav (KY)' },
-      { time: '11:00 - 12:00', subject: 'Electrical Measurement & Inst. (EM&I)', room: 'DH-02 • Mr. Md Shadab Husain (SH)' },
-      { time: '12:00 - 01:00', subject: 'Power System-I (PS-I)', room: 'DH-02 • Mr. Ajeet Kumar (AK)' },
-      { time: '02:00 - 03:00', subject: 'Power Electronics Tutorial (PE)', room: 'DH-02 • Dr. Pritam Kumar (PrK)' },
-      { time: '03:00 - 05:00', subject: 'EM&I Lab (G1)', room: 'Measurement Lab • SH / RsK' }
+      { time: '10:00 - 11:00', subject: 'Microprocessor & Microcontroller (MP&MC)', room: '1st Period • DH-02 • Mrs. Kavita Yadav (KY)' },
+      { time: '11:00 - 12:00', subject: 'Electrical Measurement & Inst. (EM&I)', room: '2nd Period • DH-02 • Mr. Md Shadab Husain (SH)' },
+      { time: '12:00 - 01:00', subject: 'Power System-I (PS-I)', room: '3rd Period • DH-02 • Mr. Ajeet Kumar (AK)' },
+      { time: '02:00 - 03:00', subject: 'Power Electronics Tutorial (PE)', room: '4th Period • DH-02 • Dr. Pritam Kumar (PrK)' },
+      { time: '03:00 - 05:00', subject: 'EM&I Lab (G1)', room: '5th & 6th Period • Measurement Lab • SH / RsK' }
     ],
     Fri: [
-      { time: '10:00 - 11:00', subject: 'Power System-I (PS-I)', room: 'DH-02 • Mr. Ajeet Kumar (AK)' },
-      { time: '11:00 - 12:00', subject: 'Entrepreneurship & Startups (E&S)', room: 'DH-02 • Mr. Krishna Kant Kumar (KK)' },
-      { time: '12:00 - 01:00', subject: 'Microprocessor & Microcontroller (MP&MC)', room: 'DH-02 • Mrs. Kavita Yadav (KY)' },
-      { time: '02:00 - 03:00', subject: 'MP&MC Tutorial', room: 'DH-02 • Mrs. Kavita Yadav (KY)' },
-      { time: '03:00 - 05:00', subject: 'Power Electronics Lab (G1)', room: 'PE Lab • PrK / RaK' }
+      { time: '10:00 - 11:00', subject: 'Power System-I (PS-I)', room: '1st Period • DH-02 • Mr. Ajeet Kumar (AK)' },
+      { time: '11:00 - 12:00', subject: 'Entrepreneurship & Startups (E&S)', room: '2nd Period • DH-02 • Mr. Krishna Kant Kumar (KK)' },
+      { time: '12:00 - 01:00', subject: 'Microprocessor & Microcontroller (MP&MC)', room: '3rd Period • DH-02 • Mrs. Kavita Yadav (KY)' },
+      { time: '02:00 - 03:00', subject: 'MP&MC Tutorial', room: '4th Period • DH-02 • Mrs. Kavita Yadav (KY)' },
+      { time: '03:00 - 05:00', subject: 'Power Electronics Lab (G1)', room: '5th & 6th Period • PE Lab • PrK / RaK' }
     ],
     Sat: [
-      { time: '10:00 - 11:00', subject: 'Power Electronics (PE)', room: 'DH-02 • Dr. Pritam Kumar (PrK)' },
-      { time: '11:00 - 12:00', subject: 'Entrepreneurship & Startups (E&S)', room: 'DH-02 • Mr. Krishna Kant Kumar (KK)' },
-      { time: '12:00 - 01:00', subject: 'Indian Constitution (IC)', room: 'DH-02 • Mr. Ajeet Kumar (AK)' },
-      { time: '02:00 - 03:00', subject: 'GATE Class', room: 'DH-02 • Mr. Md Shadab Husain (SH)' },
-      { time: '03:00 - 05:00', subject: 'MP&MC Lab (G1)', room: 'Microprocessor Lab • KY / RaK' }
+      { time: '10:00 - 11:00', subject: 'Power Electronics (PE)', room: '1st Period • DH-02 • Dr. Pritam Kumar (PrK)' },
+      { time: '11:00 - 12:00', subject: 'Entrepreneurship & Startups (E&S)', room: '2nd Period • DH-02 • Mr. Krishna Kant Kumar (KK)' },
+      { time: '12:00 - 01:00', subject: 'Indian Constitution (IC)', room: '3rd Period • DH-02 • Mr. Ajeet Kumar (AK)' },
+      { time: '02:00 - 03:00', subject: 'GATE Class', room: '4th Period • DH-02 • Mr. Md Shadab Husain (SH)' },
+      { time: '03:00 - 05:00', subject: 'MP&MC Lab (G1)', room: '5th & 6th Period • Microprocessor Lab • KY / RaK' }
     ]
   },
   G2: {
     Mon: [
-      { time: '10:00 - 11:00', subject: 'Entrepreneurship & Startups (E&S)', room: 'DH-02 • Mr. Krishna Kant Kumar (KK)' },
-      { time: '11:00 - 12:00', subject: 'Power Electronics (PE)', room: 'DH-02 • Dr. Pritam Kumar (PrK)' },
-      { time: '12:00 - 01:00', subject: 'Electrical Measurement & Inst. (EM&I)', room: 'DH-02 • Mr. Md Shadab Husain (SH)' },
-      { time: '03:00 - 04:00', subject: 'Library Period (G2)', room: 'Central Library' },
-      { time: '04:00 - 05:00', subject: 'Indian Constitution (IC)', room: 'DH-02 • Mrs. Rashmi Kumari (RsK)' }
+      { time: '10:00 - 11:00', subject: 'Entrepreneurship & Startups (E&S)', room: '1st Period • DH-02 • Mr. Krishna Kant Kumar (KK)' },
+      { time: '11:00 - 12:00', subject: 'Power Electronics (PE)', room: '2nd Period • DH-02 • Dr. Pritam Kumar (PrK)' },
+      { time: '12:00 - 01:00', subject: 'Electrical Measurement & Inst. (EM&I)', room: '3rd Period • DH-02 • Mr. Md Shadab Husain (SH)' },
+      { time: '02:00 - 03:00', subject: 'Free / Self-Study Slot (G2)', room: '4th Period • Library / Dept' },
+      { time: '03:00 - 04:00', subject: 'Library Period (G2)', room: '5th Period • Central Library' },
+      { time: '04:00 - 05:00', subject: 'Indian Constitution (IC)', room: '6th Period • DH-02 • Mrs. Rashmi Kumari (RsK)' }
     ],
     Tue: [
-      { time: '10:00 - 11:00', subject: 'Electrical Measurement & Inst. (EM&I)', room: 'DH-02 • Mr. Md Shadab Husain (SH)' },
-      { time: '11:00 - 12:00', subject: 'Power System-I Tutorial (PS-I)', room: 'DH-02 • Mr. Ajeet Kumar (AK)' },
-      { time: '12:00 - 01:00', subject: 'Indian Constitution (IC)', room: 'DH-02 • Mr. Ajeet Kumar (AK)' },
-      { time: '02:00 - 04:00', subject: 'Power Electronics Lab (G2)', room: 'PE Lab • PrK / RaK' },
-      { time: '04:00 - 05:00', subject: 'GATE Class', room: 'DH-02 • Mrs. Kavita Yadav (KY)' }
+      { time: '10:00 - 11:00', subject: 'Electrical Measurement & Inst. (EM&I)', room: '1st Period • DH-02 • Mr. Md Shadab Husain (SH)' },
+      { time: '11:00 - 12:00', subject: 'Power System-I Tutorial (PS-I)', room: '2nd Period • DH-02 • Mr. Ajeet Kumar (AK)' },
+      { time: '12:00 - 01:00', subject: 'Indian Constitution (IC)', room: '3rd Period • DH-02 • Mr. Ajeet Kumar (AK)' },
+      { time: '02:00 - 04:00', subject: 'Power Electronics Lab (G2)', room: '4th & 5th Period • PE Lab • PrK / RaK' },
+      { time: '04:00 - 05:00', subject: 'GATE Class', room: '6th Period • DH-02 • Mrs. Kavita Yadav (KY)' }
     ],
     Wed: [
-      { time: '10:00 - 11:00', subject: 'Power Electronics (PE)', room: 'DH-02 • Dr. Pritam Kumar (PrK)' },
-      { time: '11:00 - 12:00', subject: 'EM&I Tutorial', room: 'DH-02 • Mr. Md Shadab Husain (SH)' },
-      { time: '12:00 - 01:00', subject: 'Microprocessor & Microcontroller (MP&MC)', room: 'DH-02 • Mrs. Kavita Yadav (KY)' },
-      { time: '02:00 - 03:00', subject: 'Power System-I (PS-I)', room: 'DH-02 • Mr. Ajeet Kumar (AK)' },
-      { time: '03:00 - 05:00', subject: 'MP&MC Lab (G2)', room: 'Microprocessor Lab • KY / RaK' }
+      { time: '10:00 - 11:00', subject: 'Power Electronics (PE)', room: '1st Period • DH-02 • Dr. Pritam Kumar (PrK)' },
+      { time: '11:00 - 12:00', subject: 'EM&I Tutorial', room: '2nd Period • DH-02 • Mr. Md Shadab Husain (SH)' },
+      { time: '12:00 - 01:00', subject: 'Microprocessor & Microcontroller (MP&MC)', room: '3rd Period • DH-02 • Mrs. Kavita Yadav (KY)' },
+      { time: '02:00 - 03:00', subject: 'Power System-I (PS-I)', room: '4th Period • DH-02 • Mr. Ajeet Kumar (AK)' },
+      { time: '03:00 - 05:00', subject: 'MP&MC Lab (G2)', room: '5th & 6th Period • Microprocessor Lab • KY / RaK' }
     ],
     Thu: [
-      { time: '10:00 - 11:00', subject: 'Microprocessor & Microcontroller (MP&MC)', room: 'DH-02 • Mrs. Kavita Yadav (KY)' },
-      { time: '11:00 - 12:00', subject: 'Electrical Measurement & Inst. (EM&I)', room: 'DH-02 • Mr. Md Shadab Husain (SH)' },
-      { time: '12:00 - 01:00', subject: 'Power System-I (PS-I)', room: 'DH-02 • Mr. Ajeet Kumar (AK)' },
-      { time: '02:00 - 03:00', subject: 'Power Electronics Tutorial (PE)', room: 'DH-02 • Dr. Pritam Kumar (PrK)' },
-      { time: '03:00 - 04:00', subject: 'Mentor-Mentee Interaction (G2)', room: 'Dr. Pritam Kumar (PrK)' }
+      { time: '10:00 - 11:00', subject: 'Microprocessor & Microcontroller (MP&MC)', room: '1st Period • DH-02 • Mrs. Kavita Yadav (KY)' },
+      { time: '11:00 - 12:00', subject: 'Electrical Measurement & Inst. (EM&I)', room: '2nd Period • DH-02 • Mr. Md Shadab Husain (SH)' },
+      { time: '12:00 - 01:00', subject: 'Power System-I (PS-I)', room: '3rd Period • DH-02 • Mr. Ajeet Kumar (AK)' },
+      { time: '02:00 - 03:00', subject: 'Power Electronics Tutorial (PE)', room: '4th Period • DH-02 • Dr. Pritam Kumar (PrK)' },
+      { time: '03:00 - 04:00', subject: 'Mentor-Mentee Interaction (G2)', room: '5th Period • Dr. Pritam Kumar (PrK)' }
     ],
     Fri: [
-      { time: '10:00 - 11:00', subject: 'Power System-I (PS-I)', room: 'DH-02 • Mr. Ajeet Kumar (AK)' },
-      { time: '11:00 - 12:00', subject: 'Entrepreneurship & Startups (E&S)', room: 'DH-02 • Mr. Krishna Kant Kumar (KK)' },
-      { time: '12:00 - 01:00', subject: 'Microprocessor & Microcontroller (MP&MC)', room: 'DH-02 • Mrs. Kavita Yadav (KY)' },
-      { time: '02:00 - 03:00', subject: 'MP&MC Tutorial', room: 'DH-02 • Mrs. Kavita Yadav (KY)' },
-      { time: '03:00 - 05:00', subject: 'Power System-I Lab (G2)', room: 'PS Lab • AK / RsK' }
+      { time: '10:00 - 11:00', subject: 'Power System-I (PS-I)', room: '1st Period • DH-02 • Mr. Ajeet Kumar (AK)' },
+      { time: '11:00 - 12:00', subject: 'Entrepreneurship & Startups (E&S)', room: '2nd Period • DH-02 • Mr. Krishna Kant Kumar (KK)' },
+      { time: '12:00 - 01:00', subject: 'Microprocessor & Microcontroller (MP&MC)', room: '3rd Period • DH-02 • Mrs. Kavita Yadav (KY)' },
+      { time: '02:00 - 03:00', subject: 'MP&MC Tutorial', room: '4th Period • DH-02 • Mrs. Kavita Yadav (KY)' },
+      { time: '03:00 - 05:00', subject: 'Power System-I Lab (G2)', room: '5th & 6th Period • PS Lab • AK / RsK' }
     ],
     Sat: [
-      { time: '10:00 - 11:00', subject: 'Power Electronics (PE)', room: 'DH-02 • Dr. Pritam Kumar (PrK)' },
-      { time: '11:00 - 12:00', subject: 'Entrepreneurship & Startups (E&S)', room: 'DH-02 • Mr. Krishna Kant Kumar (KK)' },
-      { time: '12:00 - 01:00', subject: 'Indian Constitution (IC)', room: 'DH-02 • Mr. Ajeet Kumar (AK)' },
-      { time: '02:00 - 03:00', subject: 'GATE Class', room: 'DH-02 • Mr. Md Shadab Husain (SH)' },
-      { time: '03:00 - 05:00', subject: 'EM&I Lab (G2)', room: 'Measurement Lab • SH / RsK' }
+      { time: '10:00 - 11:00', subject: 'Power Electronics (PE)', room: '1st Period • DH-02 • Dr. Pritam Kumar (PrK)' },
+      { time: '11:00 - 12:00', subject: 'Entrepreneurship & Startups (E&S)', room: '2nd Period • DH-02 • Mr. Krishna Kant Kumar (KK)' },
+      { time: '12:00 - 01:00', subject: 'Indian Constitution (IC)', room: '3rd Period • DH-02 • Mr. Ajeet Kumar (AK)' },
+      { time: '02:00 - 03:00', subject: 'GATE Class', room: '4th Period • DH-02 • Mr. Md Shadab Husain (SH)' },
+      { time: '03:00 - 05:00', subject: 'EM&I Lab (G2)', room: '5th & 6th Period • Measurement Lab • SH / RsK' }
     ]
   }
 };
@@ -1848,9 +1890,20 @@ let appState = JSON.parse(localStorage.getItem('beu_5th_ee_gec_v4')) || {
   history: [],
   completedUnits: {},
   biometricLogs: [],
+  biometricDaysPresent: 0,
+  biometricTotalWorkingDays: 0,
+  biometricDayHistory: [],
   group: 'G1',
   theme: 'light'
 };
+
+// Backwards-compatibility initialization if upgrading from earlier v4 state
+if (typeof appState.biometricDaysPresent !== 'number') {
+  const uniqueInDays = new Set((appState.biometricLogs || []).filter(l => l.type === 'IN').map(l => l.date)).size;
+  appState.biometricDaysPresent = uniqueInDays;
+  appState.biometricTotalWorkingDays = uniqueInDays;
+  appState.biometricDayHistory = [];
+}
 
 let selectedDay = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date().getDay()];
 if (selectedDay === 'Sun') selectedDay = 'Mon';
@@ -1926,22 +1979,23 @@ function switchTab(tabName, btnEl) {
   if (tabName === 'history') renderFullHistory();
 }
 
-function getAdvice(attended, total) {
+function getAdvice(attended, total, unitLabel = 'class') {
+  const plural = unitLabel === 'day' ? 'days' : 'classes';
   if (total === 0) {
-    return { text: 'Not started • 0/0 classes', cls: 'status-neutral', color: '#737A91' };
+    return { text: `Not started • 0/0 ${plural}`, cls: 'status-neutral', color: '#737A91' };
   }
   const pct = (attended / total) * 100;
   if (pct >= 75) {
     const canBunk = Math.floor((attended - 0.75 * total) / 0.75);
     return {
-      text: canBunk > 0 ? `Safe • Can bunk ${canBunk} class${canBunk > 1 ? 'es' : ''}` : 'On Border • Attend next',
+      text: canBunk > 0 ? `Safe • Can miss ${canBunk} ${canBunk > 1 ? plural : unitLabel}` : 'On Border • Attend next',
       cls: canBunk > 0 ? 'status-safe' : 'status-warn',
       color: canBunk > 0 ? '#078D52' : '#B86B00'
     };
   } else {
     const need = Math.ceil((0.75 * total - attended) / 0.25);
     return {
-      text: `Shortage • Attend next ${need} class${need > 1 ? 'es' : ''}`,
+      text: `Shortage • Need next ${need} ${need > 1 ? plural : unitLabel}`,
       cls: 'status-danger',
       color: '#C21825'
     };
@@ -2053,11 +2107,14 @@ function saveNewSubject() {
 }
 
 function resetAllToZero() {
-  if (confirm('Reset all attendance counts, history logs, syllabus checkboxes, and biometric logs back to 0?')) {
+  if (confirm('Reset all attendance counts, biometric counts, history logs, and syllabus checkboxes back to 0?')) {
     appState.subjects = appState.subjects.map(s => ({ ...s, attended: 0, total: 0 }));
     appState.history = [];
     appState.completedUnits = {};
     appState.biometricLogs = [];
+    appState.biometricDaysPresent = 0;
+    appState.biometricTotalWorkingDays = 0;
+    appState.biometricDayHistory = [];
     saveState();
     renderAll();
     showToast('🔄 All counters & history reset to 0');
@@ -2086,7 +2143,7 @@ function renderSubjects() {
     const pct = sub.total > 0 ? ((sub.attended / sub.total) * 100) : 0;
     if (sub.total > 0 && pct >= 75) safeCount++;
     const pctStr = sub.total > 0 ? pct.toFixed(1) + '%' : '0%';
-    const advice = getAdvice(sub.attended, sub.total);
+    const advice = getAdvice(sub.attended, sub.total, 'class');
     const circ = 2 * Math.PI * 26;
     const offset = circ - (Math.min(pct, 100) / 100) * circ;
 
@@ -2266,10 +2323,72 @@ function renderSyllabus() {
   document.getElementById('sylCountBadge').textContent = `${doneCount} / ${totalCount} Units`;
 }
 
+// BIOMETRIC ATTENDANCE COUNTING (Days Present vs Total Working Days)
+function markBiometricDay(isPresent, silent = false) {
+  const prevPct = appState.biometricTotalWorkingDays > 0
+    ? (appState.biometricDaysPresent / appState.biometricTotalWorkingDays) * 100
+    : 0;
+
+  const now = new Date();
+  const dateStr = now.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+  const timeStr = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+
+  appState.biometricDayHistory = appState.biometricDayHistory || [];
+  appState.biometricDayHistory.push({
+    prevPresent: appState.biometricDaysPresent,
+    prevTotal: appState.biometricTotalWorkingDays
+  });
+  if (appState.biometricDayHistory.length > 100) appState.biometricDayHistory.shift();
+
+  appState.biometricTotalWorkingDays += 1;
+  if (isPresent) appState.biometricDaysPresent += 1;
+
+  // Also record into biometricLogs so History tab shows every day entry
+  appState.biometricLogs.unshift({
+    id: 'bio_day_' + now.getTime() + '_' + Math.random().toString(36).slice(2, 5),
+    date: dateStr,
+    time: timeStr,
+    type: isPresent ? 'DAY_PRESENT' : 'DAY_ABSENT',
+    timestamp: now.getTime()
+  });
+  if (appState.biometricLogs.length > 200) appState.biometricLogs.pop();
+
+  const newPct = (appState.biometricDaysPresent / appState.biometricTotalWorkingDays) * 100;
+  saveState();
+  renderAll();
+
+  if (!silent) {
+    showToast(isPresent
+      ? `✅ Biometric Present (${appState.biometricDaysPresent}/${appState.biometricTotalWorkingDays} days)`
+      : `❌ Biometric Absent (${appState.biometricDaysPresent}/${appState.biometricTotalWorkingDays} days)`);
+    if (isPresent && appState.biometricTotalWorkingDays > 1 && prevPct < 75 && newPct >= 75) {
+      triggerConfetti();
+      showToast('🎉 75% Biometric Attendance Reached!');
+    }
+  }
+}
+
+function undoBiometricDay() {
+  if (!appState.biometricDayHistory || appState.biometricDayHistory.length === 0) {
+    showToast('Nothing to undo in biometric days');
+    return;
+  }
+  const last = appState.biometricDayHistory.pop();
+  appState.biometricDaysPresent = last.prevPresent;
+  appState.biometricTotalWorkingDays = last.prevTotal;
+  saveState();
+  renderAll();
+  showToast('↩️ Last biometric day undone');
+}
+
 function logBiometric(type) {
   const now = new Date();
   const dateStr = now.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
   const timeStr = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+
+  // If punching IN for the first time today, automatically count +1 Present Day in Biometric Attendance
+  const alreadyPunchedInToday = (appState.biometricLogs || []).some(l => l.date === dateStr && l.type === 'IN');
+
   appState.biometricLogs.unshift({
     id: 'bio_' + now.getTime(),
     date: dateStr,
@@ -2278,27 +2397,90 @@ function logBiometric(type) {
     timestamp: now.getTime()
   });
   if (appState.biometricLogs.length > 200) appState.biometricLogs.pop();
+
+  if (type === 'IN' && !alreadyPunchedInToday) {
+    appState.biometricDayHistory = appState.biometricDayHistory || [];
+    appState.biometricDayHistory.push({
+      prevPresent: appState.biometricDaysPresent,
+      prevTotal: appState.biometricTotalWorkingDays
+    });
+    appState.biometricTotalWorkingDays += 1;
+    appState.biometricDaysPresent += 1;
+    showToast(`🟢 Punched IN at ${timeStr} • +1 Biometric Day Counted!`);
+  } else {
+    showToast(`👆 Biometric ${type} punched at ${timeStr}`);
+  }
+
   saveState();
   renderAll();
-  showToast(`👆 Biometric ${type} punched at ${timeStr}`);
 }
 
 function renderBiometric() {
+  const bPres = appState.biometricDaysPresent || 0;
+  const bTot = appState.biometricTotalWorkingDays || 0;
+  const bPct = bTot > 0 ? (bPres / bTot) * 100 : 0;
+  const bPctStr = bTot > 0 ? bPct.toFixed(1) + '%' : '0%';
+  const advice = getAdvice(bPres, bTot, 'day');
+
+  // Update Hero Biometric Mini Stat
+  const heroBioEl = document.getElementById('bioHeroStatVal');
+  if (heroBioEl) heroBioEl.textContent = `${bPres}/${bTot}`;
+
+  // Update Biometric Attendance Card
+  const bioCard = document.getElementById('bioStatsCard');
+  if (bioCard) bioCard.style.setProperty('--bio-accent', advice.color);
+
+  const adviceEl = document.getElementById('bioAdviceBadge');
+  if (adviceEl) {
+    adviceEl.className = `sub-advice ${advice.cls}`;
+    adviceEl.textContent = advice.text;
+  }
+
+  const circ = 2 * Math.PI * 26;
+  const offset = circ - (Math.min(bPct, 100) / 100) * circ;
+  const gaugeCircle = document.getElementById('bioGaugeCircle');
+  const gaugePct = document.getElementById('bioGaugePct');
+  const progBar = document.getElementById('bioProgressBar');
+  const countPill = document.getElementById('bioCountPill');
+
+  if (gaugeCircle) {
+    gaugeCircle.style.stroke = advice.color;
+    gaugeCircle.style.strokeDashoffset = offset.toFixed(2);
+  }
+  if (gaugePct) {
+    gaugePct.style.color = advice.color;
+    gaugePct.textContent = `${Math.round(bPct)}%`;
+  }
+  if (progBar) {
+    progBar.style.width = `${Math.min(bPct, 100)}%`;
+    progBar.style.background = advice.color;
+  }
+  if (countPill) {
+    countPill.textContent = `${bPres} / ${bTot} Days (${bPctStr})`;
+  }
+
   document.getElementById('todayDateLabel').textContent = new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' });
-  const uniqueDays = new Set(appState.biometricLogs.map(l => l.date)).size;
-  document.getElementById('bioTotalDaysBadge').textContent = `${uniqueDays} Day${uniqueDays === 1 ? '' : 's'} Logged`;
+  const punchCount = (appState.biometricLogs || []).filter(l => l.type === 'IN' || l.type === 'OUT').length;
+  document.getElementById('bioTotalDaysBadge').textContent = `${punchCount} Punch${punchCount === 1 ? '' : 'es'}`;
 
   const wrap = document.getElementById('bioHistoryContainer');
   if (appState.biometricLogs.length === 0) {
-    wrap.innerHTML = `<div class="bio-card" style="text-align:center; color:var(--md-sys-color-on-surface-variant); font-size:13px;">0 biometric punches logged yet. Tap Punch IN when you reach GEC Madhubani!</div>`;
+    wrap.innerHTML = `<div class="bio-card" style="text-align:center; color:var(--md-sys-color-on-surface-variant); font-size:13px;">0 biometric entries logged yet. Tap + Present Day or Punch IN when you reach GEC Madhubani!</div>`;
     return;
   }
-  wrap.innerHTML = appState.biometricLogs.slice(0, 15).map(log => `
-    <div class="bio-log-row">
-      <span>${log.type === 'IN' ? '🟢 Punch IN' : '🔵 Punch OUT'} • ${log.date}</span>
-      <span class="sub-code">${log.time}</span>
-    </div>
-  `).join('');
+  wrap.innerHTML = appState.biometricLogs.slice(0, 15).map(log => {
+    let label = '';
+    if (log.type === 'IN') label = '🟢 Punch IN';
+    else if (log.type === 'OUT') label = '🔵 Punch OUT';
+    else if (log.type === 'DAY_PRESENT') label = '✅ Biometric Day Present';
+    else label = '❌ Biometric Day Absent';
+    return `
+      <div class="bio-log-row">
+        <span>${label} • ${log.date}</span>
+        <span class="sub-code">${log.time}</span>
+      </div>
+    `;
+  }).join('');
 }
 
 function renderFullHistory() {
@@ -2321,14 +2503,28 @@ function renderFullHistory() {
     };
   });
 
-  const bioLogs = (appState.biometricLogs || []).map((b, index) => ({
-    category: 'biometric',
-    title: `Biometric Punch ${b.type}`,
-    subtitle: `${b.date} • ${b.time}`,
-    badgeText: b.type === 'IN' ? '🟢 IN' : '🔵 OUT',
-    badgeCls: b.type === 'IN' ? 'status-safe' : 'status-warn',
-    timestamp: b.timestamp || (index + 1)
-  }));
+  const bioLogs = (appState.biometricLogs || []).map((b, index) => {
+    let title = `Biometric Punch ${b.type}`;
+    let badgeText = b.type === 'IN' ? '🟢 IN' : '🔵 OUT';
+    let badgeCls = b.type === 'IN' ? 'status-safe' : 'status-warn';
+    if (b.type === 'DAY_PRESENT') {
+      title = 'Biometric Working Day';
+      badgeText = '✅ Present Day';
+      badgeCls = 'status-safe';
+    } else if (b.type === 'DAY_ABSENT') {
+      title = 'Biometric Working Day';
+      badgeText = '❌ Absent Day';
+      badgeCls = 'status-danger';
+    }
+    return {
+      category: 'biometric',
+      title,
+      subtitle: `${b.date} • ${b.time}`,
+      badgeText,
+      badgeCls,
+      timestamp: b.timestamp || (index + 1)
+    };
+  });
 
   let combined = [];
   if (historyFilter === 'all') {
@@ -2384,6 +2580,11 @@ function importBackup(event) {
       const parsed = JSON.parse(e.target.result);
       if (parsed.subjects) {
         appState = parsed;
+        if (typeof appState.biometricDaysPresent !== 'number') {
+          appState.biometricDaysPresent = 0;
+          appState.biometricTotalWorkingDays = 0;
+          appState.biometricDayHistory = [];
+        }
         saveState();
         applyTheme();
         renderAll();
