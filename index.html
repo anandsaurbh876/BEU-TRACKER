@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script>
 <style>
   :root {
     --md-sys-color-primary: #3558C4;
@@ -133,6 +134,78 @@
     transition: background-color 0.4s ease, color 0.4s ease;
     overflow-x: hidden;
     position: relative;
+  }
+
+  /* Splash Screen Overlay */
+  #app-splash {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: radial-gradient(circle at 50% 40%, #141D3B 0%, #070A12 85%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  #app-splash.splash-hide {
+    opacity: 0;
+    transform: scale(1.07);
+    pointer-events: none;
+  }
+
+  .splash-ring-backdrop {
+    position: relative;
+    width: 240px;
+    height: 240px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .splash-ring-backdrop::before {
+    content: "";
+    position: absolute;
+    inset: 14px;
+    border-radius: 50%;
+    border: 1.5px dashed rgba(169, 194, 255, 0.32);
+    animation: spinSlow 14s linear infinite;
+  }
+
+  .splash-ring-backdrop::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.28) 0%, transparent 70%);
+    filter: blur(18px);
+  }
+
+  #splash-logo {
+    width: 220px;
+    height: 220px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .splash-title {
+    font-family: 'Outfit', sans-serif;
+    color: #FFFFFF;
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 0.6px;
+    margin-top: 10px;
+    text-align: center;
+  }
+
+  .splash-sub {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: rgba(218, 226, 255, 0.72);
+    font-size: 12.5px;
+    font-weight: 600;
+    margin-top: 5px;
+    letter-spacing: 0.3px;
   }
 
   /* 3-Phase Electrical PCB Circuit, Phasor Rings & Live Energy Canvas */
@@ -1427,6 +1500,15 @@
 </head>
 <body data-active-tab="attendance">
 
+<!-- ANIMATED LOTTIE SPLASH OVERLAY -->
+<div id="app-splash">
+  <div class="splash-ring-backdrop">
+    <div id="splash-logo"></div>
+  </div>
+  <div class="splash-title">BEU 5th Sem EE</div>
+  <div class="splash-sub">GEC Madhubani • Batch 2024</div>
+</div>
+
 <!-- ANIMATED ELECTRICAL BACKGROUND GRAPHICS LAYER -->
 <div class="bg-graphics-layer">
   <div class="bg-aurora-mesh"></div>
@@ -1704,6 +1786,299 @@
 <div class="toast" id="toastMsg">Saved!</div>
 
 <script>
+// Embedded Splash Screen Animation Data (Matches EE ⚡ Brand Icon)
+const SPLASH_LOTTIE_DATA = {
+  "v": "5.7.4",
+  "fr": 30,
+  "ip": 0,
+  "op": 60,
+  "w": 512,
+  "h": 512,
+  "nm": "EE GEC Splash Screen Animation",
+  "ddd": 0,
+  "assets": [],
+  "layers": [
+    {
+      "ddd": 0,
+      "ind": 1,
+      "ty": 4,
+      "nm": "3D Overlap Lightning Spark Accent",
+      "sr": 1,
+      "st": 8,
+      "op": 60,
+      "ip": 8,
+      "ks": {
+        "o": {
+          "a": 1,
+          "k": [
+            {"t": 8, "s": [0]},
+            {"t": 14, "s": [100]},
+            {"t": 60, "s": [100]}
+          ],
+          "ix": 11
+        },
+        "r": {
+          "a": 1,
+          "k": [
+            {"t": 8, "s": [-35]},
+            {"t": 18, "s": [6]},
+            {"t": 24, "s": [0]}
+          ],
+          "ix": 10
+        },
+        "p": {"a": 0, "k": [380, 380, 0], "ix": 2},
+        "a": {"a": 0, "k": [0, 0, 0], "ix": 1},
+        "s": {
+          "a": 1,
+          "k": [
+            {"t": 8, "s": [0, 0, 100]},
+            {"t": 16, "s": [125, 125, 100]},
+            {"t": 22, "s": [100, 100, 100]}
+          ],
+          "ix": 6
+        }
+      },
+      "shapes": [
+        {
+          "ty": "gr",
+          "it": [
+            {
+              "ty": "el",
+              "p": {"a": 0, "k": [0, 0]},
+              "s": {"a": 0, "k": [116, 116]}
+            },
+            {
+              "ty": "fl",
+              "o": {"a": 0, "k": 94},
+              "c": {"a": 0, "k": [0.96, 0.97, 1.0, 1]}
+            },
+            {
+              "ty": "tr",
+              "p": {"a": 0, "k": [0, 0]}
+            }
+          ]
+        },
+        {
+          "ty": "gr",
+          "it": [
+            {
+              "ind": 0,
+              "ty": "sh",
+              "nm": "Bolt Path",
+              "ks": {
+                "a": 0,
+                "k": {
+                  "i": [[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],
+                  "o": [[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],
+                  "v": [[6, -34], [-22, 4], [-2, 4], [-10, 34], [22, -4], [2, -4]],
+                  "c": true
+                }
+              }
+            },
+            {
+              "ty": "fl",
+              "nm": "Bolt Fill Gradient",
+              "o": {"a": 0, "k": 100},
+              "c": {"a": 0, "k": [1.0, 0.42, 0.08, 1]}
+            },
+            {
+              "ty": "tr",
+              "p": {"a": 0, "k": [0, 0]}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ddd": 0,
+      "ind": 2,
+      "ty": 4,
+      "nm": "EE Character Typography",
+      "sr": 1,
+      "st": 0,
+      "op": 60,
+      "ip": 0,
+      "ks": {
+        "o": {
+          "a": 1,
+          "k": [
+            {"t": 0, "s": [0]},
+            {"t": 12, "s": [100]}
+          ],
+          "ix": 11
+        },
+        "r": {"a": 0, "k": 0, "ix": 10},
+        "p": {"a": 0, "k": [256, 256, 0], "ix": 2},
+        "a": {"a": 0, "k": [0, 0, 0], "ix": 1},
+        "s": {
+          "a": 1,
+          "k": [
+            {"t": 0, "s": [45, 45, 100]},
+            {"t": 13, "s": [108, 108, 100]},
+            {"t": 19, "s": [100, 100, 100]}
+          ],
+          "ix": 6
+        }
+      },
+      "shapes": [
+        {
+          "ty": "gr",
+          "nm": "E Left",
+          "it": [
+            {
+              "ind": 0,
+              "ty": "sh",
+              "ks": {
+                "a": 0,
+                "k": {
+                  "i": [[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],
+                  "o": [[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],
+                  "v": [
+                    [-105, -72], [-18, -72], [-18, -42], [-70, -42],
+                    [-70, -14], [-25, -14], [-25, 14], [-70, 14],
+                    [-70, 42], [-16, 42], [-16, 72], [-105, 72]
+                  ],
+                  "c": true
+                }
+              }
+            },
+            {
+              "ty": "fl",
+              "c": {"a": 0, "k": [1, 1, 1, 1]}
+            },
+            {
+              "ty": "tr",
+              "p": {"a": 0, "k": [0, 0]}
+            }
+          ]
+        },
+        {
+          "ty": "gr",
+          "nm": "E Right",
+          "it": [
+            {
+              "ind": 1,
+              "ty": "sh",
+              "ks": {
+                "a": 0,
+                "k": {
+                  "i": [[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],
+                  "o": [[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],
+                  "v": [
+                    [16, -72], [103, -72], [103, -42], [51, -42],
+                    [51, -14], [96, -14], [96, 14], [51, 14],
+                    [51, 42], [105, 42], [105, 72], [16, 72]
+                  ],
+                  "c": true
+                }
+              }
+            },
+            {
+              "ty": "fl",
+              "c": {"a": 0, "k": [1, 1, 1, 1]}
+            },
+            {
+              "ty": "tr",
+              "p": {"a": 0, "k": [0, 0]}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ddd": 0,
+      "ind": 3,
+      "ty": 4,
+      "nm": "Gradient Squircle Container",
+      "sr": 1,
+      "st": 0,
+      "op": 60,
+      "ip": 0,
+      "ks": {
+        "o": {
+          "a": 1,
+          "k": [
+            {"t": 0, "s": [0]},
+            {"t": 10, "s": [100]}
+          ],
+          "ix": 11
+        },
+        "r": {"a": 0, "k": 0, "ix": 10},
+        "p": {"a": 0, "k": [256, 256, 0], "ix": 2},
+        "a": {"a": 0, "k": [0, 0, 0], "ix": 1},
+        "s": {
+          "a": 1,
+          "k": [
+            {"t": 0, "s": [20, 20, 100]},
+            {"t": 11, "s": [105, 105, 100]},
+            {"t": 17, "s": [100, 100, 100]}
+          ],
+          "ix": 6
+        }
+      },
+      "shapes": [
+        {
+          "ty": "gr",
+          "it": [
+            {
+              "ind": 0,
+              "ty": "rc",
+              "nm": "Squircle App Shell",
+              "p": {"a": 0, "k": [0, 0]},
+              "s": {"a": 0, "k": [356, 356]},
+              "r": {"a": 0, "k": 104}
+            },
+            {
+              "ty": "gf",
+              "nm": "Royal Blue-Purple Gradient",
+              "t": 1,
+              "s": {"a": 0, "k": [-160, -160]},
+              "e": {"a": 0, "k": [160, 160]},
+              "g": {
+                "p": 3,
+                "k": {
+                  "a": 0,
+                  "k": [0, 0.14, 0.27, 0.68, 0.5, 0.34, 0.19, 0.68, 1, 0.56, 0.17, 0.54]
+                }
+              }
+            },
+            {
+              "ty": "st",
+              "c": {"a": 0, "k": [0.68, 0.78, 1.0, 0.35]},
+              "w": {"a": 0, "k": 6}
+            },
+            {
+              "ty": "tr",
+              "p": {"a": 0, "k": [0, 0]}
+            }
+          ]
+        }
+      ]
+    }
+  ]
+};
+
+(function initSplash() {
+  const splashEl = document.getElementById('app-splash');
+  const logoContainer = document.getElementById('splash-logo');
+  function dismissSplash() {
+    if (!splashEl || splashEl.classList.contains('splash-hide')) return;
+    splashEl.classList.add('splash-hide');
+    setTimeout(() => splashEl.remove(), 580);
+  }
+  if (window.lottie && logoContainer) {
+    const anim = lottie.loadAnimation({
+      container: logoContainer,
+      renderer: 'svg',
+      loop: false,
+      autoplay: true,
+      animationData: SPLASH_LOTTIE_DATA
+    });
+    anim.addEventListener('complete', () => setTimeout(dismissSplash, 180));
+  }
+  setTimeout(dismissSplash, 2200);
+})();
+
 const DEFAULT_BEU_5TH_EE_SUBJECTS = [
   { id: 'ps1', code: '103501', name: 'Power System-I (PS-I)', type: 'Theory (3L+1T) • Mr. Ajeet Kumar (AK)', attended: 0, total: 0 },
   { id: 'pe', code: '103502', name: 'Power Electronics (PE)', type: 'Theory (3L+1T) • Dr. Pritam Kumar (PrK)', attended: 0, total: 0 },
@@ -1718,8 +2093,7 @@ const DEFAULT_BEU_5TH_EE_SUBJECTS = [
   { id: 'intern2', code: '103507', name: 'Internship-II (4 Weeks)', type: '4 Credits • Evaluation', attended: 0, total: 0 }
 ];
 
-// Exact GEC Madhubani B.Tech 5th Semester EE (2024 Batch) Time Table w.e.f. 26-11-2026
-// Periods: 1st (10:00-11:00), 2nd (11:00-12:00), 3rd (12:00-01:00), Recess (01:00-02:00), 4th (02:00-03:00), 5th (03:00-04:00), 6th (04:00-05:00)
+// Locked Verified GEC Madhubani B.Tech 5th Semester EE (2024 Batch) Time Table w.e.f. 26-11-2026
 const ROUTINE_BY_GROUP = {
   G1: {
     Mon: [
