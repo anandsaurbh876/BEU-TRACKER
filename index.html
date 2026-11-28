@@ -7,7 +7,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script>
 <style>
   :root {
     --md-sys-color-primary: #3558C4;
@@ -180,6 +179,26 @@
     border-radius: 50%;
     background: radial-gradient(circle, rgba(99, 102, 241, 0.28) 0%, transparent 70%);
     filter: blur(18px);
+  }
+
+  .splash-squircle-anim {
+    animation: splashPopIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .splash-bolt-anim {
+    animation: splashBoltSnap 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) 0.18s both;
+  }
+
+  @keyframes splashPopIn {
+    0% { opacity: 0; transform: scale(0.45) rotate(-8deg); }
+    65% { opacity: 1; transform: scale(1.07) rotate(2deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0deg); }
+  }
+
+  @keyframes splashBoltSnap {
+    0% { opacity: 0; transform: scale(0) rotate(-40deg); }
+    70% { opacity: 1; transform: scale(1.22) rotate(8deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0deg); }
   }
 
   #splash-logo {
@@ -1500,10 +1519,34 @@
 </head>
 <body data-active-tab="attendance">
 
-<!-- ANIMATED LOTTIE SPLASH OVERLAY -->
+<!-- INSTANT OFFLINE SVG/CSS SPLASH OVERLAY -->
 <div id="app-splash">
   <div class="splash-ring-backdrop">
-    <div id="splash-logo"></div>
+    <div id="splash-logo" aria-label="EE Lightning Splash">
+      <svg viewBox="0 0 220 220" width="220" height="220">
+        <defs>
+          <linearGradient id="splashSquircleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#2548B8" />
+            <stop offset="45%" stop-color="#5B2BB0" />
+            <stop offset="85%" stop-color="#8E298A" />
+            <stop offset="100%" stop-color="#0E7490" />
+          </linearGradient>
+          <linearGradient id="splashBoltGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FFB703" />
+            <stop offset="100%" stop-color="#FB5607" />
+          </linearGradient>
+        </defs>
+        <g class="splash-squircle-anim" style="transform-origin:110px 110px;">
+          <rect x="34" y="34" width="152" height="152" rx="44" fill="url(#splashSquircleGrad)" stroke="rgba(255,255,255,0.35)" stroke-width="2.5" />
+          <path d="M44 74 Q110 44 176 74 L176 58 Q110 34 44 58 Z" fill="rgba(255,255,255,0.22)" />
+          <text x="110" y="128" text-anchor="middle" fill="#FFFFFF" font-family="Outfit, sans-serif" font-weight="900" font-size="66" letter-spacing="3">EE</text>
+        </g>
+        <g class="splash-bolt-anim" style="transform-origin:164px 164px;">
+          <circle cx="164" cy="164" r="26" fill="#F8FAFC" stroke="rgba(37,72,184,0.22)" stroke-width="2" />
+          <polygon points="168,145 151,167 163,167 159,184 177,161 165,161" fill="url(#splashBoltGrad)" />
+        </g>
+      </svg>
+    </div>
   </div>
   <div class="splash-title">BEU 5th Sem EE</div>
   <div class="splash-sub">GEC Madhubani • Batch 2024</div>
@@ -1786,297 +1829,41 @@
 <div class="toast" id="toastMsg">Saved!</div>
 
 <script>
-// Embedded Splash Screen Animation Data (Matches EE ⚡ Brand Icon)
-const SPLASH_LOTTIE_DATA = {
-  "v": "5.7.4",
-  "fr": 30,
-  "ip": 0,
-  "op": 60,
-  "w": 512,
-  "h": 512,
-  "nm": "EE GEC Splash Screen Animation",
-  "ddd": 0,
-  "assets": [],
-  "layers": [
-    {
-      "ddd": 0,
-      "ind": 1,
-      "ty": 4,
-      "nm": "3D Overlap Lightning Spark Accent",
-      "sr": 1,
-      "st": 8,
-      "op": 60,
-      "ip": 8,
-      "ks": {
-        "o": {
-          "a": 1,
-          "k": [
-            {"t": 8, "s": [0]},
-            {"t": 14, "s": [100]},
-            {"t": 60, "s": [100]}
-          ],
-          "ix": 11
-        },
-        "r": {
-          "a": 1,
-          "k": [
-            {"t": 8, "s": [-35]},
-            {"t": 18, "s": [6]},
-            {"t": 24, "s": [0]}
-          ],
-          "ix": 10
-        },
-        "p": {"a": 0, "k": [380, 380, 0], "ix": 2},
-        "a": {"a": 0, "k": [0, 0, 0], "ix": 1},
-        "s": {
-          "a": 1,
-          "k": [
-            {"t": 8, "s": [0, 0, 100]},
-            {"t": 16, "s": [125, 125, 100]},
-            {"t": 22, "s": [100, 100, 100]}
-          ],
-          "ix": 6
-        }
-      },
-      "shapes": [
-        {
-          "ty": "gr",
-          "it": [
-            {
-              "ty": "el",
-              "p": {"a": 0, "k": [0, 0]},
-              "s": {"a": 0, "k": [116, 116]}
-            },
-            {
-              "ty": "fl",
-              "o": {"a": 0, "k": 94},
-              "c": {"a": 0, "k": [0.96, 0.97, 1.0, 1]}
-            },
-            {
-              "ty": "tr",
-              "p": {"a": 0, "k": [0, 0]}
-            }
-          ]
-        },
-        {
-          "ty": "gr",
-          "it": [
-            {
-              "ind": 0,
-              "ty": "sh",
-              "nm": "Bolt Path",
-              "ks": {
-                "a": 0,
-                "k": {
-                  "i": [[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],
-                  "o": [[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],
-                  "v": [[6, -34], [-22, 4], [-2, 4], [-10, 34], [22, -4], [2, -4]],
-                  "c": true
-                }
-              }
-            },
-            {
-              "ty": "fl",
-              "nm": "Bolt Fill Gradient",
-              "o": {"a": 0, "k": 100},
-              "c": {"a": 0, "k": [1.0, 0.42, 0.08, 1]}
-            },
-            {
-              "ty": "tr",
-              "p": {"a": 0, "k": [0, 0]}
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "ddd": 0,
-      "ind": 2,
-      "ty": 4,
-      "nm": "EE Character Typography",
-      "sr": 1,
-      "st": 0,
-      "op": 60,
-      "ip": 0,
-      "ks": {
-        "o": {
-          "a": 1,
-          "k": [
-            {"t": 0, "s": [0]},
-            {"t": 12, "s": [100]}
-          ],
-          "ix": 11
-        },
-        "r": {"a": 0, "k": 0, "ix": 10},
-        "p": {"a": 0, "k": [256, 256, 0], "ix": 2},
-        "a": {"a": 0, "k": [0, 0, 0], "ix": 1},
-        "s": {
-          "a": 1,
-          "k": [
-            {"t": 0, "s": [45, 45, 100]},
-            {"t": 13, "s": [108, 108, 100]},
-            {"t": 19, "s": [100, 100, 100]}
-          ],
-          "ix": 6
-        }
-      },
-      "shapes": [
-        {
-          "ty": "gr",
-          "nm": "E Left",
-          "it": [
-            {
-              "ind": 0,
-              "ty": "sh",
-              "ks": {
-                "a": 0,
-                "k": {
-                  "i": [[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],
-                  "o": [[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],
-                  "v": [
-                    [-105, -72], [-18, -72], [-18, -42], [-70, -42],
-                    [-70, -14], [-25, -14], [-25, 14], [-70, 14],
-                    [-70, 42], [-16, 42], [-16, 72], [-105, 72]
-                  ],
-                  "c": true
-                }
-              }
-            },
-            {
-              "ty": "fl",
-              "c": {"a": 0, "k": [1, 1, 1, 1]}
-            },
-            {
-              "ty": "tr",
-              "p": {"a": 0, "k": [0, 0]}
-            }
-          ]
-        },
-        {
-          "ty": "gr",
-          "nm": "E Right",
-          "it": [
-            {
-              "ind": 1,
-              "ty": "sh",
-              "ks": {
-                "a": 0,
-                "k": {
-                  "i": [[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],
-                  "o": [[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],
-                  "v": [
-                    [16, -72], [103, -72], [103, -42], [51, -42],
-                    [51, -14], [96, -14], [96, 14], [51, 14],
-                    [51, 42], [105, 42], [105, 72], [16, 72]
-                  ],
-                  "c": true
-                }
-              }
-            },
-            {
-              "ty": "fl",
-              "c": {"a": 0, "k": [1, 1, 1, 1]}
-            },
-            {
-              "ty": "tr",
-              "p": {"a": 0, "k": [0, 0]}
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "ddd": 0,
-      "ind": 3,
-      "ty": 4,
-      "nm": "Gradient Squircle Container",
-      "sr": 1,
-      "st": 0,
-      "op": 60,
-      "ip": 0,
-      "ks": {
-        "o": {
-          "a": 1,
-          "k": [
-            {"t": 0, "s": [0]},
-            {"t": 10, "s": [100]}
-          ],
-          "ix": 11
-        },
-        "r": {"a": 0, "k": 0, "ix": 10},
-        "p": {"a": 0, "k": [256, 256, 0], "ix": 2},
-        "a": {"a": 0, "k": [0, 0, 0], "ix": 1},
-        "s": {
-          "a": 1,
-          "k": [
-            {"t": 0, "s": [20, 20, 100]},
-            {"t": 11, "s": [105, 105, 100]},
-            {"t": 17, "s": [100, 100, 100]}
-          ],
-          "ix": 6
-        }
-      },
-      "shapes": [
-        {
-          "ty": "gr",
-          "it": [
-            {
-              "ind": 0,
-              "ty": "rc",
-              "nm": "Squircle App Shell",
-              "p": {"a": 0, "k": [0, 0]},
-              "s": {"a": 0, "k": [356, 356]},
-              "r": {"a": 0, "k": 104}
-            },
-            {
-              "ty": "gf",
-              "nm": "Royal Blue-Purple Gradient",
-              "t": 1,
-              "s": {"a": 0, "k": [-160, -160]},
-              "e": {"a": 0, "k": [160, 160]},
-              "g": {
-                "p": 3,
-                "k": {
-                  "a": 0,
-                  "k": [0, 0.14, 0.27, 0.68, 0.5, 0.34, 0.19, 0.68, 1, 0.56, 0.17, 0.54]
-                }
-              }
-            },
-            {
-              "ty": "st",
-              "c": {"a": 0, "k": [0.68, 0.78, 1.0, 0.35]},
-              "w": {"a": 0, "k": 6}
-            },
-            {
-              "ty": "tr",
-              "p": {"a": 0, "k": [0, 0]}
-            }
-          ]
-        }
-      ]
-    }
-  ]
-};
-
-(function initSplash() {
+// Instant Offline Splash Controller (No external script delay; starts cleanly when visible)
+(function initInstantSplash() {
   const splashEl = document.getElementById('app-splash');
-  const logoContainer = document.getElementById('splash-logo');
+  if (!splashEl) return;
+
+  let hideTimer = null;
+  let removeTimer = null;
+  let started = false;
+
   function dismissSplash() {
     if (!splashEl || splashEl.classList.contains('splash-hide')) return;
     splashEl.classList.add('splash-hide');
-    setTimeout(() => splashEl.remove(), 580);
+    removeTimer = setTimeout(() => {
+      if (splashEl && splashEl.parentNode) splashEl.remove();
+    }, 580);
   }
-  if (window.lottie && logoContainer) {
-    const anim = lottie.loadAnimation({
-      container: logoContainer,
-      renderer: 'svg',
-      loop: false,
-      autoplay: true,
-      animationData: SPLASH_LOTTIE_DATA
-    });
-    anim.addEventListener('complete', () => setTimeout(dismissSplash, 180));
+
+  function startSplashCycle() {
+    if (started) return;
+    started = true;
+    hideTimer = setTimeout(dismissSplash, 1450);
   }
-  setTimeout(dismissSplash, 2200);
+
+  if (!document.hidden) {
+    startSplashCycle();
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && !started) {
+      startSplashCycle();
+    }
+  });
+
+  // Fallback safety in case visibility event doesn't fire in a WebView
+  setTimeout(dismissSplash, 2600);
 })();
 
 const DEFAULT_BEU_5TH_EE_SUBJECTS = [
