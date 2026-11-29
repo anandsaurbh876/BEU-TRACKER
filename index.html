@@ -2185,18 +2185,7 @@
   }
 
   .sh-nav-slider {
-    position: absolute;
-    top: 6px;
-    bottom: 6px;
-    left: 6px;
-    width: calc((100% - 12px) / 6);
-    border-radius: 22px;
-    background: var(--bento-tile);
-    border: 1px solid var(--bento-edge);
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
-    transition: transform 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
-    pointer-events: none;
-    z-index: 0;
+    display: none;
   }
 
   .sh-room-nav-btn {
@@ -2241,7 +2230,53 @@
   }
 
   .sh-room-nav-btn.active .sh-room-pill {
-    transform: translateY(-2px) scale(1.15);
+    background: var(--bento-tile);
+    border: 1px solid var(--bento-edge);
+    transform: none;
+  }
+
+
+  /* Lock BEU 5th Sem EE Tracker to Attendance color across all tracker sub-tabs */
+  body[data-workspace="tracker"],
+  body[data-workspace="tracker"][data-active-tab="attendance"],
+  body[data-workspace="tracker"][data-active-tab="timetable"],
+  body[data-workspace="tracker"][data-active-tab="syllabus"],
+  body[data-workspace="tracker"][data-active-tab="biometric"],
+  body[data-workspace="tracker"][data-active-tab="history"] {
+    --tab-accent: #2563EB;
+    --hero-gradient: linear-gradient(135deg, #0F172A 0%, #1E293B 45%, #1D4ED8 100%);
+    --bg-base: #EEF3FC;
+    --bg-grad-top: #EBF1FC;
+    --bg-grad-mid: #EEF4FD;
+    --bg-grad-bot: #E8F0FC;
+    --bg-glow-1: rgba(37, 99, 235, 0.17);
+    --bg-glow-2: rgba(99, 102, 241, 0.15);
+    --bg-glow-3: rgba(59, 130, 246, 0.15);
+    --bg-trace: rgba(37, 99, 235, 0.22);
+    --bg-pulse-1: #2563EB;
+    --bg-pulse-2: #6366F1;
+    --bg-dot: rgba(37, 99, 235, 0.14);
+    --bento-tile: rgba(238, 244, 255, 0.90);
+    --bento-edge: rgba(37, 99, 235, 0.15);
+  }
+
+  [data-theme="dark"][data-workspace="tracker"],
+  [data-theme="dark"][data-workspace="tracker"][data-active-tab="attendance"],
+  [data-theme="dark"][data-workspace="tracker"][data-active-tab="timetable"],
+  [data-theme="dark"][data-workspace="tracker"][data-active-tab="syllabus"],
+  [data-theme="dark"][data-workspace="tracker"][data-active-tab="biometric"],
+  [data-theme="dark"][data-workspace="tracker"][data-active-tab="history"] {
+    --tab-accent: #60A5FA;
+    --hero-gradient: linear-gradient(135deg, #0B0F19 0%, #172038 48%, #1E3A8A 100%);
+    --bg-grad-top: #070B14;
+    --bg-grad-mid: #090F1C;
+    --bg-grad-bot: #070B14;
+    --bg-glow-1: rgba(59, 130, 246, 0.18);
+    --bg-glow-2: rgba(99, 102, 241, 0.15);
+    --bg-glow-3: rgba(96, 165, 250, 0.16);
+    --bg-trace: rgba(96, 165, 250, 0.24);
+    --bg-pulse-1: #60A5FA;
+    --bg-pulse-2: #818CF8;
   }
 
 </style>
@@ -4080,12 +4115,6 @@ function selectSmartRoom(btnEl) {
   if (!rm) return;
   shSelectedRoom = rm;
   renderSmartHome();
-  const grid = document.getElementById('shDevicesGrid');
-  if (grid) {
-    grid.style.animation = 'none';
-    void grid.offsetWidth;
-    grid.style.animation = 'bentoSpringIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both';
-  }
 }
 
 function renderSmartHome() {
