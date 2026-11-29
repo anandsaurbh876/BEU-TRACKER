@@ -3877,7 +3877,135 @@ function applyTheme() {
 
 function toggleTheme() {
   appState.theme = appState.theme === 'dark' ? 'light' : 'dark';
-  applyTheme();
+  
+// Offline Resilience Layer (window.name state mirror + best-effort Service Worker cache when over http/https)
+(function initOfflineResilience() {
+  const SNAPSHOT_PREFIX = 'BEU_SNAP_V1:';
+
+  function mirrorToWindowName() {
+    try {
+      const payload = {
+        appState: typeof appState !== 'undefined' ? appState : null,
+        shState: typeof shState !== 'undefined' ? shState : null,
+        gateState: typeof gateState !== 'undefined' ? gateState : null,
+        campusState: typeof campusState !== 'undefined' ? campusState : null,
+        sensorState: typeof sensorState !== 'undefined' ? sensorState : null
+      };
+      if (typeof window.name === 'string') {
+        window.name = SNAPSHOT_PREFIX + JSON.stringify(payload);
+      }
+    } catch {}
+  }
+
+  function restoreFromWindowNameIfEmpty() {
+    try {
+      if (typeof window.name !== 'string' || !window.name.startsWith(SNAPSHOT_PREFIX)) return;
+      const parsed = JSON.parse(window.name.slice(SNAPSHOT_PREFIX.length));
+      if (!parsed || typeof parsed !== 'object') return;
+
+      if (!localStorage.getItem('beu_5th_ee_gec_v4') && parsed.appState && Array.isArray(parsed.appState.subjects)) {
+        appState = parsed.appState;
+        localStorage.setItem('beu_5th_ee_gec_v4', JSON.stringify(appState));
+      }
+      if (!localStorage.getItem('beu_smart_home_v1') && parsed.shState && Array.isArray(parsed.shState.devices)) {
+        shState = parsed.shState;
+        localStorage.setItem('beu_smart_home_v1', JSON.stringify(shState));
+      }
+      if (!localStorage.getItem('beu_gate_ee_v1') && parsed.gateState && Array.isArray(parsed.gateState.subjects)) {
+        gateState = parsed.gateState;
+        localStorage.setItem('beu_gate_ee_v1', JSON.stringify(gateState));
+      }
+      if (!localStorage.getItem('beu_campus_util_v1') && parsed.campusState && Array.isArray(parsed.campusState.tasks)) {
+        campusState = parsed.campusState;
+        localStorage.setItem('beu_campus_util_v1', JSON.stringify(campusState));
+      }
+      if (!localStorage.getItem('beu_sensor_mon_v1') && parsed.sensorState && typeof parsed.sensorState === 'object') {
+        sensorState = parsed.sensorState;
+        localStorage.setItem('beu_sensor_mon_v1', JSON.stringify(sensorState));
+      }
+    } catch {}
+  }
+
+  restoreFromWindowNameIfEmpty();
+
+  const _origSaveState = typeof saveState === 'function' ? saveState : null;
+  if (_origSaveState) {
+    saveState = function() {
+      _origSaveState();
+      mirrorToWindowName();
+    };
+  }
+
+  const _origSaveSh = typeof saveShState === 'function' ? saveShState : null;
+  if (_origSaveSh) {
+    saveShState = function() {
+      _origSaveSh();
+      mirrorToWindowName();
+    };
+  }
+
+  const _origSaveGate = typeof saveGateState === 'function' ? saveGateState : null;
+  if (_origSaveGate) {
+    saveGateState = function() {
+      _origSaveGate();
+      mirrorToWindowName();
+    };
+  }
+
+  const _origSaveCampus = typeof saveCampusState === 'function' ? saveCampusState : null;
+  if (_origSaveCampus) {
+    saveCampusState = function() {
+      _origSaveCampus();
+      mirrorToWindowName();
+    };
+  }
+
+  const _origSaveSensor = typeof saveSensorState === 'function' ? saveSensorState : null;
+  if (_origSaveSensor) {
+    saveSensorState = function() {
+      _origSaveSensor();
+      mirrorToWindowName();
+    };
+  }
+
+  mirrorToWindowName();
+
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:')) {
+    const swCode = `
+      const CACHE_NAME = 'beu-ee-offline-v1';
+      self.addEventListener('install', event => {
+        event.waitUntil(
+          caches.open(CACHE_NAME).then(cache => cache.addAll(['./']).catch(() => {})).then(() => self.skipWaiting())
+        );
+      });
+      self.addEventListener('activate', event => {
+        event.waitUntil(self.clients.claim());
+      });
+      self.addEventListener('fetch', event => {
+        if (event.request.method !== 'GET') return;
+        event.respondWith(
+          caches.match(event.request).then(cached => {
+            const fetchPromise = fetch(event.request).then(resp => {
+              if (resp && resp.status === 200 && resp.type === 'basic') {
+                const clone = resp.clone();
+                caches.open(CACHE_NAME).then(c => c.put(event.request, clone)).catch(() => {});
+              }
+              return resp;
+            }).catch(() => cached);
+            return cached || fetchPromise;
+          })
+        );
+      });
+    `;
+    try {
+      const blob = new Blob([swCode], { type: 'application/javascript' });
+      const swUrl = URL.createObjectURL(blob);
+      navigator.serviceWorker.register(swUrl).catch(() => {});
+    } catch {}
+  }
+})();
+
+applyTheme();
   syncWorkspaceSwitcherUI();
   saveState();
   showToast(appState.theme === 'dark' ? 'AMOLED Dark Theme Active' : 'Vibrant Light Theme Active');
