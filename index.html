@@ -2172,8 +2172,10 @@
     right: 12px;
     max-width: 656px;
     margin: 0 auto;
-    z-index: 60;
-    background: color-mix(in srgb, var(--bento-card) 84%, transparent);
+    z-index: 90;
+    transform: none !important;
+    animation: none !important;
+    background: color-mix(in srgb, var(--bento-card) 88%, transparent);
     backdrop-filter: blur(28px) saturate(190%);
     -webkit-backdrop-filter: blur(28px) saturate(190%);
     border: 1px solid var(--bento-border);
@@ -2667,9 +2669,6 @@
 
     <div class="sh-grid" id="shDevicesGrid"></div>
 
-    <nav class="sh-bottom-room-dock" id="shBottomRoomDock" aria-label="House Rooms Navigation">
-      <div class="sh-nav-slider" id="shNavSlider"></div>
-    </nav>
   </section>
 
 </main>
@@ -2794,6 +2793,8 @@
 </div>
 
 <!-- Floating Glass Bottom Navigation with Sliding Capsule -->
+<nav class="sh-bottom-room-dock" id="shBottomRoomDock" aria-label="House Rooms Navigation"></nav>
+
 <nav class="bottom-nav">
   <div class="nav-slider" id="navSlider"></div>
   <button class="nav-item active" onclick="switchTab('attendance', this)">
@@ -4153,14 +4154,20 @@ function renderSmartHome() {
 
   const dockEl = document.getElementById('shBottomRoomDock');
   if (dockEl) {
-    const activeIdx = Math.max(0, allRoomTabs.findIndex(rt => rt.key === shSelectedRoom));
-    const buttonsHtml = allRoomTabs.map(rt => `
-      <button type="button" class="sh-room-nav-btn ${rt.key === shSelectedRoom ? 'active' : ''}" data-room="${rt.key}" title="${rt.key}" onclick="selectSmartRoom(this)">
-        <div class="sh-room-pill">${rt.icon}</div>
-        <span>${rt.label}</span>
-      </button>
-    `).join('');
-    dockEl.innerHTML = `<div class="sh-nav-slider" id="shNavSlider" style="width:calc((100% - 12px) / ${allRoomTabs.length}); transform:translateX(${activeIdx * 100}%);"></div>` + buttonsHtml;
+    const sig = allRoomTabs.map(rt => rt.key).join('|');
+    if (dockEl.getAttribute('data-rooms-sig') !== sig) {
+      dockEl.setAttribute('data-rooms-sig', sig);
+      dockEl.innerHTML = allRoomTabs.map(rt => `
+        <button type="button" class="sh-room-nav-btn ${rt.key === shSelectedRoom ? 'active' : ''}" data-room="${rt.key}" title="${rt.key}" onclick="selectSmartRoom(this)">
+          <div class="sh-room-pill">${rt.icon}</div>
+          <span>${rt.label}</span>
+        </button>
+      `).join('');
+    } else {
+      dockEl.querySelectorAll('.sh-room-nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-room') === shSelectedRoom);
+      });
+    }
   }
 
   const list = shSelectedRoom === 'All' ? shState.devices : shState.devices.filter(d => d.room === shSelectedRoom);
