@@ -169,6 +169,25 @@
     --bento-edge: rgba(234, 88, 12, 0.15);
   }
 
+  /* 6. HOME EQUIPMENT TAB -> Electric Teal & Cyan IoT */
+  body[data-active-tab="home"] {
+    --tab-accent: #0D9488;
+    --hero-gradient: linear-gradient(135deg, #042F2E 0%, #0F766E 48%, #0284C7 100%);
+    --bg-base: #E6F6F5;
+    --bg-grad-top: #E3F5F4;
+    --bg-grad-mid: #E8F8F7;
+    --bg-grad-bot: #E1F3F2;
+    --bg-glow-1: rgba(13, 148, 136, 0.18);
+    --bg-glow-2: rgba(2, 132, 199, 0.16);
+    --bg-glow-3: rgba(20, 184, 166, 0.16);
+    --bg-trace: rgba(13, 148, 136, 0.24);
+    --bg-pulse-1: #0D9488;
+    --bg-pulse-2: #0284C7;
+    --bg-dot: rgba(13, 148, 136, 0.15);
+    --bento-tile: rgba(232, 248, 247, 0.92);
+    --bento-edge: rgba(13, 148, 136, 0.18);
+  }
+
   /* DARK MODE BASE + SECTION-MATCHED DARK AURORA & CIRCUIT COLORS */
   [data-theme="dark"] {
     --bg-base: #090B10;
@@ -276,6 +295,20 @@
     --bg-trace: rgba(251, 146, 60, 0.24);
     --bg-pulse-1: #FB923C;
     --bg-pulse-2: #FBBF24;
+  }
+
+  [data-theme="dark"][data-active-tab="home"] {
+    --tab-accent: #2DD4BF;
+    --hero-gradient: linear-gradient(135deg, #042F2E 0%, #115E59 48%, #0369A1 100%);
+    --bg-grad-top: #051111;
+    --bg-grad-mid: #071717;
+    --bg-grad-bot: #051111;
+    --bg-glow-1: rgba(45, 212, 191, 0.18);
+    --bg-glow-2: rgba(56, 189, 248, 0.16);
+    --bg-glow-3: rgba(20, 184, 166, 0.16);
+    --bg-trace: rgba(45, 212, 191, 0.25);
+    --bg-pulse-1: #2DD4BF;
+    --bg-pulse-2: #38BDF8;
   }
 
   * {
@@ -926,6 +959,227 @@
   .tab-view.active.anim-zoom {
     display: block;
     animation: bentoSpringIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .tab-view.active.anim-glide {
+    display: block;
+    animation: sectionSmoothGlide 0.52s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @keyframes sectionSmoothGlide {
+    0% { opacity: 0; transform: translateY(24px) scale(0.96); filter: blur(4px); }
+    60% { opacity: 1; transform: translateY(-3px) scale(1.005); filter: blur(0px); }
+    100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0px); }
+  }
+
+  /* Smart Home Equipment Controls inside #tab-home */
+  .sh-telemetry-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .sh-stat-box {
+    background: var(--bento-card);
+    backdrop-filter: blur(18px);
+    border: 1px solid var(--bento-border);
+    border-radius: 20px;
+    padding: 11px 12px;
+    box-shadow: var(--card-shadow);
+  }
+  .sh-stat-val {
+    font-family: 'Outfit', sans-serif;
+    font-size: 16px;
+    font-weight: 900;
+    color: var(--tab-accent);
+  }
+  .sh-stat-lbl {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--bento-ink-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .sh-scenes-row {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    scrollbar-width: none;
+  }
+  .sh-scenes-row::-webkit-scrollbar { display: none; }
+  .sh-scene-btn {
+    border: 1px solid var(--bento-edge);
+    background: var(--bento-card);
+    color: var(--bento-ink);
+    padding: 8px 13px;
+    border-radius: 15px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 11.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+    cursor: pointer;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.16s ease;
+  }
+  .sh-scene-btn:active { transform: scale(0.93); }
+  .sh-scene-btn.danger {
+    background: var(--status-danger-bg);
+    color: var(--status-danger);
+    border-color: transparent;
+  }
+  .sh-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  @media (max-width: 480px) {
+    .sh-grid { grid-template-columns: 1fr; }
+  }
+  .sh-card {
+    background: var(--bento-card);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--bento-border);
+    border-radius: 24px;
+    padding: 15px;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s ease;
+  }
+  .sh-card.is-on {
+    border-color: color-mix(in srgb, var(--tab-accent) 55%, var(--bento-border));
+  }
+  .sh-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .sh-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    background: var(--bento-tile);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+  }
+  .sh-card.is-on .sh-icon {
+    background: color-mix(in srgb, var(--tab-accent) 18%, transparent);
+  }
+  .sh-switch {
+    position: relative;
+    display: inline-block;
+    width: 46px;
+    height: 26px;
+    flex-shrink: 0;
+  }
+  .sh-switch input { opacity: 0; width: 0; height: 0; }
+  .sh-slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background: var(--bento-tile);
+    border: 1px solid var(--bento-edge);
+    border-radius: 999px;
+    transition: 0.25s;
+  }
+  .sh-slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background: var(--bento-ink-soft);
+    border-radius: 50%;
+    transition: 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .sh-switch input:checked + .sh-slider {
+    background: var(--tab-accent);
+    border-color: var(--tab-accent);
+  }
+  .sh-switch input:checked + .sh-slider:before {
+    transform: translateX(20px);
+    background: #FFFFFF;
+  }
+  [data-theme="dark"] .sh-switch input:checked + .sh-slider:before {
+    background: #090B10;
+  }
+  .sh-name {
+    font-family: 'Outfit', sans-serif;
+    font-size: 15.5px;
+    font-weight: 800;
+    margin-bottom: 2px;
+  }
+  .sh-meta {
+    font-size: 11px;
+    color: var(--bento-ink-soft);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .sh-ctrl {
+    background: var(--bento-tile);
+    border-radius: 14px;
+    padding: 8px 10px;
+    margin-top: 6px;
+  }
+  .sh-ctrl-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 5px;
+  }
+  .sh-ctrl input[type="range"] {
+    width: 100%;
+    accent-color: var(--tab-accent);
+    cursor: pointer;
+  }
+  .sh-speeds {
+    display: flex;
+    gap: 4px;
+  }
+  .sh-spd-btn {
+    flex: 1;
+    border: 1px solid var(--bento-edge);
+    background: var(--bento-card);
+    color: var(--bento-ink);
+    padding: 4px 0;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .sh-spd-btn.active {
+    background: var(--tab-accent);
+    color: #FFFFFF;
+    border-color: transparent;
+  }
+  [data-theme="dark"] .sh-spd-btn.active {
+    color: #090B10;
+  }
+  .sh-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 9px;
+    padding-top: 7px;
+    border-top: 1px dashed var(--bento-edge);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--bento-ink-soft);
+  }
+  .sh-del {
+    border: none;
+    background: transparent;
+    color: var(--bento-ink-soft);
+    cursor: pointer;
+    font-size: 12.5px;
   }
 
   @keyframes slideFromRight {
@@ -1627,7 +1881,7 @@
     top: 6px;
     bottom: 6px;
     left: 6px;
-    width: calc((100% - 12px) / 5);
+    width: calc((100% - 12px) / 6);
     border-radius: 22px;
     background: var(--bento-tile);
     border: 1px solid var(--bento-edge);
@@ -1959,6 +2213,44 @@
 
 </main>
 
+  <!-- TAB 6: SMART HOME EQUIPMENT CONTROL -->
+  <section id="tab-home" class="tab-view">
+    <div class="section-header">
+      <h2 class="section-title">House Equipment Control</h2>
+      <div class="header-right-actions">
+        <button class="icon-btn" onclick="openShHardwareModal()" title="ESP32 / Wi-Fi Gateway">📡 Gateway</button>
+        <button class="add-sub-chip" onclick="openAddShModal()">+ Equipment</button>
+      </div>
+    </div>
+
+    <div class="sh-telemetry-strip">
+      <div class="sh-stat-box">
+        <div class="sh-stat-val" id="shActiveVal">0 / 0</div>
+        <div class="sh-stat-lbl">Active Load</div>
+      </div>
+      <div class="sh-stat-box">
+        <div class="sh-stat-val" id="shWattsVal">0 W</div>
+        <div class="sh-stat-lbl">Power Draw</div>
+      </div>
+      <div class="sh-stat-box">
+        <div class="sh-stat-val" id="shCostVal">₹0.00/h</div>
+        <div class="sh-stat-lbl">Est. Tariff</div>
+      </div>
+    </div>
+
+    <div class="sh-scenes-row">
+      <button class="sh-scene-btn" onclick="applyShScene('night')">🌙 Night Mode</button>
+      <button class="sh-scene-btn" onclick="applyShScene('study')">📚 Study Mode</button>
+      <button class="sh-scene-btn" onclick="applyShScene('eco')">🌱 Eco Saver</button>
+      <button class="sh-scene-btn danger" onclick="applyShScene('all_off')">🛑 All OFF</button>
+    </div>
+
+    <div class="day-chips" id="shRoomsBar"></div>
+    <div class="sh-grid" id="shDevicesGrid"></div>
+  </section>
+
+</main>
+
 <!-- Add Custom Subject Modal -->
 <div class="modal-backdrop" id="addSubModal" onclick="if(event.target===this) closeAddSubjectModal()">
   <div class="modal-card">
@@ -2014,6 +2306,70 @@
   </div>
 </div>
 
+<!-- Smart Home Add Equipment Modal -->
+<div class="modal-backdrop" id="addShModal" onclick="if(event.target===this) closeAddShModal()">
+  <div class="modal-card">
+    <h3 style="font-size:19px; font-weight:800; margin-bottom:4px;">Add House Equipment</h3>
+    <p style="font-size:12px; color:var(--md-sys-color-on-surface-variant); margin-bottom:12px;">Add relays, fans, dimmers, or AC units for any room.</p>
+    <div class="form-group">
+      <label class="form-label">Equipment Name *</label>
+      <input type="text" id="shDevName" class="form-input" placeholder="e.g., Balcony Light or Water Pump">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Room</label>
+      <select id="shDevRoom" class="form-input">
+        <option value="Living Room">Living Room</option>
+        <option value="Bedroom">Bedroom</option>
+        <option value="Kitchen">Kitchen</option>
+        <option value="Bathroom">Bathroom</option>
+        <option value="Outdoor">Outdoor / Utility</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Control Type</label>
+      <select id="shDevType" class="form-input">
+        <option value="toggle">ON / OFF Relay Switch</option>
+        <option value="fan">Ceiling Fan (Speed 1–5)</option>
+        <option value="dimmer">Dimmable Light (10–100%)</option>
+        <option value="ac">Air Conditioner (16°C–30°C)</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Watts &amp; ESP32 Pin</label>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <input type="number" id="shDevWatts" class="form-input" value="45" placeholder="Watts">
+        <input type="text" id="shDevPin" class="form-input" placeholder="GPIO_23">
+      </div>
+    </div>
+    <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:14px;">
+      <button class="act-btn btn-undo" onclick="closeAddShModal()">Cancel</button>
+      <button class="act-btn btn-present" onclick="saveShDevice()">Add Equipment</button>
+    </div>
+  </div>
+</div>
+
+<!-- Smart Home ESP32 Hardware Bridge Modal -->
+<div class="modal-backdrop" id="shHardwareModal" onclick="if(event.target===this) closeShHardwareModal()">
+  <div class="modal-card">
+    <h3 style="font-size:19px; font-weight:800; margin-bottom:4px;">ESP32 / IoT Gateway</h3>
+    <p style="font-size:12px; color:var(--md-sys-color-on-surface-variant); margin-bottom:12px;">
+      Optional: Enter your ESP32 local IP (e.g., http://192.168.1.50) to send live /control requests when toggling switches.
+    </p>
+    <div class="form-group">
+      <label class="form-label">ESP32 Base URL (Optional)</label>
+      <input type="url" id="shEspUrlInput" class="form-input" placeholder="http://192.168.1.50">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Electricity Tariff (₹ / kWh)</label>
+      <input type="number" step="0.1" id="shTariffInput" class="form-input" value="7.5">
+    </div>
+    <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:14px;">
+      <button class="act-btn btn-undo" onclick="closeShHardwareModal()">Cancel</button>
+      <button class="act-btn btn-present" onclick="saveShHardware()">Save Settings</button>
+    </div>
+  </div>
+</div>
+
 <!-- Floating Glass Bottom Navigation with Sliding Capsule -->
 <nav class="bottom-nav">
   <div class="nav-slider" id="navSlider"></div>
@@ -2036,6 +2392,10 @@
   <button class="nav-item" onclick="switchTab('history', this)">
     <div class="nav-pill">🕒</div>
     <span>History</span>
+  </button>
+  <button class="nav-item" onclick="switchTab('home', this)">
+    <div class="nav-pill">🏠</div>
+    <span>Home</span>
   </button>
 </nav>
 
@@ -2351,7 +2711,7 @@ let selectedDay = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date().getDay(
 if (selectedDay === 'Sun') selectedDay = 'Mon';
 let historyFilter = 'all';
 let currentTabIdx = 0;
-const TAB_ORDER = ['attendance', 'timetable', 'syllabus', 'biometric', 'history'];
+const TAB_ORDER = ['attendance', 'timetable', 'syllabus', 'biometric', 'history', 'home'];
 
 function saveState() {
   localStorage.setItem('beu_5th_ee_gec_v4', JSON.stringify(appState));
@@ -2390,7 +2750,7 @@ function setHistoryFilter(filter) {
 
 function switchTab(tabName, btnEl) {
   const newIdx = TAB_ORDER.indexOf(tabName);
-  const directionClass = newIdx > currentTabIdx ? 'anim-right' : (newIdx < currentTabIdx ? 'anim-left' : 'anim-zoom');
+  const directionClass = tabName === 'home' ? 'anim-glide' : (newIdx > currentTabIdx ? 'anim-right' : (newIdx < currentTabIdx ? 'anim-left' : 'anim-zoom'));
   currentTabIdx = newIdx >= 0 ? newIdx : 0;
 
   document.body.setAttribute('data-active-tab', tabName);
@@ -3178,6 +3538,208 @@ function triggerConfetti() {
   draw();
 }
 
+// Smart Home Equipment Controller (Merged into index.html without altering schedule or attendance data)
+const DEFAULT_HOME_EQUIPMENT = [
+  { id: 'sh1', name: 'Main LED Chandelier', room: 'Living Room', type: 'dimmer', icon: '💡', on: true, value: 85, watts: 36, pin: 'GPIO_12' },
+  { id: 'sh2', name: 'Living Room BLDC Fan', room: 'Living Room', type: 'fan', icon: '🌀', on: true, value: 4, watts: 32, pin: 'GPIO_13' },
+  { id: 'sh3', name: 'Smart 4K TV', room: 'Living Room', type: 'toggle', icon: '📺', on: false, value: 1, watts: 140, pin: 'GPIO_14' },
+  { id: 'sh4', name: 'Inverter Split AC', room: 'Bedroom', type: 'ac', icon: '❄️', on: false, value: 24, watts: 1250, pin: 'IR_AC_1' },
+  { id: 'sh5', name: 'Study Desk Lamp', room: 'Bedroom', type: 'dimmer', icon: '🪔', on: true, value: 100, watts: 14, pin: 'GPIO_16' },
+  { id: 'sh6', name: 'Kitchen Exhaust & RO', room: 'Kitchen', type: 'toggle', icon: '💧', on: true, value: 1, watts: 45, pin: 'GPIO_18' },
+  { id: 'sh7', name: 'Water Geyser', room: 'Bathroom', type: 'toggle', icon: '🔥', on: false, value: 1, watts: 2000, pin: 'GPIO_19' },
+  { id: 'sh8', name: 'Water Motor Pump', room: 'Outdoor', type: 'toggle', icon: '🚰', on: false, value: 1, watts: 750, pin: 'GPIO_21' }
+];
+
+let shState = JSON.parse(localStorage.getItem('beu_smart_home_v1')) || {
+  devices: DEFAULT_HOME_EQUIPMENT,
+  espUrl: '',
+  tariff: 7.5
+};
+let shSelectedRoom = 'All';
+
+function saveShState() {
+  localStorage.setItem('beu_smart_home_v1', JSON.stringify(shState));
+}
+
+async function sendEspCommand(dev) {
+  if (!shState.espUrl) return;
+  const base = shState.espUrl.replace(/\/$/, '');
+  const url = `${base}/control?pin=${encodeURIComponent(dev.pin)}&state=${dev.on ? 1 : 0}&value=${encodeURIComponent(dev.value)}`;
+  try {
+    await fetch(url, { mode: 'no-cors' });
+  } catch {}
+}
+
+function calcShWatts(dev) {
+  if (!dev.on) return 0;
+  if (dev.type === 'dimmer') return Math.round(dev.watts * (dev.value / 100));
+  if (dev.type === 'fan') return Math.round(dev.watts * (0.3 + 0.14 * dev.value));
+  return dev.watts;
+}
+
+function toggleShDevice(id) {
+  const dev = shState.devices.find(d => d.id === id);
+  if (!dev) return;
+  dev.on = !dev.on;
+  saveShState();
+  renderSmartHome();
+  sendEspCommand(dev);
+  showToast(`${dev.icon} ${dev.name}: ${dev.on ? 'ON' : 'OFF'}`);
+}
+
+function setShValue(id, val) {
+  const dev = shState.devices.find(d => d.id === id);
+  if (!dev) return;
+  dev.value = Number(val);
+  if (!dev.on) dev.on = true;
+  saveShState();
+  renderSmartHome();
+  sendEspCommand(dev);
+}
+
+function deleteShDevice(id) {
+  const dev = shState.devices.find(d => d.id === id);
+  if (!dev) return;
+  if (confirm(`Remove "${dev.name}"?`)) {
+    shState.devices = shState.devices.filter(d => d.id !== id);
+    saveShState();
+    renderSmartHome();
+    showToast('🗑️ Equipment removed');
+  }
+}
+
+function openAddShModal() {
+  document.getElementById('shDevName').value = '';
+  document.getElementById('shDevWatts').value = '45';
+  document.getElementById('shDevPin').value = 'GPIO_23';
+  document.getElementById('addShModal').classList.add('open');
+}
+
+function closeAddShModal() {
+  document.getElementById('addShModal').classList.remove('open');
+}
+
+function saveShDevice() {
+  const name = document.getElementById('shDevName').value.trim();
+  const room = document.getElementById('shDevRoom').value;
+  const type = document.getElementById('shDevType').value;
+  const watts = Math.max(1, Number(document.getElementById('shDevWatts').value) || 45);
+  const pin = document.getElementById('shDevPin').value.trim() || 'GPIO_23';
+  if (!name) {
+    showToast('⚠️ Enter equipment name');
+    return;
+  }
+  const icons = { toggle: '🔌', fan: '🌀', dimmer: '💡', ac: '❄️' };
+  const defaults = { toggle: 1, fan: 3, dimmer: 80, ac: 24 };
+  shState.devices.push({
+    id: 'sh_' + Date.now(),
+    name, room, type,
+    icon: icons[type] || '🔌',
+    on: false,
+    value: defaults[type],
+    watts, pin
+  });
+  saveShState();
+  closeAddShModal();
+  renderSmartHome();
+  showToast(`➕ Added ${name}`);
+}
+
+function openShHardwareModal() {
+  document.getElementById('shEspUrlInput').value = shState.espUrl || '';
+  document.getElementById('shTariffInput').value = shState.tariff || 7.5;
+  document.getElementById('shHardwareModal').classList.add('open');
+}
+
+function closeShHardwareModal() {
+  document.getElementById('shHardwareModal').classList.remove('open');
+}
+
+function saveShHardware() {
+  shState.espUrl = document.getElementById('shEspUrlInput').value.trim();
+  shState.tariff = Math.max(0, Number(document.getElementById('shTariffInput').value) || 7.5);
+  saveShState();
+  closeShHardwareModal();
+  renderSmartHome();
+  showToast('📡 Smart Home settings saved');
+}
+
+function applyShScene(scene) {
+  shState.devices.forEach(d => {
+    if (scene === 'all_off') {
+      d.on = false;
+    } else if (scene === 'night') {
+      d.on = d.type === 'fan';
+      if (d.type === 'fan') d.value = 3;
+    } else if (scene === 'study') {
+      d.on = d.name.toLowerCase().includes('lamp') || d.type === 'fan';
+      if (d.type === 'dimmer') d.value = 100;
+    } else if (scene === 'eco') {
+      if (d.watts > 500) d.on = false;
+      if (d.type === 'dimmer' && d.on) d.value = 60;
+      if (d.type === 'ac' && d.on) d.value = 26;
+    }
+    sendEspCommand(d);
+  });
+  saveShState();
+  renderSmartHome();
+  showToast('✨ Scene applied');
+}
+
+function renderSmartHome() {
+  let active = 0, watts = 0;
+  shState.devices.forEach(d => {
+    if (d.on) active++;
+    watts += calcShWatts(d);
+  });
+  const costHr = (watts / 1000) * (shState.tariff || 7.5);
+  const actEl = document.getElementById('shActiveVal');
+  const watEl = document.getElementById('shWattsVal');
+  const costEl = document.getElementById('shCostVal');
+  if (actEl) actEl.textContent = `${active} / ${shState.devices.length}`;
+  if (watEl) watEl.textContent = watts >= 1000 ? `${(watts/1000).toFixed(2)} kW` : `${watts} W`;
+  if (costEl) costEl.textContent = `₹${costHr.toFixed(2)}/h`;
+
+  const rooms = ['All', ...new Set(shState.devices.map(d => d.room))];
+  if (!rooms.includes(shSelectedRoom)) shSelectedRoom = 'All';
+  const roomsBar = document.getElementById('shRoomsBar');
+  if (roomsBar) {
+    roomsBar.innerHTML = rooms.map(r => `
+      <button class="day-chip ${r === shSelectedRoom ? 'active' : ''}" onclick="shSelectedRoom='${r}'; renderSmartHome();">${r}</button>
+    `).join('');
+  }
+
+  const list = shSelectedRoom === 'All' ? shState.devices : shState.devices.filter(d => d.room === shSelectedRoom);
+  const grid = document.getElementById('shDevicesGrid');
+  if (!grid) return;
+  grid.innerHTML = list.map(dev => {
+    const liveW = calcShWatts(dev);
+    let ctrl = '';
+    if (dev.type === 'fan') {
+      ctrl = `<div class="sh-ctrl"><div class="sh-ctrl-row"><span>Speed</span><span>${dev.on ? 'Lv ' + dev.value : 'OFF'}</span></div><div class="sh-speeds">${[1,2,3,4,5].map(s => `<button class="sh-spd-btn ${dev.on && dev.value === s ? 'active' : ''}" onclick="setShValue('${dev.id}', ${s})">${s}</button>`).join('')}</div></div>`;
+    } else if (dev.type === 'dimmer') {
+      ctrl = `<div class="sh-ctrl"><div class="sh-ctrl-row"><span>Brightness</span><span>${dev.on ? dev.value + '%' : '0%'}</span></div><input type="range" min="10" max="100" value="${dev.value}" oninput="setShValue('${dev.id}', this.value)"></div>`;
+    } else if (dev.type === 'ac') {
+      ctrl = `<div class="sh-ctrl"><div class="sh-ctrl-row"><span>Temp</span><span>${dev.on ? dev.value + '°C' : 'OFF'}</span></div><input type="range" min="16" max="30" value="${dev.value}" oninput="setShValue('${dev.id}', this.value)"></div>`;
+    }
+    return `
+      <div class="sh-card ${dev.on ? 'is-on' : ''}">
+        <div class="sh-top">
+          <div class="sh-icon">${dev.icon}</div>
+          <label class="sh-switch"><input type="checkbox" ${dev.on ? 'checked' : ''} onchange="toggleShDevice('${dev.id}')"><span class="sh-slider"></span></label>
+        </div>
+        <div class="sh-name">${dev.name}</div>
+        <div class="sh-meta">${dev.room} • ${dev.pin}</div>
+        ${ctrl}
+        <div class="sh-foot">
+          <span>${dev.on ? '🟢 ' + liveW + ' W' : '⚪ 0 W'}</span>
+          <button class="sh-del" onclick="deleteShDevice('${dev.id}')" title="Remove">🗑️</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
 // Bento Dot-Matrix & Liquid Wave CSS Animations Active
 function renderAll() {
   renderSubjects();
@@ -3185,6 +3747,7 @@ function renderAll() {
   renderSyllabus();
   renderBiometric();
   renderFullHistory();
+  renderSmartHome();
 }
 
 applyTheme();
