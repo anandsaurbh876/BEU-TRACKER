@@ -1952,6 +1952,184 @@
     pointer-events: none;
     z-index: 99;
   }
+
+  /* Professional Slide-Out Workspace Drawer & Three-Dot Menu */
+  .ws-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(6, 10, 18, 0.56);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: 200;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.28s ease;
+    display: flex;
+    justify-content: flex-start;
+  }
+  .ws-drawer-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .ws-drawer {
+    width: min(320px, 84vw);
+    height: 100%;
+    background: var(--bento-card);
+    backdrop-filter: blur(28px) saturate(180%);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    border-right: 1px solid var(--bento-border);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    padding: 20px 16px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    overflow-y: auto;
+    transform: translateX(-100%);
+    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ws-drawer-backdrop.open .ws-drawer {
+    transform: translateX(0);
+  }
+  .ws-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--bento-edge);
+  }
+  .ws-section-label {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    color: var(--bento-ink-soft);
+    margin: 4px 4px 2px;
+  }
+  .ws-mode-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 14px;
+    border-radius: 20px;
+    border: 1.5px solid var(--bento-edge);
+    background: var(--bento-tile);
+    color: var(--bento-ink);
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .ws-mode-card:active {
+    transform: scale(0.97);
+  }
+  .ws-mode-card.active {
+    border-color: var(--tab-accent);
+    box-shadow: 0 8px 22px -6px color-mix(in srgb, var(--tab-accent) 32%, transparent);
+    background: color-mix(in srgb, var(--tab-accent) 11%, var(--bento-card));
+  }
+  .ws-mode-badge {
+    width: 40px;
+    height: 40px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    background: var(--bento-card);
+    border: 1px solid var(--bento-edge);
+    flex-shrink: 0;
+  }
+  .ws-timer-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  .ws-timer-btn {
+    border: 1px solid var(--bento-edge);
+    background: var(--bento-tile);
+    color: var(--bento-ink);
+    padding: 8px 4px;
+    border-radius: 12px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .ws-timer-btn.active {
+    background: var(--tab-accent);
+    color: #FFFFFF;
+    border-color: transparent;
+  }
+  [data-theme="dark"] .ws-timer-btn.active {
+    color: #090B10;
+  }
+  .ws-quick-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .ws-action-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 16px;
+    border: 1px solid var(--bento-edge);
+    background: var(--bento-card);
+    color: var(--bento-ink);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+  }
+  .ws-action-row:active {
+    transform: scale(0.98);
+  }
+  .ws-popover-menu {
+    position: fixed;
+    top: 58px;
+    right: 14px;
+    width: 224px;
+    background: var(--bento-card);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid var(--bento-border);
+    border-radius: 22px;
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.28);
+    padding: 8px;
+    z-index: 210;
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    animation: bentoSpringIn 0.2s ease both;
+  }
+  .ws-popover-menu.open {
+    display: flex;
+  }
+  .ws-pop-item {
+    border: none;
+    background: transparent;
+    color: var(--bento-ink);
+    padding: 10px 12px;
+    border-radius: 14px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.16s ease;
+  }
+  .ws-pop-item:hover {
+    background: var(--bento-tile);
+  }
+
 </style>
 </head>
 <body data-active-tab="attendance">
@@ -2018,19 +2196,106 @@
 <!-- Top App Bar -->
 <header class="top-bar">
   <div class="brand-wrap">
+    <button class="icon-btn round" id="threeBarBtn" onclick="openWorkspaceDrawer()" title="Switch App / Workspace (☰)" aria-label="Open Workspace Menu">☰</button>
     <div class="brand-badge" onclick="replaySplashAnimation()" title="Replay Splash Animation" style="cursor:pointer;">EE</div>
     <div>
-      <div class="brand-title font-display">BEU 5th Sem EE</div>
-      <div class="brand-sub">GEC Madhubani • Batch 2024</div>
+      <div class="brand-title font-display" id="headerAppTitle">BEU 5th Sem EE</div>
+      <div class="brand-sub" id="headerAppSub">GEC Madhubani • Batch 2024</div>
     </div>
   </div>
   <div class="top-actions">
     <button class="icon-btn" onclick="openBackupModal()" title="Backup & Restore Data">💾 Backup</button>
-    <button class="icon-btn" onclick="resetAllToZero()" title="Reset All Counts to Zero">🔄 Reset</button>
     <button class="icon-btn round" id="themeBtn" onclick="toggleTheme()" title="Toggle Dark/Light Mode">🌙</button>
+    <button class="icon-btn round" id="threeDotBtn" onclick="toggleThreeDotMenu(event)" title="Quick Switch & Tools (⋮)" aria-label="More Options">⋮</button>
     <input type="file" id="restoreFile" accept=".json" style="display:none" onchange="importBackup(event)">
   </div>
 </header>
+
+<!-- Three-Dot (⋮) Quick Switch Popover -->
+<div class="ws-popover-menu" id="threeDotMenu" onclick="event.stopPropagation()">
+  <button class="ws-pop-item" onclick="shiftWorkspace('tracker'); closeThreeDotMenu();">
+    <span>📊 BEU 5th Sem Tracker</span>
+    <span class="target-chip" id="dotBadgeTracker">Active</span>
+  </button>
+  <button class="ws-pop-item" onclick="shiftWorkspace('home'); closeThreeDotMenu();">
+    <span>🏠 Smart IoT Home Hub</span>
+    <span class="target-chip" id="dotBadgeHome">Switch</span>
+  </button>
+  <div style="height:1px; background:var(--bento-edge); margin:4px 6px;"></div>
+  <button class="ws-pop-item" onclick="cycleAutoSwitchSeconds(); closeThreeDotMenu();">
+    <span>⏱️ Auto-Switch Interval</span>
+    <span class="target-chip" id="dotAutoTimerLabel">Off</span>
+  </button>
+  <button class="ws-pop-item" onclick="resetAllToZero(); closeThreeDotMenu();">
+    <span>🔄 Reset Tracker Counts</span>
+    <span>→</span>
+  </button>
+  <button class="ws-pop-item" onclick="replaySplashAnimation(); closeThreeDotMenu();">
+    <span>⚡ Replay Splash</span>
+    <span>→</span>
+  </button>
+</div>
+
+<!-- Three-Bar (☰) Slide-Out Workspace Switcher Drawer -->
+<div class="ws-drawer-backdrop" id="workspaceDrawerBackdrop" onclick="if(event.target===this) closeWorkspaceDrawer()">
+  <aside class="ws-drawer" aria-label="Workspace Switcher">
+    <div class="ws-drawer-head">
+      <div>
+        <div class="font-display" style="font-size:17px; font-weight:900;">Workspace Switcher</div>
+        <div style="font-size:11px; color:var(--bento-ink-soft); font-weight:600;">Switch between BEU Tracker &amp; Smart IoT Home</div>
+      </div>
+      <button class="icon-btn round" onclick="closeWorkspaceDrawer()">✕</button>
+    </div>
+
+    <div class="ws-section-label">Select App Mode</div>
+
+    <button class="ws-mode-card active" id="drawerCardTracker" onclick="shiftWorkspace('tracker'); closeWorkspaceDrawer();">
+      <div style="display:flex; align-items:center; gap:11px;">
+        <div class="ws-mode-badge">🎓</div>
+        <div>
+          <div class="font-display" style="font-size:14.5px; font-weight:800;">BEU 5th Sem EE Tracker</div>
+          <div style="font-size:11px; color:var(--bento-ink-soft); font-weight:600;">Attendance, G1/G2 Routine, Syllabus &amp; Biometric</div>
+        </div>
+      </div>
+      <span style="font-size:14px; font-weight:900; color:var(--tab-accent);">→</span>
+    </button>
+
+    <button class="ws-mode-card" id="drawerCardHome" onclick="shiftWorkspace('home'); closeWorkspaceDrawer();">
+      <div style="display:flex; align-items:center; gap:11px;">
+        <div class="ws-mode-badge">🏠</div>
+        <div>
+          <div class="font-display" style="font-size:14.5px; font-weight:800;">Smart IoT Home Hub</div>
+          <div style="font-size:11px; color:var(--bento-ink-soft); font-weight:600;">Lights, Fans, AC, Geyser, Scenes &amp; ESP32 Bridge</div>
+        </div>
+      </div>
+      <span style="font-size:14px; font-weight:900; color:var(--tab-accent);">→</span>
+    </button>
+
+    <div class="ws-section-label">Auto-Switch Timer (Seconds)</div>
+    <div class="ws-timer-row">
+      <button class="ws-timer-btn active" id="wsTimerOff" onclick="setAutoSwitchSeconds(0)">Off</button>
+      <button class="ws-timer-btn" id="wsTimer5" onclick="setAutoSwitchSeconds(5)">5s</button>
+      <button class="ws-timer-btn" id="wsTimer8" onclick="setAutoSwitchSeconds(8)">8s</button>
+      <button class="ws-timer-btn" id="wsTimer12" onclick="setAutoSwitchSeconds(12)">12s</button>
+    </div>
+
+    <div class="ws-section-label">Quick Actions</div>
+    <div class="ws-quick-list">
+      <button class="ws-action-row" onclick="closeWorkspaceDrawer(); openBackupModal();">
+        <span>💾 Backup &amp; Restore Data</span>
+        <span>→</span>
+      </button>
+      <button class="ws-action-row" onclick="closeWorkspaceDrawer(); resetAllToZero();">
+        <span>🔄 Reset All Tracker Counts</span>
+        <span>→</span>
+      </button>
+      <button class="ws-action-row" onclick="closeWorkspaceDrawer(); replaySplashAnimation();">
+        <span>⚡ Replay Splash Animation</span>
+        <span>→</span>
+      </button>
+    </div>
+  </aside>
+</div>
 
 <main class="container">
 
@@ -3739,6 +4004,126 @@ function renderSmartHome() {
     `;
   }).join('');
 }
+
+
+// Three-Bar (☰) & Three-Dot (⋮) Workspace Switcher + Configurable Auto-Switch Seconds
+let autoSwitchTimerId = null;
+let autoSwitchSeconds = 0;
+
+function openWorkspaceDrawer() {
+  closeThreeDotMenu();
+  syncWorkspaceSwitcherUI();
+  document.getElementById('workspaceDrawerBackdrop').classList.add('open');
+}
+
+function closeWorkspaceDrawer() {
+  const backdrop = document.getElementById('workspaceDrawerBackdrop');
+  if (backdrop) backdrop.classList.remove('open');
+}
+
+function toggleThreeDotMenu(e) {
+  if (e) e.stopPropagation();
+  syncWorkspaceSwitcherUI();
+  const menu = document.getElementById('threeDotMenu');
+  if (!menu) return;
+  menu.classList.toggle('open');
+}
+
+function closeThreeDotMenu() {
+  const menu = document.getElementById('threeDotMenu');
+  if (menu) menu.classList.remove('open');
+}
+
+document.addEventListener('click', (e) => {
+  const menu = document.getElementById('threeDotMenu');
+  const btn = document.getElementById('threeDotBtn');
+  if (menu && menu.classList.contains('open')) {
+    if (!menu.contains(e.target) && (!btn || !btn.contains(e.target))) {
+      menu.classList.remove('open');
+    }
+  }
+});
+
+function shiftWorkspace(mode) {
+  const navButtons = document.querySelectorAll('.nav-item');
+  if (mode === 'home') {
+    switchTab('home', navButtons[5] || null);
+    showToast('🏠 Switched to Smart IoT Home Hub');
+  } else {
+    switchTab('attendance', navButtons[0] || null);
+    showToast('🎓 Switched to BEU 5th Sem Tracker');
+  }
+  syncWorkspaceSwitcherUI();
+}
+
+function setAutoSwitchSeconds(sec) {
+  autoSwitchSeconds = Number(sec) || 0;
+  if (autoSwitchTimerId) {
+    clearInterval(autoSwitchTimerId);
+    autoSwitchTimerId = null;
+  }
+  if (autoSwitchSeconds > 0) {
+    autoSwitchTimerId = setInterval(() => {
+      const activeTab = document.body.getAttribute('data-active-tab');
+      if (activeTab === 'home') {
+        shiftWorkspace('tracker');
+      } else {
+        shiftWorkspace('home');
+      }
+    }, autoSwitchSeconds * 1000);
+    showToast(`⏱️ Auto-switch set to every ${autoSwitchSeconds}s`);
+  } else {
+    showToast('⏱️ Auto-switch timer turned Off');
+  }
+  syncWorkspaceSwitcherUI();
+}
+
+function cycleAutoSwitchSeconds() {
+  const order = [0, 5, 8, 12];
+  const next = order[(order.indexOf(autoSwitchSeconds) + 1) % order.length];
+  setAutoSwitchSeconds(next);
+}
+
+function syncWorkspaceSwitcherUI() {
+  const activeTab = document.body.getAttribute('data-active-tab') || 'attendance';
+  const isHome = activeTab === 'home';
+
+  const titleEl = document.getElementById('headerAppTitle');
+  const subEl = document.getElementById('headerAppSub');
+  if (titleEl && subEl) {
+    if (isHome) {
+      titleEl.textContent = 'Smart IoT Home Hub';
+      subEl.textContent = 'Linked with BEU 5th Sem EE';
+    } else {
+      titleEl.textContent = 'BEU 5th Sem EE';
+      subEl.textContent = 'GEC Madhubani • Batch 2024';
+    }
+  }
+
+  const cardTracker = document.getElementById('drawerCardTracker');
+  const cardHome = document.getElementById('drawerCardHome');
+  if (cardTracker) cardTracker.classList.toggle('active', !isHome);
+  if (cardHome) cardHome.classList.toggle('active', isHome);
+
+  const dotTracker = document.getElementById('dotBadgeTracker');
+  const dotHome = document.getElementById('dotBadgeHome');
+  if (dotTracker) dotTracker.textContent = !isHome ? 'Active' : 'Switch';
+  if (dotHome) dotHome.textContent = isHome ? 'Active' : 'Switch';
+
+  const dotTimer = document.getElementById('dotAutoTimerLabel');
+  if (dotTimer) dotTimer.textContent = autoSwitchSeconds > 0 ? autoSwitchSeconds + 's' : 'Off';
+
+  [0, 5, 8, 12].forEach(s => {
+    const btn = document.getElementById(s === 0 ? 'wsTimerOff' : 'wsTimer' + s);
+    if (btn) btn.classList.toggle('active', autoSwitchSeconds === s);
+  });
+}
+
+const _origSwitchTabForMenu = switchTab;
+switchTab = function(tabName, btnEl) {
+  _origSwitchTabForMenu(tabName, btnEl);
+  syncWorkspaceSwitcherUI();
+};
 
 // Bento Dot-Matrix & Liquid Wave CSS Animations Active
 function renderAll() {
