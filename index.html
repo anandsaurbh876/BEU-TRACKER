@@ -2281,9 +2281,494 @@
     --bg-pulse-2: #818CF8;
   }
 
+
+  /* Subtle Top Auto-Switch Countdown Progress Line */
+  .auto-switch-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--tab-accent), #38BDF8);
+    z-index: 220;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+  .auto-switch-progress.active {
+    opacity: 1;
+  }
+
+  /* Compact Network / Offline Status Pill */
+  .net-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 4px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--bento-edge);
+    background: var(--bento-tile);
+    color: var(--bento-ink-soft);
+    user-select: none;
+  }
+  .net-status-pill::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #10B981;
+  }
+  .net-status-pill.offline::before {
+    background: #F59E0B;
+  }
+
+
+  /* Subtle Visual Polish & Personalization (Non-intrusive background depth & card sheen) */
+  .bg-graphics-layer {
+    will-change: transform;
+    transform: translate3d(var(--bg-px, 0px), var(--bg-py, 0px), 0);
+    transition: background 0.55s ease, transform 0.25s ease-out;
+  }
+
+  .subject-card,
+  .sh-card,
+  .bio-card,
+  .syl-card,
+  .slot-card {
+    background-image: linear-gradient(165deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 45%);
+  }
+
+  [data-theme="dark"] .subject-card,
+  [data-theme="dark"] .sh-card,
+  [data-theme="dark"] .bio-card,
+  [data-theme="dark"] .syl-card,
+  [data-theme="dark"] .slot-card {
+    background-image: linear-gradient(165deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 45%);
+  }
+
+
+  /* 7. GATE EE & PSU PREP WORKSPACE MODE -> Indigo-Violet Precision */
+  body[data-workspace="gate"] {
+    --tab-accent: #4F46E5;
+    --hero-gradient: linear-gradient(135deg, #1E1B4B 0%, #3730A3 48%, #4F46E5 100%);
+    --bg-base: #ECEEFD;
+    --bg-grad-top: #E9ECFC;
+    --bg-grad-mid: #EEF0FE;
+    --bg-grad-bot: #E6E9FB;
+    --bg-glow-1: rgba(79, 70, 229, 0.18);
+    --bg-glow-2: rgba(124, 58, 237, 0.15);
+    --bg-glow-3: rgba(59, 130, 246, 0.15);
+    --bg-trace: rgba(79, 70, 229, 0.24);
+    --bg-pulse-1: #4F46E5;
+    --bg-pulse-2: #7C3AED;
+    --bg-dot: rgba(79, 70, 229, 0.14);
+    --bento-tile: rgba(238, 240, 255, 0.92);
+    --bento-edge: rgba(79, 70, 229, 0.18);
+  }
+
+  [data-theme="dark"][data-workspace="gate"] {
+    --tab-accent: #818CF8;
+    --hero-gradient: linear-gradient(135deg, #0F1028 0%, #1E1B4B 48%, #3730A3 100%);
+    --bg-grad-top: #070814;
+    --bg-grad-mid: #0A0B1D;
+    --bg-grad-bot: #070814;
+    --bg-glow-1: rgba(129, 140, 248, 0.18);
+    --bg-glow-2: rgba(167, 139, 250, 0.15);
+    --bg-glow-3: rgba(96, 165, 250, 0.15);
+    --bg-trace: rgba(129, 140, 248, 0.24);
+    --bg-pulse-1: #818CF8;
+    --bg-pulse-2: #A78BFA;
+  }
+
+  body[data-workspace="gate"] #heroCard,
+  body[data-workspace="gate"] #nextClassBanner,
+  body[data-workspace="gate"] #tab-attendance,
+  body[data-workspace="gate"] #tab-timetable,
+  body[data-workspace="gate"] #tab-syllabus,
+  body[data-workspace="gate"] #tab-biometric,
+  body[data-workspace="gate"] #tab-history,
+  body[data-workspace="gate"] #tab-home,
+  body[data-workspace="gate"] .bottom-nav,
+  body[data-workspace="gate"] .sh-bottom-room-dock {
+    display: none !important;
+  }
+
+  body[data-workspace="gate"] {
+    padding-bottom: 36px;
+  }
+
+  body[data-workspace="gate"] #tab-gate {
+    display: block;
+    animation: sectionSmoothGlide 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .gate-sub-card {
+    background: var(--bento-card);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--bento-border);
+    border-radius: 24px;
+    padding: 15px 16px;
+    margin-bottom: 11px;
+    box-shadow: var(--card-shadow);
+  }
+
+  .gate-sub-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .gate-sub-name {
+    font-family: 'Outfit', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+  }
+
+  .gate-sub-meta {
+    font-size: 11.5px;
+    color: var(--bento-ink-soft);
+    font-weight: 600;
+  }
+
+
+  /* 8. CAMPUS & DAILY UTILITY MODE -> Amber-Teal Campus Utility */
+  body[data-workspace="campus"] {
+    --tab-accent: #D97706;
+    --hero-gradient: linear-gradient(135deg, #451A03 0%, #92400E 48%, #D97706 100%);
+    --bg-base: #FDF4E7;
+    --bg-grad-top: #FCF2E4;
+    --bg-grad-mid: #FEF6EA;
+    --bg-grad-bot: #FBEFE0;
+    --bg-glow-1: rgba(217, 119, 6, 0.17);
+    --bg-glow-2: rgba(245, 158, 11, 0.15);
+    --bg-glow-3: rgba(13, 148, 136, 0.13);
+    --bg-trace: rgba(217, 119, 6, 0.24);
+    --bg-pulse-1: #D97706;
+    --bg-pulse-2: #0D9488;
+    --bg-dot: rgba(217, 119, 6, 0.14);
+    --bento-tile: rgba(255, 247, 234, 0.92);
+    --bento-edge: rgba(217, 119, 6, 0.18);
+  }
+
+  [data-theme="dark"][data-workspace="campus"] {
+    --tab-accent: #FBBF24;
+    --hero-gradient: linear-gradient(135deg, #1F0F05 0%, #451A03 48%, #92400E 100%);
+    --bg-grad-top: #120A05;
+    --bg-grad-mid: #180E07;
+    --bg-grad-bot: #120A05;
+    --bg-glow-1: rgba(251, 191, 36, 0.17);
+    --bg-glow-2: rgba(217, 119, 6, 0.15);
+    --bg-glow-3: rgba(45, 212, 191, 0.13);
+    --bg-trace: rgba(251, 191, 36, 0.24);
+    --bg-pulse-1: #FBBF24;
+    --bg-pulse-2: #2DD4BF;
+  }
+
+  /* 9. ESP32 / SENSOR MONITOR MODE -> Cyan-Emerald Telemetry */
+  body[data-workspace="sensors"] {
+    --tab-accent: #0891B2;
+    --hero-gradient: linear-gradient(135deg, #083344 0%, #155E75 48%, #0891B2 100%);
+    --bg-base: #E7F7FA;
+    --bg-grad-top: #E4F6F9;
+    --bg-grad-mid: #E9F8FB;
+    --bg-grad-bot: #E1F4F8;
+    --bg-glow-1: rgba(8, 145, 178, 0.18);
+    --bg-glow-2: rgba(16, 185, 129, 0.15);
+    --bg-glow-3: rgba(56, 189, 248, 0.15);
+    --bg-trace: rgba(8, 145, 178, 0.24);
+    --bg-pulse-1: #0891B2;
+    --bg-pulse-2: #10B981;
+    --bg-dot: rgba(8, 145, 178, 0.14);
+    --bento-tile: rgba(232, 249, 252, 0.92);
+    --bento-edge: rgba(8, 145, 178, 0.18);
+  }
+
+  [data-theme="dark"][data-workspace="sensors"] {
+    --tab-accent: #22D3EE;
+    --hero-gradient: linear-gradient(135deg, #041820 0%, #083344 48%, #155E75 100%);
+    --bg-grad-top: #050E13;
+    --bg-grad-mid: #071319;
+    --bg-grad-bot: #050E13;
+    --bg-glow-1: rgba(34, 211, 238, 0.18);
+    --bg-glow-2: rgba(52, 211, 153, 0.14);
+    --bg-glow-3: rgba(56, 189, 248, 0.15);
+    --bg-trace: rgba(34, 211, 238, 0.24);
+    --bg-pulse-1: #22D3EE;
+    --bg-pulse-2: #34D399;
+  }
+
+  body[data-workspace="campus"] #heroCard,
+  body[data-workspace="campus"] #nextClassBanner,
+  body[data-workspace="campus"] #tab-attendance,
+  body[data-workspace="campus"] #tab-timetable,
+  body[data-workspace="campus"] #tab-syllabus,
+  body[data-workspace="campus"] #tab-biometric,
+  body[data-workspace="campus"] #tab-history,
+  body[data-workspace="campus"] #tab-home,
+  body[data-workspace="campus"] #tab-gate,
+  body[data-workspace="campus"] .bottom-nav,
+  body[data-workspace="campus"] .sh-bottom-room-dock,
+  body[data-workspace="sensors"] #heroCard,
+  body[data-workspace="sensors"] #nextClassBanner,
+  body[data-workspace="sensors"] #tab-attendance,
+  body[data-workspace="sensors"] #tab-timetable,
+  body[data-workspace="sensors"] #tab-syllabus,
+  body[data-workspace="sensors"] #tab-biometric,
+  body[data-workspace="sensors"] #tab-history,
+  body[data-workspace="sensors"] #tab-home,
+  body[data-workspace="sensors"] #tab-gate,
+  body[data-workspace="sensors"] .bottom-nav,
+  body[data-workspace="sensors"] .sh-bottom-room-dock {
+    display: none !important;
+  }
+
+  body[data-workspace="campus"],
+  body[data-workspace="sensors"] {
+    padding-bottom: 36px;
+  }
+
+  body[data-workspace="campus"] #tab-campus {
+    display: block;
+    animation: sectionSmoothGlide 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  body[data-workspace="sensors"] #tab-sensors {
+    display: block;
+    animation: sectionSmoothGlide 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .campus-add-bar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .campus-task-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 13px 15px;
+    border-radius: 20px;
+    background: var(--bento-card);
+    backdrop-filter: blur(18px);
+    border: 1px solid var(--bento-border);
+    box-shadow: var(--card-shadow);
+    margin-bottom: 9px;
+  }
+
+  .campus-task-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+    cursor: pointer;
+  }
+
+  .campus-task-row.done .campus-task-title {
+    text-decoration: line-through;
+    opacity: 0.62;
+  }
+
+  .sensor-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  @media (max-width: 480px) {
+    .sensor-grid { grid-template-columns: 1fr; }
+  }
+
+  .sensor-card {
+    background: var(--bento-card);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--bento-border);
+    border-radius: 24px;
+    padding: 16px;
+    box-shadow: var(--card-shadow);
+  }
+
+  .sensor-val {
+    font-family: 'Outfit', sans-serif;
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--tab-accent);
+    margin: 6px 0 2px;
+  }
+
+
+  .gate-pyq-panel {
+    background: var(--bento-card);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--bento-border);
+    border-radius: 24px;
+    padding: 15px 16px;
+    margin-bottom: 12px;
+    box-shadow: var(--card-shadow);
+  }
+  .gate-pyq-item {
+    background: var(--bento-tile);
+    border: 1px solid var(--bento-edge);
+    border-radius: 18px;
+    padding: 12px 14px;
+    margin-top: 9px;
+  }
+  .gate-pyq-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 5px;
+    flex-wrap: wrap;
+  }
+  .gate-pyq-q {
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .gate-pyq-ans {
+    font-size: 12px;
+    color: var(--status-safe);
+    font-weight: 700;
+    margin-top: 6px;
+  }
+
+
+  /* 0. OVERVIEW HUB WORKSPACE MODE (Default on App Launch) */
+  body[data-workspace="overview"] {
+    --tab-accent: #1D4ED8;
+    --hero-gradient: linear-gradient(135deg, #0F172A 0%, #1E3A8A 48%, #0D9488 100%);
+    --bg-base: #EEF3FC;
+    --bg-grad-top: #EBF1FC;
+    --bg-grad-mid: #EEF4FD;
+    --bg-grad-bot: #E8F0FC;
+    --bg-glow-1: rgba(29, 78, 216, 0.17);
+    --bg-glow-2: rgba(13, 148, 136, 0.15);
+    --bg-glow-3: rgba(79, 70, 229, 0.14);
+    --bg-trace: rgba(29, 78, 216, 0.22);
+    --bg-pulse-1: #1D4ED8;
+    --bg-pulse-2: #0D9488;
+    --bg-dot: rgba(29, 78, 216, 0.14);
+    --bento-tile: rgba(238, 244, 255, 0.92);
+    --bento-edge: rgba(29, 78, 216, 0.16);
+  }
+
+  [data-theme="dark"][data-workspace="overview"] {
+    --tab-accent: #60A5FA;
+    --hero-gradient: linear-gradient(135deg, #090D16 0%, #172554 48%, #115E59 100%);
+    --bg-grad-top: #070B14;
+    --bg-grad-mid: #090F1C;
+    --bg-grad-bot: #070B14;
+    --bg-glow-1: rgba(96, 165, 250, 0.18);
+    --bg-glow-2: rgba(45, 212, 191, 0.15);
+    --bg-glow-3: rgba(129, 140, 248, 0.15);
+    --bg-trace: rgba(96, 165, 250, 0.24);
+    --bg-pulse-1: #60A5FA;
+    --bg-pulse-2: #2DD4BF;
+  }
+
+  body[data-workspace="overview"] #heroCard,
+  body[data-workspace="overview"] #nextClassBanner,
+  body[data-workspace="overview"] #tab-attendance,
+  body[data-workspace="overview"] #tab-timetable,
+  body[data-workspace="overview"] #tab-syllabus,
+  body[data-workspace="overview"] #tab-biometric,
+  body[data-workspace="overview"] #tab-history,
+  body[data-workspace="overview"] #tab-home,
+  body[data-workspace="overview"] #tab-gate,
+  body[data-workspace="overview"] #tab-campus,
+  body[data-workspace="overview"] #tab-sensors,
+  body[data-workspace="overview"] .bottom-nav,
+  body[data-workspace="overview"] .sh-bottom-room-dock {
+    display: none !important;
+  }
+
+  body[data-workspace="overview"] {
+    padding-bottom: 36px;
+  }
+
+  body[data-workspace="overview"] #tab-overview {
+    display: block;
+    animation: sectionSmoothGlide 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .ov-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  @media (max-width: 480px) {
+    .ov-grid { grid-template-columns: 1fr; }
+  }
+
+  .ov-mode-card {
+    background: var(--bento-card);
+    backdrop-filter: blur(20px);
+    border: 1.5px solid var(--bento-border);
+    border-radius: 24px;
+    padding: 15px;
+    box-shadow: var(--card-shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    cursor: pointer;
+    text-align: left;
+    color: var(--bento-ink);
+    font-family: inherit;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease;
+  }
+  .ov-mode-card:active {
+    transform: scale(0.97);
+  }
+  .ov-mode-card:hover {
+    box-shadow: var(--card-shadow-hover);
+  }
+  .ov-mode-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .ov-mode-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 13px;
+    background: var(--bento-tile);
+    border: 1px solid var(--bento-edge);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+  }
+  .ov-mode-metric {
+    font-family: 'Outfit', sans-serif;
+    font-size: 15px;
+    font-weight: 900;
+    color: var(--tab-accent);
+  }
+  .ov-mode-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 15.5px;
+    font-weight: 800;
+  }
+  .ov-mode-sub {
+    font-size: 11.5px;
+    color: var(--bento-ink-soft);
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
 </style>
 </head>
-<body data-workspace="tracker" data-active-tab="attendance">
+<body data-workspace="overview" data-active-tab="overview">
 
 <!-- INSTANT OFFLINE SVG/CSS SPLASH OVERLAY -->
 <div id="app-splash">
@@ -2345,6 +2830,7 @@
 <canvas id="confetti-canvas"></canvas>
 
 <!-- Top App Bar -->
+<div class="auto-switch-progress" id="autoSwitchProgress"></div>
 <header class="top-bar">
   <div class="brand-wrap">
     <button class="icon-btn round" id="threeBarBtn" onclick="openWorkspaceDrawer()" title="Switch App / Workspace (☰)" aria-label="Open Workspace Menu">☰</button>
@@ -2357,6 +2843,7 @@
   <div class="top-actions">
     <button class="icon-btn" onclick="openBackupModal()" title="Backup & Restore Data">💾 Backup</button>
     <button class="icon-btn round" id="themeBtn" onclick="toggleTheme()" title="Toggle Dark/Light Mode">🌙</button>
+    <span class="net-status-pill" id="netStatusPill" title="Local storage works offline">Offline Ready</span>
     <button class="icon-btn round" id="threeDotBtn" onclick="toggleThreeDotMenu(event)" title="Quick Switch & Tools (⋮)" aria-label="More Options">⋮</button>
     <input type="file" id="restoreFile" accept=".json" style="display:none" onchange="importBackup(event)">
   </div>
@@ -2364,13 +2851,29 @@
 
 <!-- Three-Dot (⋮) Quick Switch Popover -->
 <div class="ws-popover-menu" id="threeDotMenu" onclick="event.stopPropagation()">
+  <button class="ws-pop-item" onclick="shiftWorkspace('overview'); closeThreeDotMenu();">
+    <span>🧭 All Modes Overview</span>
+    <span class="target-chip" id="dotBadgeOverview">Active</span>
+  </button>
   <button class="ws-pop-item" onclick="shiftWorkspace('tracker'); closeThreeDotMenu();">
     <span>📊 BEU 5th Sem Tracker</span>
-    <span class="target-chip" id="dotBadgeTracker">Active</span>
+    <span class="target-chip" id="dotBadgeTracker">Switch</span>
   </button>
   <button class="ws-pop-item" onclick="shiftWorkspace('home'); closeThreeDotMenu();">
     <span>🏠 Smart IoT Home Hub</span>
     <span class="target-chip" id="dotBadgeHome">Switch</span>
+  </button>
+  <button class="ws-pop-item" onclick="shiftWorkspace('gate'); closeThreeDotMenu();">
+    <span>🎯 GATE EE Prep</span>
+    <span class="target-chip" id="dotBadgeGate">Switch</span>
+  </button>
+  <button class="ws-pop-item" onclick="shiftWorkspace('campus'); closeThreeDotMenu();">
+    <span>🎒 Campus Utility</span>
+    <span class="target-chip" id="dotBadgeCampus">Switch</span>
+  </button>
+  <button class="ws-pop-item" onclick="shiftWorkspace('sensors'); closeThreeDotMenu();">
+    <span>📡 Sensor Monitor</span>
+    <span class="target-chip" id="dotBadgeSensors">Switch</span>
   </button>
   <div style="height:1px; background:var(--bento-edge); margin:4px 6px;"></div>
   <button class="ws-pop-item" onclick="cycleAutoSwitchSeconds(); closeThreeDotMenu();">
@@ -2400,7 +2903,18 @@
 
     <div class="ws-section-label">Select App Mode</div>
 
-    <button class="ws-mode-card active" id="drawerCardTracker" onclick="shiftWorkspace('tracker'); closeWorkspaceDrawer();">
+    <button class="ws-mode-card active" id="drawerCardOverview" onclick="shiftWorkspace('overview'); closeWorkspaceDrawer();">
+      <div style="display:flex; align-items:center; gap:11px;">
+        <div class="ws-mode-badge">🧭</div>
+        <div>
+          <div class="font-display" style="font-size:14.5px; font-weight:800;">All Modes Overview</div>
+          <div style="font-size:11px; color:var(--bento-ink-soft); font-weight:600;">Default Home • Summary &amp; Quick Jump for Every Mode</div>
+        </div>
+      </div>
+      <span style="font-size:14px; font-weight:900; color:var(--tab-accent);">→</span>
+    </button>
+
+    <button class="ws-mode-card" id="drawerCardTracker" onclick="shiftWorkspace('tracker'); closeWorkspaceDrawer();">
       <div style="display:flex; align-items:center; gap:11px;">
         <div class="ws-mode-badge">🎓</div>
         <div>
@@ -2417,6 +2931,39 @@
         <div>
           <div class="font-display" style="font-size:14.5px; font-weight:800;">Smart IoT Home Hub</div>
           <div style="font-size:11px; color:var(--bento-ink-soft); font-weight:600;">Lights, Fans, AC, Geyser, Scenes &amp; ESP32 Bridge</div>
+        </div>
+      </div>
+      <span style="font-size:14px; font-weight:900; color:var(--tab-accent);">→</span>
+    </button>
+
+    <button class="ws-mode-card" id="drawerCardGate" onclick="shiftWorkspace('gate'); closeWorkspaceDrawer();">
+      <div style="display:flex; align-items:center; gap:11px;">
+        <div class="ws-mode-badge">🎯</div>
+        <div>
+          <div class="font-display" style="font-size:14.5px; font-weight:800;">GATE EE &amp; PSU Prep</div>
+          <div style="font-size:11px; color:var(--bento-ink-soft); font-weight:600;">Core EE Subjects, Daily Practice Questions &amp; Target</div>
+        </div>
+      </div>
+      <span style="font-size:14px; font-weight:900; color:var(--tab-accent);">→</span>
+    </button>
+
+    <button class="ws-mode-card" id="drawerCardCampus" onclick="shiftWorkspace('campus'); closeWorkspaceDrawer();">
+      <div style="display:flex; align-items:center; gap:11px;">
+        <div class="ws-mode-badge">🎒</div>
+        <div>
+          <div class="font-display" style="font-size:14.5px; font-weight:800;">Campus &amp; Daily Utility</div>
+          <div style="font-size:11px; color:var(--bento-ink-soft); font-weight:600;">Campus Checklist, Reminders, Lab Prep &amp; Daily Notes</div>
+        </div>
+      </div>
+      <span style="font-size:14px; font-weight:900; color:var(--tab-accent);">→</span>
+    </button>
+
+    <button class="ws-mode-card" id="drawerCardSensors" onclick="shiftWorkspace('sensors'); closeWorkspaceDrawer();">
+      <div style="display:flex; align-items:center; gap:11px;">
+        <div class="ws-mode-badge">📡</div>
+        <div>
+          <div class="font-display" style="font-size:14.5px; font-weight:800;">ESP32 / Sensor Monitor</div>
+          <div style="font-size:11px; color:var(--bento-ink-soft); font-weight:600;">Live Telemetry Readouts, Voltage, Temp &amp; Node Ping</div>
         </div>
       </div>
       <span style="font-size:14px; font-weight:900; color:var(--tab-accent);">→</span>
@@ -2449,6 +2996,36 @@
 </div>
 
 <main class="container">
+
+  <!-- DEFAULT OVERVIEW MODE: SUMMARY OF ALL APP MODES -->
+  <section id="tab-overview" class="tab-view active anim-zoom">
+    <div class="hero-card" style="margin-bottom:12px; padding:18px 18px 20px; border-radius:26px;">
+      <div class="hero-orb-1"></div>
+      <div style="position:relative; z-index:2; display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+        <div>
+          <div class="hero-pill" style="margin-bottom:7px;"><span class="live-dot"></span> Unified App Hub • All Modes Overview</div>
+          <h1 class="hero-heading" style="font-size:21.5px; margin-bottom:3px;">All Modes Overview</h1>
+          <p class="hero-desc" style="margin-bottom:0; font-size:12px;">Live snapshot across every workspace. Tap any card below or use ☰ / ⋮ to open a mode.</p>
+        </div>
+      </div>
+      <div class="hero-stats-row" style="position:relative; z-index:2; grid-template-columns:repeat(3, minmax(0, 1fr));">
+        <div class="mini-stat">
+          <div class="mini-stat-val" id="ovClassesStat">0/0</div>
+          <div class="mini-stat-lbl">BEU Classes</div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-val" id="ovHomeStat">0/0</div>
+          <div class="mini-stat-lbl">Home Active</div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-val" id="ovGateStat">0%</div>
+          <div class="mini-stat-lbl">GATE Prep</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ov-grid" id="overviewCardsGrid"></div>
+  </section>
 
   <!-- Expressive Hero Summary Card -->
   <section class="hero-card" id="heroCard">
@@ -2669,6 +3246,151 @@
 
     <div class="sh-grid" id="shDevicesGrid"></div>
 
+  </section>
+
+  <!-- WORKSPACE 3: GATE EE & PSU PREP -->
+  <section id="tab-gate" class="tab-view">
+    <div class="hero-card" style="margin-bottom:12px; padding:18px 18px 20px; border-radius:26px;">
+      <div class="hero-orb-1"></div>
+      <div style="position:relative; z-index:2; display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+        <div>
+          <div class="hero-pill" style="margin-bottom:7px;"><span class="live-dot"></span> GATE Electrical Engineering &amp; PSU</div>
+          <h2 class="hero-heading" style="font-size:20.5px; margin-bottom:3px;">GATE EE Prep Tracker</h2>
+          <p class="hero-desc" style="margin-bottom:0; font-size:12px;">Track core subjects, completed modules, and daily practice questions.</p>
+        </div>
+        <div class="header-right-actions">
+          <button class="icon-btn" onclick="shiftWorkspace('tracker')" title="Back to BEU Tracker">🎓 Tracker</button>
+          <button class="add-sub-chip" onclick="resetGatePrep()">🔄 Reset</button>
+        </div>
+      </div>
+      <div class="hero-stats-row" style="position:relative; z-index:2; grid-template-columns:repeat(3, minmax(0, 1fr));">
+        <div class="mini-stat">
+          <div class="mini-stat-val" id="gateModVal">0/0</div>
+          <div class="mini-stat-lbl">Topics Done</div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-val" id="gateQVal">0</div>
+          <div class="mini-stat-lbl">Questions</div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-val" id="gatePctVal">0%</div>
+          <div class="mini-stat-lbl">Readiness</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="gateSubjectsContainer"></div>
+
+    <div class="gate-pyq-panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+        <div>
+          <div class="font-display" style="font-size:15.5px; font-weight:800;">Previous Year Questions (PYQs)</div>
+          <div style="font-size:11.5px; color:var(--bento-ink-soft); font-weight:600;">Add a single PYQ or upload/paste a .txt / .json question bank</div>
+        </div>
+        <div class="btn-group">
+          <button class="act-btn btn-undo" onclick="document.getElementById('gatePyqFile').click()">📂 Upload .TXT / .JSON</button>
+          <input type="file" id="gatePyqFile" accept=".txt,.json,.md" style="display:none" onchange="handleGatePyqFileUpload(event)">
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-bottom:8px;">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <select id="gatePyqSubject" class="form-input">
+            <option value="Power Systems">Power Systems</option>
+            <option value="Power Electronics">Power Electronics</option>
+            <option value="Electrical Machines">Electrical Machines</option>
+            <option value="Electrical Circuits">Electrical Circuits</option>
+            <option value="Control Systems">Control Systems</option>
+            <option value="Signals & Systems">Signals &amp; Systems</option>
+            <option value="Electromagnetic Fields">Electromagnetic Fields</option>
+            <option value="Measurements">Measurements</option>
+            <option value="Analog & Digital Electronics">Analog &amp; Digital Electronics</option>
+            <option value="Engineering Mathematics">Engineering Mathematics</option>
+          </select>
+          <input type="text" id="gatePyqYear" class="form-input" placeholder="Year (e.g. GATE EE 2024)">
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-bottom:8px;">
+        <textarea id="gatePyqText" class="form-input" rows="3" placeholder="Write or paste previous year question here..."></textarea>
+      </div>
+
+      <div class="form-group" style="margin-bottom:10px;">
+        <input type="text" id="gatePyqAnswer" class="form-input" placeholder="Answer / Key note (optional, e.g. Option B or 24.5 V)">
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+        <span class="target-chip" id="gatePyqCountBadge">0 Saved PYQs</span>
+        <button class="act-btn btn-present" onclick="addGatePyqEntry()">+ Save PYQ</button>
+      </div>
+
+      <div id="gatePyqListContainer"></div>
+    </div>
+  </section>
+
+  <!-- WORKSPACE 4: CAMPUS & DAILY UTILITY -->
+  <section id="tab-campus" class="tab-view">
+    <div class="hero-card" style="margin-bottom:12px; padding:18px 18px 20px; border-radius:26px;">
+      <div class="hero-orb-1"></div>
+      <div style="position:relative; z-index:2; display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+        <div>
+          <div class="hero-pill" style="margin-bottom:7px;"><span class="live-dot"></span> Campus &amp; Personal Utility</div>
+          <h2 class="hero-heading" style="font-size:20.5px; margin-bottom:3px;">Campus Utility Checklist</h2>
+          <p class="hero-desc" style="margin-bottom:0; font-size:12px;">Keep lab files, assignment items, and daily campus tasks organized.</p>
+        </div>
+        <div class="header-right-actions">
+          <button class="icon-btn" onclick="shiftWorkspace('tracker')" title="Back to BEU Tracker">🎓 Tracker</button>
+          <button class="add-sub-chip" onclick="clearCompletedCampusTasks()">Clear Done</button>
+        </div>
+      </div>
+      <div class="hero-stats-row" style="position:relative; z-index:2; grid-template-columns:repeat(2, minmax(0, 1fr));">
+        <div class="mini-stat">
+          <div class="mini-stat-val" id="campusDoneVal">0/0</div>
+          <div class="mini-stat-lbl">Completed</div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-val" id="campusLeftVal">0</div>
+          <div class="mini-stat-lbl">Pending Tasks</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="campus-add-bar">
+      <input type="text" id="campusTaskInput" class="form-input" placeholder="Add campus task, lab file, or reminder..." onkeydown="if(event.key==='Enter') addCampusTask()">
+      <button class="add-sub-chip" style="flex-shrink:0; padding:0 16px;" onclick="addCampusTask()">+ Add</button>
+    </div>
+
+    <div id="campusTasksContainer"></div>
+  </section>
+
+  <!-- WORKSPACE 5: ESP32 / SENSOR MONITOR -->
+  <section id="tab-sensors" class="tab-view">
+    <div class="hero-card" style="margin-bottom:12px; padding:18px 18px 20px; border-radius:26px;">
+      <div class="hero-orb-1"></div>
+      <div style="position:relative; z-index:2; display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+        <div>
+          <div class="hero-pill" style="margin-bottom:7px;"><span class="live-dot"></span> <span id="sensorSourceLabel">Local Telemetry Simulator</span></div>
+          <h2 class="hero-heading" style="font-size:20.5px; margin-bottom:3px;">ESP32 Sensor Monitor</h2>
+          <p class="hero-desc" style="margin-bottom:0; font-size:12px;">Monitor environmental &amp; electrical parameters alongside your relay hub.</p>
+        </div>
+        <div class="header-right-actions">
+          <button class="icon-btn" onclick="shiftWorkspace('home')" title="Open Smart IoT Home">🏠 Home Hub</button>
+          <button class="add-sub-chip" onclick="sampleSensorTelemetry()">📡 Refresh</button>
+        </div>
+      </div>
+      <div class="hero-stats-row" style="position:relative; z-index:2; grid-template-columns:repeat(2, minmax(0, 1fr));">
+        <div class="mini-stat">
+          <div class="mini-stat-val" id="sensorNodeStatus">Ready</div>
+          <div class="mini-stat-lbl">Telemetry Node</div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-val" id="sensorLastSync">--:--</div>
+          <div class="mini-stat-lbl">Last Sample</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sensor-grid" id="sensorCardsGrid"></div>
   </section>
 
 </main>
@@ -3156,6 +3878,7 @@ function applyTheme() {
 function toggleTheme() {
   appState.theme = appState.theme === 'dark' ? 'light' : 'dark';
   applyTheme();
+  syncWorkspaceSwitcherUI();
   saveState();
   showToast(appState.theme === 'dark' ? 'AMOLED Dark Theme Active' : 'Vibrant Light Theme Active');
 }
@@ -3229,6 +3952,7 @@ function getAdvice(attended, total, unitLabel = 'class') {
 }
 
 function markAttendance(subId, isPresent) {
+  triggerHaptic(isPresent ? 12 : 18);
   const sub = appState.subjects.find(s => s.id === subId);
   if (!sub) return;
   const prevPct = sub.total > 0 ? (sub.attended / sub.total) * 100 : 0;
@@ -3564,6 +4288,7 @@ function renderSyllabus() {
 
 // BIOMETRIC ATTENDANCE COUNTING (Days Present vs Total Working Days)
 function markBiometricDay(isPresent, silent = false) {
+  triggerHaptic(12);
   const prevPct = appState.biometricTotalWorkingDays > 0
     ? (appState.biometricDaysPresent / appState.biometricTotalWorkingDays) * 100
     : 0;
@@ -3620,6 +4345,7 @@ function undoBiometricDay() {
 }
 
 function logBiometric(type) {
+  triggerHaptic(12);
   const now = new Date();
   const dateStr = now.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
   const timeStr = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
@@ -4002,6 +4728,7 @@ function calcShWatts(dev) {
 }
 
 function toggleShDevice(id) {
+  triggerHaptic(10);
   const dev = shState.devices.find(d => d.id === id);
   if (!dev) return;
   dev.on = !dev.on;
@@ -4111,11 +4838,16 @@ function applyShScene(scene) {
 }
 
 function selectSmartRoom(btnEl) {
+  triggerHaptic(8);
   if (!btnEl) return;
   const rm = btnEl.getAttribute('data-room');
   if (!rm) return;
   shSelectedRoom = rm;
   renderSmartHome();
+  renderGatePrep();
+  renderCampusUtility();
+  renderSensorMonitor();
+  renderAllModesOverview();
 }
 
 function renderSmartHome() {
@@ -4202,6 +4934,27 @@ function renderSmartHome() {
 }
 
 
+
+// Subtle Haptic Touch Feedback (safe no-op on unsupported devices)
+function triggerHaptic(ms = 10) {
+  try {
+    if (navigator && typeof navigator.vibrate === 'function') {
+      navigator.vibrate(ms);
+    }
+  } catch {}
+}
+
+// Network Status Pill (Offline Ready / Online)
+function updateNetworkStatusPill() {
+  const pill = document.getElementById('netStatusPill');
+  if (!pill) return;
+  const isOnline = typeof navigator !== 'undefined' && navigator.onLine;
+  pill.classList.toggle('offline', !isOnline);
+  pill.textContent = isOnline ? 'Online' : 'Offline Ready';
+}
+window.addEventListener('online', updateNetworkStatusPill);
+window.addEventListener('offline', updateNetworkStatusPill);
+
 // Three-Bar (☰) & Three-Dot (⋮) Workspace Switcher + Configurable Auto-Switch Seconds
 let autoSwitchTimerId = null;
 let autoSwitchSeconds = 0;
@@ -4242,11 +4995,55 @@ document.addEventListener('click', (e) => {
 
 function shiftWorkspace(mode) {
   const navButtons = document.querySelectorAll('.nav-item');
-  if (mode === 'home') {
+  if (mode === 'overview') {
+    document.body.setAttribute('data-workspace', 'overview');
+    document.body.setAttribute('data-active-tab', 'overview');
+    document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active', 'anim-right', 'anim-left', 'anim-zoom', 'anim-glide'));
+    const ovSec = document.getElementById('tab-overview');
+    if (ovSec) {
+      void ovSec.offsetWidth;
+      ovSec.classList.add('active', 'anim-zoom');
+    }
+    renderAllModesOverview();
+    showToast('🧭 All Modes Overview Active');
+  } else if (mode === 'home') {
     document.body.setAttribute('data-workspace', 'home');
     switchTab('home', navButtons[5] || null);
     renderSmartHome();
     showToast('🏠 Smart IoT Home Mode Active');
+  } else if (mode === 'gate') {
+    document.body.setAttribute('data-workspace', 'gate');
+    document.body.setAttribute('data-active-tab', 'gate');
+    document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active', 'anim-right', 'anim-left', 'anim-zoom', 'anim-glide'));
+    const gateSec = document.getElementById('tab-gate');
+    if (gateSec) {
+      void gateSec.offsetWidth;
+      gateSec.classList.add('active', 'anim-glide');
+    }
+    renderGatePrep();
+    showToast('🎯 GATE EE Prep Mode Active');
+  } else if (mode === 'campus') {
+    document.body.setAttribute('data-workspace', 'campus');
+    document.body.setAttribute('data-active-tab', 'campus');
+    document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active', 'anim-right', 'anim-left', 'anim-zoom', 'anim-glide'));
+    const campSec = document.getElementById('tab-campus');
+    if (campSec) {
+      void campSec.offsetWidth;
+      campSec.classList.add('active', 'anim-glide');
+    }
+    renderCampusUtility();
+    showToast('🎒 Campus Utility Mode Active');
+  } else if (mode === 'sensors') {
+    document.body.setAttribute('data-workspace', 'sensors');
+    document.body.setAttribute('data-active-tab', 'sensors');
+    document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active', 'anim-right', 'anim-left', 'anim-zoom', 'anim-glide'));
+    const sensSec = document.getElementById('tab-sensors');
+    if (sensSec) {
+      void sensSec.offsetWidth;
+      sensSec.classList.add('active', 'anim-glide');
+    }
+    renderSensorMonitor();
+    showToast('📡 ESP32 Sensor Monitor Active');
   } else {
     document.body.setAttribute('data-workspace', 'tracker');
     switchTab('attendance', navButtons[0] || null);
@@ -4255,16 +5052,51 @@ function shiftWorkspace(mode) {
   syncWorkspaceSwitcherUI();
 }
 
+let autoSwitchRafId = null;
+let autoSwitchStartTime = 0;
+
+function stopAutoSwitchVisuals() {
+  if (autoSwitchRafId) {
+    cancelAnimationFrame(autoSwitchRafId);
+    autoSwitchRafId = null;
+  }
+  const bar = document.getElementById('autoSwitchProgress');
+  if (bar) {
+    bar.classList.remove('active');
+    bar.style.width = '0%';
+  }
+}
+
+function startAutoSwitchVisuals(durationSec) {
+  stopAutoSwitchVisuals();
+  const bar = document.getElementById('autoSwitchProgress');
+  if (!bar || durationSec <= 0) return;
+  bar.classList.add('active');
+  autoSwitchStartTime = performance.now();
+  const durationMs = durationSec * 1000;
+
+  function step(now) {
+    const elapsed = (now - autoSwitchStartTime) % durationMs;
+    const pct = Math.min(100, (elapsed / durationMs) * 100);
+    bar.style.width = pct.toFixed(1) + '%';
+    autoSwitchRafId = requestAnimationFrame(step);
+  }
+  autoSwitchRafId = requestAnimationFrame(step);
+}
+
 function setAutoSwitchSeconds(sec) {
   autoSwitchSeconds = Number(sec) || 0;
   if (autoSwitchTimerId) {
     clearInterval(autoSwitchTimerId);
     autoSwitchTimerId = null;
   }
+  stopAutoSwitchVisuals();
   if (autoSwitchSeconds > 0) {
+    startAutoSwitchVisuals(autoSwitchSeconds);
     autoSwitchTimerId = setInterval(() => {
-      const activeTab = document.body.getAttribute('data-active-tab');
-      if (activeTab === 'home') {
+      autoSwitchStartTime = performance.now();
+      const ws = document.body.getAttribute('data-workspace');
+      if (ws === 'home') {
         shiftWorkspace('tracker');
       } else {
         shiftWorkspace('home');
@@ -4284,30 +5116,63 @@ function cycleAutoSwitchSeconds() {
 }
 
 function syncWorkspaceSwitcherUI() {
-  const wsMode = document.body.getAttribute('data-workspace') || 'tracker';
+  const wsMode = document.body.getAttribute('data-workspace') || 'overview';
+  const isOverview = wsMode === 'overview';
   const isHome = wsMode === 'home';
+  const isGate = wsMode === 'gate';
+  const isCampus = wsMode === 'campus';
+  const isSensors = wsMode === 'sensors';
+  const isDefaultTracker = wsMode === 'tracker';
 
   const titleEl = document.getElementById('headerAppTitle');
   const subEl = document.getElementById('headerAppSub');
   if (titleEl && subEl) {
-    if (isHome) {
+    if (isOverview) {
+      titleEl.textContent = 'All Modes Overview';
+      subEl.textContent = 'BEU Tracker • IoT Home • GATE • Campus • Sensors';
+    } else if (isHome) {
       titleEl.textContent = 'Smart IoT Home Hub';
       subEl.textContent = 'Linked with BEU 5th Sem EE';
+    } else if (isGate) {
+      titleEl.textContent = 'GATE EE Prep';
+      subEl.textContent = 'Electrical Engineering & PSU';
+    } else if (isCampus) {
+      titleEl.textContent = 'Campus Utility';
+      subEl.textContent = 'Tasks, Lab Checklist & Reminders';
+    } else if (isSensors) {
+      titleEl.textContent = 'ESP32 Sensor Monitor';
+      subEl.textContent = 'Live Telemetry & Electrical Readings';
     } else {
       titleEl.textContent = 'BEU 5th Sem EE';
       subEl.textContent = 'GEC Madhubani • Batch 2024';
     }
   }
 
+  const cardOverview = document.getElementById('drawerCardOverview');
   const cardTracker = document.getElementById('drawerCardTracker');
   const cardHome = document.getElementById('drawerCardHome');
-  if (cardTracker) cardTracker.classList.toggle('active', !isHome);
+  const cardGate = document.getElementById('drawerCardGate');
+  const cardCampus = document.getElementById('drawerCardCampus');
+  const cardSensors = document.getElementById('drawerCardSensors');
+  if (cardOverview) cardOverview.classList.toggle('active', isOverview);
+  if (cardTracker) cardTracker.classList.toggle('active', isDefaultTracker);
   if (cardHome) cardHome.classList.toggle('active', isHome);
+  if (cardGate) cardGate.classList.toggle('active', isGate);
+  if (cardCampus) cardCampus.classList.toggle('active', isCampus);
+  if (cardSensors) cardSensors.classList.toggle('active', isSensors);
 
+  const dotOverview = document.getElementById('dotBadgeOverview');
   const dotTracker = document.getElementById('dotBadgeTracker');
   const dotHome = document.getElementById('dotBadgeHome');
-  if (dotTracker) dotTracker.textContent = !isHome ? 'Active' : 'Switch';
+  const dotGate = document.getElementById('dotBadgeGate');
+  const dotCampus = document.getElementById('dotBadgeCampus');
+  const dotSensors = document.getElementById('dotBadgeSensors');
+  if (dotOverview) dotOverview.textContent = isOverview ? 'Active' : 'Switch';
+  if (dotTracker) dotTracker.textContent = isDefaultTracker ? 'Active' : 'Switch';
   if (dotHome) dotHome.textContent = isHome ? 'Active' : 'Switch';
+  if (dotGate) dotGate.textContent = isGate ? 'Active' : 'Switch';
+  if (dotCampus) dotCampus.textContent = isCampus ? 'Active' : 'Switch';
+  if (dotSensors) dotSensors.textContent = isSensors ? 'Active' : 'Switch';
 
   const dotTimer = document.getElementById('dotAutoTimerLabel');
   if (dotTimer) dotTimer.textContent = autoSwitchSeconds > 0 ? autoSwitchSeconds + 's' : 'Off';
@@ -4324,7 +5189,514 @@ switchTab = function(tabName, btnEl) {
   syncWorkspaceSwitcherUI();
 };
 
+
+// Gentle Ambient Scroll Parallax for Background Layer (without changing any content or stored data)
+(function initVisualPolishParallax() {
+  let ticking = false;
+  function updateParallax() {
+    ticking = false;
+    const scrollY = window.scrollY || window.pageYOffset || 0;
+    const py = Math.max(-18, Math.min(18, -scrollY * 0.035));
+    document.body.style.setProperty('--bg-py', py.toFixed(1) + 'px');
+  }
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(updateParallax);
+    }
+  }, { passive: true });
+})();
+
 // Bento Dot-Matrix & Liquid Wave CSS Animations Active
+
+// GATE EE Prep Mode State (isolated under beu_gate_ee_v1)
+const DEFAULT_GATE_SUBJECTS = [
+  { id: 'g_ps', name: 'Power Systems', totalTopics: 6, doneTopics: 0, questions: 0 },
+  { id: 'g_pe', name: 'Power Electronics', totalTopics: 5, doneTopics: 0, questions: 0 },
+  { id: 'g_em', name: 'Electrical Machines', totalTopics: 6, doneTopics: 0, questions: 0 },
+  { id: 'g_ec', name: 'Electrical Circuits', totalTopics: 5, doneTopics: 0, questions: 0 },
+  { id: 'g_cs', name: 'Control Systems', totalTopics: 5, doneTopics: 0, questions: 0 },
+  { id: 'g_ss', name: 'Signals & Systems', totalTopics: 5, doneTopics: 0, questions: 0 },
+  { id: 'g_emf', name: 'Electromagnetic Fields', totalTopics: 4, doneTopics: 0, questions: 0 },
+  { id: 'g_meas', name: 'Measurements', totalTopics: 4, doneTopics: 0, questions: 0 },
+  { id: 'g_ade', name: 'Analog & Digital Electronics', totalTopics: 6, doneTopics: 0, questions: 0 },
+  { id: 'g_math', name: 'Engineering Mathematics', totalTopics: 5, doneTopics: 0, questions: 0 }
+];
+
+let gateState = JSON.parse(localStorage.getItem('beu_gate_ee_v1')) || {
+  subjects: DEFAULT_GATE_SUBJECTS
+};
+
+function saveGateState() {
+  localStorage.setItem('beu_gate_ee_v1', JSON.stringify(gateState));
+}
+
+function addGateTopic(id) {
+  triggerHaptic(10);
+  const sub = gateState.subjects.find(s => s.id === id);
+  if (!sub) return;
+  if (sub.doneTopics < sub.totalTopics) {
+    sub.doneTopics += 1;
+    saveGateState();
+    renderGatePrep();
+    showToast(`🎯 ${sub.name}: ${sub.doneTopics}/${sub.totalTopics} topics`);
+  }
+}
+
+function addGateQuestions(id, count = 10) {
+  triggerHaptic(10);
+  const sub = gateState.subjects.find(s => s.id === id);
+  if (!sub) return;
+  sub.questions = (sub.questions || 0) + count;
+  saveGateState();
+  renderGatePrep();
+  showToast(`✍️ +${count} PYQs/MCQs logged for ${sub.name}`);
+}
+
+function resetGatePrep() {
+  if (confirm('Reset GATE EE topic completion and question counts to 0?')) {
+    gateState.subjects = DEFAULT_GATE_SUBJECTS.map(s => ({ ...s }));
+    saveGateState();
+    renderGatePrep();
+    showToast('🔄 GATE EE prep reset');
+  }
+}
+
+
+function ensureGatePyqState() {
+  if (!Array.isArray(gateState.pyqs)) {
+    gateState.pyqs = [];
+  }
+}
+
+function addGatePyqEntry() {
+  ensureGatePyqState();
+  const subj = (document.getElementById('gatePyqSubject') && document.getElementById('gatePyqSubject').value) || 'Power Systems';
+  const yr = (document.getElementById('gatePyqYear') && document.getElementById('gatePyqYear').value.trim()) || 'GATE PYQ';
+  const qTxt = (document.getElementById('gatePyqText') && document.getElementById('gatePyqText').value.trim()) || '';
+  const ansTxt = (document.getElementById('gatePyqAnswer') && document.getElementById('gatePyqAnswer').value.trim()) || '';
+
+  if (!qTxt) {
+    showToast('⚠️ Please enter or paste a question first');
+    return;
+  }
+
+  triggerHaptic(10);
+  gateState.pyqs.unshift({
+    id: 'pyq_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+    subject: subj,
+    year: yr,
+    question: qTxt,
+    answer: ansTxt
+  });
+
+  const subObj = gateState.subjects.find(s => s.name === subj);
+  if (subObj) {
+    subObj.questions = (subObj.questions || 0) + 1;
+  }
+
+  if (document.getElementById('gatePyqText')) document.getElementById('gatePyqText').value = '';
+  if (document.getElementById('gatePyqAnswer')) document.getElementById('gatePyqAnswer').value = '';
+  saveGateState();
+  renderGatePrep();
+  showToast('📌 Saved PYQ to GATE EE Prep');
+}
+
+function handleGatePyqFileUpload(event) {
+  const file = event && event.target && event.target.files && event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    ensureGatePyqState();
+    const raw = String((e && e.target && e.target.result) || '').trim();
+    if (!raw) {
+      showToast('⚠️ Selected file is empty');
+      return;
+    }
+
+    let addedCount = 0;
+    const subj = (document.getElementById('gatePyqSubject') && document.getElementById('gatePyqSubject').value) || 'Power Systems';
+    const yr = (document.getElementById('gatePyqYear') && document.getElementById('gatePyqYear').value.trim()) || file.name;
+
+    try {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        parsed.forEach(item => {
+          if (item && typeof item.question === 'string' && item.question.trim()) {
+            gateState.pyqs.unshift({
+              id: 'pyq_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+              subject: item.subject || subj,
+              year: item.year || yr,
+              question: item.question.trim(),
+              answer: item.answer ? String(item.answer).trim() : ''
+            });
+            addedCount++;
+          }
+        });
+      }
+    } catch {
+      const blocks = raw.split(/\n\s*\n/).map(b => b.trim()).filter(Boolean);
+      blocks.forEach(blk => {
+        gateState.pyqs.unshift({
+          id: 'pyq_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+          subject: subj,
+          year: yr,
+          question: blk,
+          answer: ''
+        });
+        addedCount++;
+      });
+    }
+
+    if (addedCount > 0) {
+      const subObj = gateState.subjects.find(s => s.name === subj);
+      if (subObj) {
+        subObj.questions = (subObj.questions || 0) + addedCount;
+      }
+      saveGateState();
+      renderGatePrep();
+      showToast(`✅ Imported ${addedCount} PYQ${addedCount === 1 ? '' : 's'}`);
+    } else {
+      showToast('❌ No valid questions found in file');
+    }
+    event.target.value = '';
+  };
+  reader.readAsText(file);
+}
+
+function deleteGatePyq(id) {
+  ensureGatePyqState();
+  gateState.pyqs = gateState.pyqs.filter(p => p.id !== id);
+  saveGateState();
+  renderGatePrep();
+  showToast('🗑️ PYQ removed');
+}
+
+function renderGatePyqList() {
+  ensureGatePyqState();
+  const badge = document.getElementById('gatePyqCountBadge');
+  if (badge) badge.textContent = `${gateState.pyqs.length} Saved PYQ${gateState.pyqs.length === 1 ? '' : 's'}`;
+
+  const listWrap = document.getElementById('gatePyqListContainer');
+  if (!listWrap) return;
+  if (gateState.pyqs.length === 0) {
+    listWrap.innerHTML = `<div style="margin-top:10px; font-size:12px; color:var(--bento-ink-soft); font-weight:600;">No previous year questions uploaded yet.</div>`;
+    return;
+  }
+
+  listWrap.innerHTML = gateState.pyqs.slice(0, 25).map(p => `
+    <div class="gate-pyq-item">
+      <div class="gate-pyq-head">
+        <span class="sub-code">${p.subject} • ${p.year}</span>
+        <button class="sh-del" onclick="deleteGatePyq('${p.id}')" title="Delete PYQ">🗑️</button>
+      </div>
+      <div class="gate-pyq-q">${p.question}</div>
+      ${p.answer ? `<div class="gate-pyq-ans">Ans: ${p.answer}</div>` : ''}
+    </div>
+  `).join('');
+}
+
+function renderGatePrep() {
+  const wrap = document.getElementById('gateSubjectsContainer');
+  if (!wrap) return;
+  let totalMod = 0, doneMod = 0, totalQ = 0;
+  gateState.subjects.forEach(s => {
+    totalMod += s.totalTopics;
+    doneMod += s.doneTopics;
+    totalQ += (s.questions || 0);
+  });
+  const pct = totalMod > 0 ? Math.round((doneMod / totalMod) * 100) : 0;
+
+  const modEl = document.getElementById('gateModVal');
+  const qEl = document.getElementById('gateQVal');
+  const pctEl = document.getElementById('gatePctVal');
+  if (modEl) modEl.textContent = `${doneMod}/${totalMod}`;
+  if (qEl) qEl.textContent = String(totalQ);
+  if (pctEl) pctEl.textContent = `${pct}%`;
+
+  renderGatePyqList();
+  wrap.innerHTML = gateState.subjects.map(s => {
+    const subPct = s.totalTopics > 0 ? Math.round((s.doneTopics / s.totalTopics) * 100) : 0;
+    return `
+      <div class="gate-sub-card">
+        <div class="gate-sub-top">
+          <div>
+            <div class="gate-sub-name">${s.name}</div>
+            <div class="gate-sub-meta">${s.doneTopics}/${s.totalTopics} Topics (${subPct}%) • ${s.questions || 0} Questions</div>
+          </div>
+          <div class="btn-group">
+            <button class="act-btn btn-present" onclick="addGateTopic('${s.id}')">+1 Topic</button>
+            <button class="act-btn btn-undo" onclick="addGateQuestions('${s.id}', 10)">+10 Qs</button>
+          </div>
+        </div>
+        <div class="progress-track" style="margin-bottom:0;">
+          <div class="progress-fill" style="width:${subPct}%; background:var(--tab-accent);"></div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+
+// Campus Utility & ESP32 Sensor Monitor Modes (isolated under beu_campus_util_v1 and beu_sensor_mon_v1)
+const DEFAULT_CAMPUS_TASKS = [
+  { id: 'c1', title: 'Carry Practical Record & Lab Manual to DH-02', done: false },
+  { id: 'c2', title: 'Check Group G1/G2 Lab Slot Before 11:00 AM', done: false },
+  { id: 'c3', title: 'Sync Backup JSON Note After Weekly Attendance Update', done: false }
+];
+
+let campusState = JSON.parse(localStorage.getItem('beu_campus_util_v1')) || {
+  tasks: DEFAULT_CAMPUS_TASKS
+};
+
+function saveCampusState() {
+  localStorage.setItem('beu_campus_util_v1', JSON.stringify(campusState));
+}
+
+function addCampusTask() {
+  const input = document.getElementById('campusTaskInput');
+  if (!input) return;
+  const txt = input.value.trim();
+  if (!txt) {
+    showToast('⚠️ Enter a task first');
+    return;
+  }
+  triggerHaptic(10);
+  campusState.tasks.unshift({
+    id: 'camp_' + Date.now(),
+    title: txt,
+    done: false
+  });
+  input.value = '';
+  saveCampusState();
+  renderCampusUtility();
+  showToast('🎒 Added to Campus Utility');
+}
+
+function toggleCampusTask(id) {
+  triggerHaptic(8);
+  const t = campusState.tasks.find(x => x.id === id);
+  if (!t) return;
+  t.done = !t.done;
+  saveCampusState();
+  renderCampusUtility();
+}
+
+function deleteCampusTask(id) {
+  campusState.tasks = campusState.tasks.filter(x => x.id !== id);
+  saveCampusState();
+  renderCampusUtility();
+  showToast('🗑️ Task removed');
+}
+
+function clearCompletedCampusTasks() {
+  campusState.tasks = campusState.tasks.filter(x => !x.done);
+  saveCampusState();
+  renderCampusUtility();
+  showToast('✨ Cleared completed tasks');
+}
+
+function renderCampusUtility() {
+  const wrap = document.getElementById('campusTasksContainer');
+  if (!wrap) return;
+  const total = campusState.tasks.length;
+  const done = campusState.tasks.filter(x => x.done).length;
+  const left = total - done;
+
+  const doneEl = document.getElementById('campusDoneVal');
+  const leftEl = document.getElementById('campusLeftVal');
+  if (doneEl) doneEl.textContent = `${done}/${total}`;
+  if (leftEl) leftEl.textContent = String(left);
+
+  if (total === 0) {
+    wrap.innerHTML = `<div class="empty-state"><div style="font-size:24px; margin-bottom:6px;">🎒</div><div style="font-weight:800;">No Campus Tasks Yet</div><p style="font-size:12px; color:var(--bento-ink-soft);">Add a task above to keep track of files, lab items, or reminders.</p></div>`;
+    return;
+  }
+
+  wrap.innerHTML = campusState.tasks.map(t => `
+    <div class="campus-task-row ${t.done ? 'done' : ''}">
+      <div class="campus-task-left" onclick="toggleCampusTask('${t.id}')">
+        <input type="checkbox" ${t.done ? 'checked' : ''} style="width:18px; height:18px; accent-color:var(--tab-accent); pointer-events:none;">
+        <span class="campus-task-title" style="font-size:13.5px; font-weight:700; word-break:break-word;">${t.title}</span>
+      </div>
+      <button class="sh-del" onclick="deleteCampusTask('${t.id}')" title="Delete">🗑️</button>
+    </div>
+  `).join('');
+}
+
+let sensorState = JSON.parse(localStorage.getItem('beu_sensor_mon_v1')) || {
+  tempC: 26.4,
+  humidity: 58,
+  voltageV: 231.5,
+  currentA: 1.85,
+  lastSample: '--:--'
+};
+
+function saveSensorState() {
+  localStorage.setItem('beu_sensor_mon_v1', JSON.stringify(sensorState));
+}
+
+async function sampleSensorTelemetry() {
+  triggerHaptic(10);
+  const nowStr = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+  const baseUrl = (typeof shState !== 'undefined' && shState.espUrl) ? shState.espUrl.replace(/\/$/, '') : '';
+
+  if (baseUrl) {
+    try {
+      const res = await fetch(`${baseUrl}/sensors`);
+      if (res.ok) {
+        const data = await res.json();
+        if (typeof data.temp === 'number') sensorState.tempC = data.temp;
+        if (typeof data.humidity === 'number') sensorState.humidity = data.humidity;
+        if (typeof data.voltage === 'number') sensorState.voltageV = data.voltage;
+        if (typeof data.current === 'number') sensorState.currentA = data.current;
+      }
+    } catch {}
+  } else {
+    sensorState.tempC = Number((25.5 + Math.random() * 3.5).toFixed(1));
+    sensorState.humidity = Math.round(52 + Math.random() * 16);
+    sensorState.voltageV = Number((228 + Math.random() * 8).toFixed(1));
+    const activeW = (typeof shState !== 'undefined')
+      ? shState.devices.reduce((acc, d) => acc + calcShWatts(d), 0)
+      : 180;
+    sensorState.currentA = Number((activeW / Math.max(180, sensorState.voltageV)).toFixed(2));
+  }
+
+  sensorState.lastSample = nowStr;
+  saveSensorState();
+  renderSensorMonitor();
+  showToast('📡 Sensor telemetry updated');
+}
+
+function renderSensorMonitor() {
+  const grid = document.getElementById('sensorCardsGrid');
+  if (!grid) return;
+
+  const hasEsp = typeof shState !== 'undefined' && !!shState.espUrl;
+  const srcEl = document.getElementById('sensorSourceLabel');
+  const nodeEl = document.getElementById('sensorNodeStatus');
+  const syncEl = document.getElementById('sensorLastSync');
+  if (srcEl) srcEl.textContent = hasEsp ? `ESP32 • ${shState.espUrl.replace(/^https?:\/\//, '')}` : 'Local Telemetry Simulator';
+  if (nodeEl) nodeEl.textContent = hasEsp ? 'ESP32 Link' : 'Simulated';
+  if (syncEl) syncEl.textContent = sensorState.lastSample || '--:--';
+
+  const cards = [
+    { icon: '🌡️', label: 'Ambient Temp', val: `${sensorState.tempC} °C`, sub: 'DHT22 / DS18B20' },
+    { icon: '💧', label: 'Relative Humidity', val: `${sensorState.humidity} %`, sub: 'Indoor Air Sensor' },
+    { icon: '⚡', label: 'Supply Voltage', val: `${sensorState.voltageV} V`, sub: 'AC Mains Bus' },
+    { icon: '🔌', label: 'Estimated Current', val: `${sensorState.currentA} A`, sub: 'Active Load Draw' }
+  ];
+
+  grid.innerHTML = cards.map(c => `
+    <div class="sensor-card">
+      <div style="font-size:20px;">${c.icon}</div>
+      <div class="sensor-val">${c.val}</div>
+      <div style="font-weight:800; font-size:13.5px;">${c.label}</div>
+      <div style="font-size:11px; color:var(--bento-ink-soft); font-weight:600; margin-top:2px;">${c.sub}</div>
+    </div>
+  `).join('');
+}
+
+
+// Unified All-Modes Overview (default landing view showing summary of all modes)
+function renderAllModesOverview() {
+  const grid = document.getElementById('overviewCardsGrid');
+  if (!grid) return;
+
+  let attDone = 0, attTot = 0;
+  (appState.subjects || []).forEach(s => {
+    attDone += Number(s.attended || 0);
+    attTot += Number(s.total || 0);
+  });
+  const attPct = attTot > 0 ? ((attDone / attTot) * 100).toFixed(1) + '%' : '0%';
+
+  const bioPres = Number(appState.biometricDaysPresent || 0);
+  const bioTot = Number(appState.biometricTotalWorkingDays || 0);
+  const bioPct = bioTot > 0 ? ((bioPres / bioTot) * 100).toFixed(1) + '%' : '0%';
+
+  let sylDone = 0, sylTot = 0;
+  SYLLABUS_DATA.forEach(sub => {
+    sub.units.forEach((_, idx) => {
+      sylTot++;
+      if (appState.completedUnits && appState.completedUnits[`${sub.id}_${idx}`]) sylDone++;
+    });
+  });
+
+  const shDevs = (typeof shState !== 'undefined' && Array.isArray(shState.devices)) ? shState.devices : [];
+  const shActive = shDevs.filter(d => d.on).length;
+  const shWatts = shDevs.reduce((acc, d) => acc + calcShWatts(d), 0);
+
+  const gSubs = (typeof gateState !== 'undefined' && Array.isArray(gateState.subjects)) ? gateState.subjects : [];
+  const gDone = gSubs.reduce((acc, s) => acc + Number(s.doneTopics || 0), 0);
+  const gTot = gSubs.reduce((acc, s) => acc + Number(s.totalTopics || 0), 0);
+  const gPct = gTot > 0 ? Math.round((gDone / gTot) * 100) + '%' : '0%';
+  const pyqCount = (typeof gateState !== 'undefined' && Array.isArray(gateState.pyqs)) ? gateState.pyqs.length : 0;
+
+  const cTasks = (typeof campusState !== 'undefined' && Array.isArray(campusState.tasks)) ? campusState.tasks : [];
+  const cDone = cTasks.filter(t => t.done).length;
+
+  const sTemp = (typeof sensorState !== 'undefined' && sensorState.tempC != null) ? sensorState.tempC + ' °C' : '--';
+  const sVolt = (typeof sensorState !== 'undefined' && sensorState.voltageV != null) ? sensorState.voltageV + ' V' : '--';
+
+  const topCls = document.getElementById('ovClassesStat');
+  const topHome = document.getElementById('ovHomeStat');
+  const topGate = document.getElementById('ovGateStat');
+  if (topCls) topCls.textContent = `${attDone}/${attTot}`;
+  if (topHome) topHome.textContent = `${shActive}/${shDevs.length}`;
+  if (topGate) topGate.textContent = gPct;
+
+  const cards = [
+    {
+      mode: 'tracker',
+      icon: '🎓',
+      metric: attPct,
+      title: 'BEU 5th Sem EE Tracker',
+      sub: `Classes ${attDone}/${attTot} • Biometric ${bioPres}/${bioTot} (${bioPct}) • Syllabus ${sylDone}/${sylTot}`
+    },
+    {
+      mode: 'home',
+      icon: '🏠',
+      metric: `${shActive}/${shDevs.length} ON`,
+      title: 'Smart IoT Home Hub',
+      sub: `Active appliances & live load ${shWatts} W across rooms`
+    },
+    {
+      mode: 'gate',
+      icon: '🎯',
+      metric: gPct,
+      title: 'GATE EE & PSU Prep',
+      sub: `${gDone}/${gTot} core topics completed • ${pyqCount} saved PYQs`
+    },
+    {
+      mode: 'campus',
+      icon: '🎒',
+      metric: `${cDone}/${cTasks.length}`,
+      title: 'Campus & Daily Utility',
+      sub: 'Checklist, lab reminders & daily campus utility items'
+    },
+    {
+      mode: 'sensors',
+      icon: '📡',
+      metric: sTemp,
+      title: 'ESP32 / Sensor Monitor',
+      sub: `Supply ${sVolt} • Telemetry & live sensor readings`
+    }
+  ];
+
+  grid.innerHTML = cards.map(c => `
+    <button type="button" class="ov-mode-card" onclick="shiftWorkspace('${c.mode}')">
+      <div class="ov-mode-top">
+        <div class="ov-mode-icon">${c.icon}</div>
+        <span class="ov-mode-metric">${c.metric}</span>
+      </div>
+      <div>
+        <div class="ov-mode-title">${c.title}</div>
+        <div class="ov-mode-sub">${c.sub}</div>
+      </div>
+    </button>
+  `).join('');
+}
+
 function renderAll() {
   renderSubjects();
   renderTimetable();
@@ -4335,6 +5707,7 @@ function renderAll() {
 }
 
 applyTheme();
+updateNetworkStatusPill();
 renderAll();
 </script>
 </body>
