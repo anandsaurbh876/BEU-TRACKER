@@ -2130,9 +2130,123 @@
     background: var(--bento-tile);
   }
 
+
+  /* Hide 6th 'Home' tab inside Tracker mode so only the 5 BEU Tracker tabs show */
+  body[data-workspace="tracker"] .bottom-nav .nav-item:nth-of-type(6) {
+    display: none !important;
+  }
+  body[data-workspace="tracker"] .bottom-nav .nav-slider {
+    width: calc((100% - 12px) / 5);
+  }
+
+  /* Workspace Mode Isolation: Tracker vs Smart IoT Home */
+  body[data-workspace="home"] #heroCard,
+  body[data-workspace="home"] #nextClassBanner,
+  body[data-workspace="home"] #tab-attendance,
+  body[data-workspace="home"] #tab-timetable,
+  body[data-workspace="home"] #tab-syllabus,
+  body[data-workspace="home"] #tab-biometric,
+  body[data-workspace="home"] #tab-history,
+  body[data-workspace="home"] .bottom-nav {
+    display: none !important;
+  }
+
+  body[data-workspace="home"] {
+    padding-bottom: 104px;
+  }
+
+  body[data-workspace="home"] #tab-home {
+    display: block;
+    animation: sectionSmoothGlide 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  /* Bottom Room Dock inside Smart IoT Home matching the Attendance/Routine/Syllabus bottom bar style */
+  .sh-bottom-room-dock {
+    display: none;
+  }
+
+  body[data-workspace="home"] .sh-bottom-room-dock {
+    position: fixed;
+    bottom: 10px;
+    left: 12px;
+    right: 12px;
+    max-width: 656px;
+    margin: 0 auto;
+    z-index: 60;
+    background: color-mix(in srgb, var(--bento-card) 84%, transparent);
+    backdrop-filter: blur(28px) saturate(190%);
+    -webkit-backdrop-filter: blur(28px) saturate(190%);
+    border: 1px solid var(--bento-border);
+    border-radius: 28px;
+    box-shadow: 0 16px 38px -6px rgba(15, 23, 42, 0.24);
+    display: flex;
+    justify-content: space-around;
+    padding: 7px 6px;
+  }
+
+  .sh-nav-slider {
+    position: absolute;
+    top: 6px;
+    bottom: 6px;
+    left: 6px;
+    width: calc((100% - 12px) / 6);
+    border-radius: 22px;
+    background: var(--bento-tile);
+    border: 1px solid var(--bento-edge);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    transition: transform 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .sh-room-nav-btn {
+    border: none;
+    background: transparent;
+    color: var(--bento-ink-soft);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 9.8px;
+    font-weight: 700;
+    cursor: pointer;
+    flex: 1;
+    min-width: 0;
+    position: relative;
+    z-index: 1;
+    transition: color 0.22s ease;
+  }
+
+  .sh-room-nav-btn span:last-child {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+
+  .sh-room-pill {
+    width: 38px;
+    height: 26px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    transition: transform 0.28s cubic-bezier(0.34, 1.65, 0.64, 1);
+  }
+
+  .sh-room-nav-btn.active {
+    color: var(--tab-accent);
+  }
+
+  .sh-room-nav-btn.active .sh-room-pill {
+    transform: translateY(-2px) scale(1.15);
+  }
+
 </style>
 </head>
-<body data-active-tab="attendance">
+<body data-workspace="tracker" data-active-tab="attendance">
 
 <!-- INSTANT OFFLINE SVG/CSS SPLASH OVERLAY -->
 <div id="app-splash">
@@ -2480,26 +2594,32 @@
 
   <!-- TAB 6: SMART HOME EQUIPMENT CONTROL -->
   <section id="tab-home" class="tab-view">
-    <div class="section-header">
-      <h2 class="section-title">House Equipment Control</h2>
-      <div class="header-right-actions">
-        <button class="icon-btn" onclick="openShHardwareModal()" title="ESP32 / Wi-Fi Gateway">📡 Gateway</button>
-        <button class="add-sub-chip" onclick="openAddShModal()">+ Equipment</button>
+    <div class="hero-card" style="margin-bottom:12px; padding:18px 18px 20px; border-radius:26px;">
+      <div class="hero-orb-1"></div>
+      <div style="position:relative; z-index:2; display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+        <div>
+          <div class="hero-pill" style="margin-bottom:7px;"><span class="live-dot"></span> <span id="shConnPill">Interactive Simulator • Link ESP32 in Gateway</span></div>
+          <h2 class="hero-heading" style="font-size:20.5px; margin-bottom:3px;">Home Automation Control</h2>
+          <p class="hero-desc" style="margin-bottom:0; font-size:12px;">Control lights, fans, AC, geyser, and motor pump from one screen.</p>
+        </div>
+        <div class="header-right-actions">
+          <button class="icon-btn" onclick="openShHardwareModal()" title="ESP32 / Wi-Fi Gateway">📡 Gateway</button>
+          <button class="add-sub-chip" onclick="openAddShModal()">+ Device</button>
+        </div>
       </div>
-    </div>
-
-    <div class="sh-telemetry-strip">
-      <div class="sh-stat-box">
-        <div class="sh-stat-val" id="shActiveVal">0 / 0</div>
-        <div class="sh-stat-lbl">Active Load</div>
-      </div>
-      <div class="sh-stat-box">
-        <div class="sh-stat-val" id="shWattsVal">0 W</div>
-        <div class="sh-stat-lbl">Power Draw</div>
-      </div>
-      <div class="sh-stat-box">
-        <div class="sh-stat-val" id="shCostVal">₹0.00/h</div>
-        <div class="sh-stat-lbl">Est. Tariff</div>
+      <div class="hero-stats-row" style="position:relative; z-index:2; grid-template-columns:repeat(3, minmax(0, 1fr));">
+        <div class="mini-stat">
+          <div class="mini-stat-val" id="shActiveVal">0 / 0</div>
+          <div class="mini-stat-lbl">Active Devices</div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-val" id="shWattsVal">0 W</div>
+          <div class="mini-stat-lbl">Live Load</div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-val" id="shCostVal">₹0.00/hr</div>
+          <div class="mini-stat-lbl">Est. Tariff</div>
+        </div>
       </div>
     </div>
 
@@ -2510,8 +2630,11 @@
       <button class="sh-scene-btn danger" onclick="applyShScene('all_off')">🛑 All OFF</button>
     </div>
 
-    <div class="day-chips" id="shRoomsBar"></div>
     <div class="sh-grid" id="shDevicesGrid"></div>
+
+    <nav class="sh-bottom-room-dock" id="shBottomRoomDock" aria-label="House Rooms Navigation">
+      <div class="sh-nav-slider" id="shNavSlider"></div>
+    </nav>
   </section>
 
 </main>
@@ -3951,6 +4074,20 @@ function applyShScene(scene) {
   showToast('✨ Scene applied');
 }
 
+function selectSmartRoom(btnEl) {
+  if (!btnEl) return;
+  const rm = btnEl.getAttribute('data-room');
+  if (!rm) return;
+  shSelectedRoom = rm;
+  renderSmartHome();
+  const grid = document.getElementById('shDevicesGrid');
+  if (grid) {
+    grid.style.animation = 'none';
+    void grid.offsetWidth;
+    grid.style.animation = 'bentoSpringIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both';
+  }
+}
+
 function renderSmartHome() {
   let active = 0, watts = 0;
   shState.devices.forEach(d => {
@@ -3963,15 +4100,38 @@ function renderSmartHome() {
   const costEl = document.getElementById('shCostVal');
   if (actEl) actEl.textContent = `${active} / ${shState.devices.length}`;
   if (watEl) watEl.textContent = watts >= 1000 ? `${(watts/1000).toFixed(2)} kW` : `${watts} W`;
-  if (costEl) costEl.textContent = `₹${costHr.toFixed(2)}/h`;
+  if (costEl) costEl.textContent = `₹${costHr.toFixed(2)}/hr`;
+  const connPill = document.getElementById('shConnPill');
+  if (connPill) {
+    connPill.textContent = shState.espUrl
+      ? `ESP32 Linked (${shState.espUrl.replace(/^https?:\/\//, '')})`
+      : 'Interactive Simulator • Link ESP32 in Gateway';
+  }
 
-  const rooms = ['All', ...new Set(shState.devices.map(d => d.room))];
-  if (!rooms.includes(shSelectedRoom)) shSelectedRoom = 'All';
-  const roomsBar = document.getElementById('shRoomsBar');
-  if (roomsBar) {
-    roomsBar.innerHTML = rooms.map(r => `
-      <button class="day-chip ${r === shSelectedRoom ? 'active' : ''}" onclick="shSelectedRoom='${r}'; renderSmartHome();">${r}</button>
+  const roomDefs = [
+    { key: 'All', icon: '🏡', label: 'All' },
+    { key: 'Living Room', icon: '🛋️', label: 'Living' },
+    { key: 'Bedroom', icon: '🛏️', label: 'Bedroom' },
+    { key: 'Kitchen', icon: '🍳', label: 'Kitchen' },
+    { key: 'Bathroom', icon: '🚿', label: 'Bath' },
+    { key: 'Outdoor', icon: '🌿', label: 'Outdoor' }
+  ];
+  const extraRooms = [...new Set(shState.devices.map(d => d.room))]
+    .filter(r => !roomDefs.some(rd => rd.key === r))
+    .map(r => ({ key: r, icon: '🔌', label: r }));
+  const allRoomTabs = [...roomDefs, ...extraRooms];
+  if (!allRoomTabs.some(rt => rt.key === shSelectedRoom)) shSelectedRoom = 'All';
+
+  const dockEl = document.getElementById('shBottomRoomDock');
+  if (dockEl) {
+    const activeIdx = Math.max(0, allRoomTabs.findIndex(rt => rt.key === shSelectedRoom));
+    const buttonsHtml = allRoomTabs.map(rt => `
+      <button type="button" class="sh-room-nav-btn ${rt.key === shSelectedRoom ? 'active' : ''}" data-room="${rt.key}" title="${rt.key}" onclick="selectSmartRoom(this)">
+        <div class="sh-room-pill">${rt.icon}</div>
+        <span>${rt.label}</span>
+      </button>
     `).join('');
+    dockEl.innerHTML = `<div class="sh-nav-slider" id="shNavSlider" style="width:calc((100% - 12px) / ${allRoomTabs.length}); transform:translateX(${activeIdx * 100}%);"></div>` + buttonsHtml;
   }
 
   const list = shSelectedRoom === 'All' ? shState.devices : shState.devices.filter(d => d.room === shSelectedRoom);
@@ -4047,11 +4207,14 @@ document.addEventListener('click', (e) => {
 function shiftWorkspace(mode) {
   const navButtons = document.querySelectorAll('.nav-item');
   if (mode === 'home') {
+    document.body.setAttribute('data-workspace', 'home');
     switchTab('home', navButtons[5] || null);
-    showToast('🏠 Switched to Smart IoT Home Hub');
+    renderSmartHome();
+    showToast('🏠 Smart IoT Home Mode Active');
   } else {
+    document.body.setAttribute('data-workspace', 'tracker');
     switchTab('attendance', navButtons[0] || null);
-    showToast('🎓 Switched to BEU 5th Sem Tracker');
+    showToast('🎓 BEU 5th Sem Tracker Active');
   }
   syncWorkspaceSwitcherUI();
 }
@@ -4085,8 +4248,8 @@ function cycleAutoSwitchSeconds() {
 }
 
 function syncWorkspaceSwitcherUI() {
-  const activeTab = document.body.getAttribute('data-active-tab') || 'attendance';
-  const isHome = activeTab === 'home';
+  const wsMode = document.body.getAttribute('data-workspace') || 'tracker';
+  const isHome = wsMode === 'home';
 
   const titleEl = document.getElementById('headerAppTitle');
   const subEl = document.getElementById('headerAppSub');
