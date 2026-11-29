@@ -43,79 +43,239 @@
     --tab-accent: #3558C4;
   }
 
-  /* Dynamic Tab Mood Themes */
-  body[data-active-tab="attendance"] {
-    --tab-accent: #3558C4;
-    --hero-gradient: linear-gradient(125deg, #1E3FA3 0%, #4E2FA8 38%, #8F2B8A 72%, #0E7490 100%);
-  }
-  body[data-active-tab="timetable"] {
-    --tab-accent: #0284C7;
-    --hero-gradient: linear-gradient(125deg, #0369A1 0%, #0EA5E9 42%, #2563EB 78%, #1D4ED8 100%);
-  }
-  body[data-active-tab="syllabus"] {
-    --tab-accent: #7C3AED;
-    --hero-gradient: linear-gradient(125deg, #5B21B6 0%, #7C3AED 42%, #C026D3 78%, #6D28D9 100%);
-  }
-  body[data-active-tab="biometric"] {
-    --tab-accent: #059669;
-    --hero-gradient: linear-gradient(125deg, #065F46 0%, #059669 44%, #0D9488 78%, #047857 100%);
-  }
-  body[data-active-tab="history"] {
-    --tab-accent: #D97706;
-    --hero-gradient: linear-gradient(125deg, #9A3412 0%, #D97706 44%, #E11D48 78%, #B45309 100%);
+  /* BENTO-GRID GLASS & 3D ISOMETRIC TILES + SECTION-MATCHED AURORA CIRCUIT BACKGROUND */
+  body {
+    --bg-base: #EEF3FC;
+    --bg-grad-top: #EBF1FC;
+    --bg-grad-mid: #EEF4FD;
+    --bg-grad-bot: #E8F0FC;
+    --bg-glow-1: rgba(37, 99, 235, 0.16);
+    --bg-glow-2: rgba(99, 102, 241, 0.14);
+    --bg-glow-3: rgba(14, 165, 233, 0.14);
+    --bg-trace: rgba(37, 99, 235, 0.22);
+    --bg-pulse-1: #2563EB;
+    --bg-pulse-2: #6366F1;
+    --bg-dot: rgba(37, 99, 235, 0.14);
+    --bento-card: rgba(255, 255, 255, 0.84);
+    --bento-tile: rgba(238, 244, 255, 0.90);
+    --bento-ink: #0F172A;
+    --bento-ink-soft: #475569;
+    --bento-border: rgba(255, 255, 255, 0.92);
+    --bento-edge: rgba(37, 99, 235, 0.15);
+    --tab-accent: #2563EB;
+    --hero-gradient: linear-gradient(135deg, #0F172A 0%, #1E293B 45%, #1D4ED8 100%);
+    --card-shadow: 0 10px 28px -6px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    --card-shadow-hover: 0 20px 38px -8px rgba(37, 99, 235, 0.18), 0 6px 14px -3px rgba(15, 23, 42, 0.08);
+    --status-safe: #059669;
+    --status-safe-bg: #D1FAE5;
+    --status-warn: #D97706;
+    --status-warn-bg: #FEF3C7;
+    --status-danger: #E11D48;
+    --status-danger-bg: #FFE4E6;
   }
 
+  /* 1. ATTENDANCE TAB -> Royal Cobalt & Indigo */
+  body[data-active-tab="attendance"] {
+    --tab-accent: #2563EB;
+    --hero-gradient: linear-gradient(135deg, #0F172A 0%, #1E293B 45%, #1D4ED8 100%);
+    --bg-base: #EEF3FC;
+    --bg-grad-top: #EBF1FC;
+    --bg-grad-mid: #EEF4FD;
+    --bg-grad-bot: #E8F0FC;
+    --bg-glow-1: rgba(37, 99, 235, 0.17);
+    --bg-glow-2: rgba(99, 102, 241, 0.15);
+    --bg-glow-3: rgba(59, 130, 246, 0.15);
+    --bg-trace: rgba(37, 99, 235, 0.22);
+    --bg-pulse-1: #2563EB;
+    --bg-pulse-2: #6366F1;
+    --bg-dot: rgba(37, 99, 235, 0.14);
+    --bento-tile: rgba(238, 244, 255, 0.90);
+    --bento-edge: rgba(37, 99, 235, 0.15);
+  }
+
+  /* 2. ROUTINE / TIMETABLE TAB -> Sky Cyan & Cerulean */
+  body[data-active-tab="timetable"] {
+    --tab-accent: #0284C7;
+    --hero-gradient: linear-gradient(135deg, #0C4A6E 0%, #0369A1 48%, #0EA5E9 100%);
+    --bg-base: #E8F6FC;
+    --bg-grad-top: #E6F5FC;
+    --bg-grad-mid: #EAF7FD;
+    --bg-grad-bot: #E3F3FB;
+    --bg-glow-1: rgba(2, 132, 199, 0.17);
+    --bg-glow-2: rgba(14, 165, 233, 0.16);
+    --bg-glow-3: rgba(56, 189, 248, 0.16);
+    --bg-trace: rgba(2, 132, 199, 0.22);
+    --bg-pulse-1: #0284C7;
+    --bg-pulse-2: #38BDF8;
+    --bg-dot: rgba(2, 132, 199, 0.14);
+    --bento-tile: rgba(235, 248, 255, 0.90);
+    --bento-edge: rgba(2, 132, 199, 0.15);
+  }
+
+  /* 3. SYLLABUS TAB -> Violet & Amethyst */
+  body[data-active-tab="syllabus"] {
+    --tab-accent: #7C3AED;
+    --hero-gradient: linear-gradient(135deg, #1E1B4B 0%, #4C1D95 48%, #7C3AED 100%);
+    --bg-base: #F3EEFC;
+    --bg-grad-top: #F2ECFC;
+    --bg-grad-mid: #F5F0FD;
+    --bg-grad-bot: #EFE8FB;
+    --bg-glow-1: rgba(124, 58, 237, 0.17);
+    --bg-glow-2: rgba(168, 85, 247, 0.15);
+    --bg-glow-3: rgba(192, 132, 252, 0.16);
+    --bg-trace: rgba(124, 58, 237, 0.22);
+    --bg-pulse-1: #7C3AED;
+    --bg-pulse-2: #C084FC;
+    --bg-dot: rgba(124, 58, 237, 0.14);
+    --bento-tile: rgba(245, 238, 255, 0.90);
+    --bento-edge: rgba(124, 58, 237, 0.15);
+  }
+
+  /* 4. BIOMETRIC TAB -> Mint Emerald & Teal */
+  body[data-active-tab="biometric"] {
+    --tab-accent: #059669;
+    --hero-gradient: linear-gradient(135deg, #064E3B 0%, #047857 48%, #10B981 100%);
+    --bg-base: #EAF5F3;
+    --bg-grad-top: #E8F4F8;
+    --bg-grad-mid: #E7F5F0;
+    --bg-grad-bot: #E5F4F2;
+    --bg-glow-1: rgba(16, 185, 129, 0.17);
+    --bg-glow-2: rgba(13, 148, 136, 0.15);
+    --bg-glow-3: rgba(52, 211, 153, 0.16);
+    --bg-trace: rgba(13, 148, 136, 0.22);
+    --bg-pulse-1: #059669;
+    --bg-pulse-2: #14B8A6;
+    --bg-dot: rgba(13, 148, 136, 0.14);
+    --bento-tile: rgba(236, 248, 246, 0.90);
+    --bento-edge: rgba(13, 148, 136, 0.15);
+  }
+
+  /* 5. HISTORY TAB -> Warm Amber & Sunset Orange */
+  body[data-active-tab="history"] {
+    --tab-accent: #EA580C;
+    --hero-gradient: linear-gradient(135deg, #18181B 0%, #7C2D12 48%, #EA580C 100%);
+    --bg-base: #FCF2EA;
+    --bg-grad-top: #FCF1E8;
+    --bg-grad-mid: #FDF4EC;
+    --bg-grad-bot: #FBECE3;
+    --bg-glow-1: rgba(234, 88, 12, 0.17);
+    --bg-glow-2: rgba(245, 158, 11, 0.15);
+    --bg-glow-3: rgba(251, 146, 60, 0.16);
+    --bg-trace: rgba(234, 88, 12, 0.22);
+    --bg-pulse-1: #EA580C;
+    --bg-pulse-2: #F59E0B;
+    --bg-dot: rgba(234, 88, 12, 0.14);
+    --bento-tile: rgba(255, 244, 235, 0.90);
+    --bento-edge: rgba(234, 88, 12, 0.15);
+  }
+
+  /* DARK MODE BASE + SECTION-MATCHED DARK AURORA & CIRCUIT COLORS */
   [data-theme="dark"] {
-    --md-sys-color-primary: #A9C2FF;
-    --md-sys-color-on-primary: #002A78;
-    --md-sys-color-primary-container: #1B3F94;
-    --md-sys-color-on-primary-container: #DCE3FF;
-    --md-sys-color-secondary: #BCC6E2;
-    --md-sys-color-secondary-container: #36415C;
-    --md-sys-color-on-secondary-container: #DCE3FA;
-    --md-sys-color-tertiary: #EAB5F2;
-    --md-sys-color-tertiary-container: #5F3667;
-    --md-sys-color-on-tertiary-container: #FDD6FF;
-    --md-sys-color-surface: #070A12;
-    --md-sys-color-surface-container-lowest: rgba(18, 24, 39, 0.86);
-    --md-sys-color-surface-container-low: #141B2D;
-    --md-sys-color-surface-container: #1A2238;
-    --md-sys-color-surface-container-high: #232D48;
-    --md-sys-color-on-surface: #E6E9F5;
-    --md-sys-color-on-surface-variant: #B7C0D8;
-    --md-sys-color-outline: #8892AE;
-    --md-sys-color-outline-variant: rgba(74, 88, 128, 0.45);
-    --status-safe: #4EE89E;
-    --status-safe-bg: rgba(7, 141, 82, 0.26);
-    --status-warn: #FFBA49;
-    --status-warn-bg: rgba(184, 107, 0, 0.28);
-    --status-danger: #FF8F98;
-    --status-danger-bg: rgba(194, 24, 37, 0.28);
-    --card-shadow: 0 14px 36px -6px rgba(0, 0, 0, 0.65);
-    --card-shadow-hover: 0 22px 46px -8px rgba(169, 194, 255, 0.22);
-    --accent-glow: rgba(169, 194, 255, 0.26);
-    --glass-border: rgba(255, 255, 255, 0.09);
+    --bg-base: #090B10;
+    --bg-grad-top: #070A12;
+    --bg-grad-mid: #090D16;
+    --bg-grad-bot: #070B12;
+    --bento-card: rgba(20, 24, 34, 0.78);
+    --bento-tile: rgba(28, 34, 48, 0.85);
+    --bento-ink: #F8FAFC;
+    --bento-ink-soft: #94A3B8;
+    --bento-border: rgba(255, 255, 255, 0.11);
+    --bento-edge: rgba(255, 255, 255, 0.09);
+    --md-sys-color-primary: #60A5FA;
+    --md-sys-color-on-primary: #090B10;
+    --md-sys-color-primary-container: #1E3A8A;
+    --md-sys-color-on-primary-container: #DBEAFE;
+    --md-sys-color-secondary: #CBD5E1;
+    --md-sys-color-secondary-container: #1E293B;
+    --md-sys-color-on-secondary-container: #F1F5F9;
+    --md-sys-color-surface: #090B10;
+    --md-sys-color-surface-container-lowest: rgba(20, 24, 34, 0.78);
+    --md-sys-color-surface-container-low: #141822;
+    --md-sys-color-surface-container: #1C2230;
+    --md-sys-color-surface-container-high: #262E40;
+    --md-sys-color-on-surface: #F8FAFC;
+    --md-sys-color-on-surface-variant: #94A3B8;
+    --md-sys-color-outline: #64748B;
+    --md-sys-color-outline-variant: rgba(255, 255, 255, 0.12);
+    --card-shadow: 0 14px 34px -6px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    --card-shadow-hover: 0 22px 46px -8px rgba(96, 165, 250, 0.22);
+    --status-safe: #34D399;
+    --status-safe-bg: rgba(16, 185, 129, 0.22);
+    --status-warn: #FBBF24;
+    --status-warn-bg: rgba(245, 158, 11, 0.24);
+    --status-danger: #FB7185;
+    --status-danger-bg: rgba(244, 63, 94, 0.24);
+    --bg-dot: rgba(255, 255, 255, 0.08);
   }
 
   [data-theme="dark"][data-active-tab="attendance"] {
-    --tab-accent: #A9C2FF;
-    --hero-gradient: linear-gradient(125deg, #0E1F54 0%, #2C176B 40%, #591659 74%, #0B4659 100%);
+    --tab-accent: #60A5FA;
+    --hero-gradient: linear-gradient(135deg, #0B0F19 0%, #172038 48%, #1E3A8A 100%);
+    --bg-grad-top: #070B14;
+    --bg-grad-mid: #090F1C;
+    --bg-grad-bot: #070B14;
+    --bg-glow-1: rgba(59, 130, 246, 0.18);
+    --bg-glow-2: rgba(99, 102, 241, 0.15);
+    --bg-glow-3: rgba(96, 165, 250, 0.16);
+    --bg-trace: rgba(96, 165, 250, 0.24);
+    --bg-pulse-1: #60A5FA;
+    --bg-pulse-2: #818CF8;
   }
+
   [data-theme="dark"][data-active-tab="timetable"] {
     --tab-accent: #38BDF8;
-    --hero-gradient: linear-gradient(125deg, #082F49 0%, #0369A1 44%, #1E3A8A 78%, #0C4A6E 100%);
+    --hero-gradient: linear-gradient(135deg, #082F49 0%, #0C4A6E 48%, #0284C7 100%);
+    --bg-grad-top: #060D14;
+    --bg-grad-mid: #08131D;
+    --bg-grad-bot: #060D14;
+    --bg-glow-1: rgba(14, 165, 233, 0.18);
+    --bg-glow-2: rgba(56, 189, 248, 0.16);
+    --bg-glow-3: rgba(2, 132, 199, 0.16);
+    --bg-trace: rgba(56, 189, 248, 0.24);
+    --bg-pulse-1: #38BDF8;
+    --bg-pulse-2: #0EA5E9;
   }
+
   [data-theme="dark"][data-active-tab="syllabus"] {
     --tab-accent: #C084FC;
-    --hero-gradient: linear-gradient(125deg, #2E1065 0%, #581C87 44%, #701A75 78%, #3B0764 100%);
+    --hero-gradient: linear-gradient(135deg, #1E1B4B 0%, #3B0764 48%, #6D28D9 100%);
+    --bg-grad-top: #0B0814;
+    --bg-grad-mid: #100B1D;
+    --bg-grad-bot: #0B0814;
+    --bg-glow-1: rgba(168, 85, 247, 0.18);
+    --bg-glow-2: rgba(192, 132, 252, 0.16);
+    --bg-glow-3: rgba(124, 58, 237, 0.16);
+    --bg-trace: rgba(192, 132, 252, 0.24);
+    --bg-pulse-1: #C084FC;
+    --bg-pulse-2: #A855F7;
   }
+
   [data-theme="dark"][data-active-tab="biometric"] {
     --tab-accent: #34D399;
-    --hero-gradient: linear-gradient(125deg, #022C22 0%, #065F46 44%, #115E59 78%, #064E3B 100%);
+    --hero-gradient: linear-gradient(135deg, #022C22 0%, #064E3B 48%, #059669 100%);
+    --bg-grad-top: #06100E;
+    --bg-grad-mid: #081714;
+    --bg-grad-bot: #06100E;
+    --bg-glow-1: rgba(16, 185, 129, 0.18);
+    --bg-glow-2: rgba(20, 184, 166, 0.16);
+    --bg-glow-3: rgba(52, 211, 153, 0.16);
+    --bg-trace: rgba(52, 211, 153, 0.24);
+    --bg-pulse-1: #34D399;
+    --bg-pulse-2: #2DD4BF;
   }
+
   [data-theme="dark"][data-active-tab="history"] {
-    --tab-accent: #FBBF24;
-    --hero-gradient: linear-gradient(125deg, #431407 0%, #7C2D12 44%, #881337 78%, #451A03 100%);
+    --tab-accent: #FB923C;
+    --hero-gradient: linear-gradient(135deg, #18181B 0%, #431407 48%, #C2410C 100%);
+    --bg-grad-top: #120B07;
+    --bg-grad-mid: #190F09;
+    --bg-grad-bot: #120B07;
+    --bg-glow-1: rgba(249, 115, 22, 0.18);
+    --bg-glow-2: rgba(245, 158, 11, 0.16);
+    --bg-glow-3: rgba(251, 146, 60, 0.16);
+    --bg-trace: rgba(251, 146, 60, 0.24);
+    --bg-pulse-1: #FB923C;
+    --bg-pulse-2: #FBBF24;
   }
 
   * {
@@ -127,11 +287,11 @@
 
   body {
     font-family: 'Plus Jakarta Sans', sans-serif;
-    background-color: var(--md-sys-color-surface);
-    color: var(--md-sys-color-on-surface);
+    background-color: var(--bg-base);
+    color: var(--bento-ink);
     min-height: 100vh;
-    padding-bottom: 102px;
-    transition: background-color 0.4s ease, color 0.4s ease;
+    padding-bottom: 104px;
+    transition: background-color 0.45s ease, color 0.35s ease;
     overflow-x: hidden;
     position: relative;
   }
@@ -228,118 +388,138 @@
     letter-spacing: 0.3px;
   }
 
-  /* 3-Phase Electrical PCB Circuit, Phasor Rings & Live Energy Canvas */
+  /* SECTION-MATCHED AURORA CIRCUIT + BENTO DOT-MATRIX & 3D ISOMETRIC GLASS LAYER */
   .bg-graphics-layer {
     position: fixed;
     inset: 0;
     pointer-events: none;
     z-index: 0;
     overflow: hidden;
+    background:
+      radial-gradient(circle at 12% 14%, var(--bg-glow-1) 0%, transparent 46%),
+      radial-gradient(circle at 88% 22%, var(--bg-glow-2) 0%, transparent 48%),
+      radial-gradient(circle at 82% 84%, var(--bg-glow-3) 0%, transparent 50%),
+      radial-gradient(circle at 18% 82%, var(--bg-glow-2) 0%, transparent 46%),
+      linear-gradient(180deg, var(--bg-grad-top) 0%, var(--bg-grad-mid) 50%, var(--bg-grad-bot) 100%);
+    transition: background 0.55s ease;
   }
 
-  .bg-circuit-svg {
+  .bg-dot-overlay {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(var(--bg-dot) 1.2px, transparent 1.2px);
+    background-size: 20px 20px;
+  }
+
+  .bg-mint-circuit {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
-    opacity: 0.55;
-    transition: opacity 0.4s ease;
-  }
-
-  [data-theme="dark"] .bg-circuit-svg {
     opacity: 0.72;
   }
 
-  .circuit-trace {
+  .mint-trace {
     fill: none;
-    stroke: color-mix(in srgb, var(--tab-accent) 20%, transparent);
+    stroke: var(--bg-trace);
     stroke-width: 1.5;
     stroke-linecap: round;
     stroke-linejoin: round;
     transition: stroke 0.5s ease;
   }
 
-  .circuit-pulse {
+  .mint-pulse {
     fill: none;
-    stroke: var(--tab-accent);
-    stroke-width: 2.2;
+    stroke: var(--bg-pulse-1);
+    stroke-width: 2.3;
     stroke-linecap: round;
-    stroke-dasharray: 45 240;
-    opacity: 0.55;
-    animation: traceFlow 7s linear infinite;
+    stroke-dasharray: 44 240;
+    opacity: 0.65;
+    animation: mintTraceFlow 7.2s linear infinite;
     transition: stroke 0.5s ease;
   }
 
-  .circuit-pulse.delay-1 {
-    animation-delay: -2.5s;
-    animation-duration: 8.5s;
+  .mint-pulse.delay-1 {
+    stroke: var(--bg-pulse-2);
+    animation-delay: -3.2s;
+    animation-duration: 8.8s;
   }
 
-  .circuit-pulse.delay-2 {
-    animation-delay: -5s;
-    animation-duration: 9.5s;
-  }
-
-  @keyframes traceFlow {
-    0% { stroke-dashoffset: 285; }
+  @keyframes mintTraceFlow {
+    0% { stroke-dashoffset: 284; }
     100% { stroke-dashoffset: 0; }
   }
 
-  .circuit-node {
-    fill: color-mix(in srgb, var(--tab-accent) 32%, transparent);
+  .mint-node {
+    fill: var(--bg-trace);
     transition: fill 0.5s ease;
   }
 
-  .phasor-ring-1 {
+  .mint-phasor-ring {
     position: absolute;
-    top: -110px;
-    right: -110px;
-    width: 340px;
-    height: 340px;
+    bottom: 65px;
+    left: -135px;
+    width: 360px;
+    height: 360px;
     border-radius: 50%;
-    border: 1.5px dashed color-mix(in srgb, var(--tab-accent) 26%, transparent);
-    animation: spinSlow 36s linear infinite;
+    border: 1.5px dotted var(--bg-trace);
+    animation: spinSlow 42s linear infinite;
     transition: border-color 0.5s ease;
   }
 
-  .phasor-ring-2 {
+  .bento-iso-tile {
     position: absolute;
-    bottom: 40px;
-    left: -130px;
-    width: 380px;
-    height: 380px;
-    border-radius: 50%;
-    border: 1.5px dotted color-mix(in srgb, var(--md-sys-color-tertiary) 26%, transparent);
-    animation: spinReverse 44s linear infinite;
+    border-radius: 28px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.65), color-mix(in srgb, var(--tab-accent) 10%, rgba(255, 255, 255, 0.12)));
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    box-shadow: 0 20px 40px color-mix(in srgb, var(--tab-accent) 12%, transparent);
+    backdrop-filter: blur(8px);
+    transition: background 0.5s ease, box-shadow 0.5s ease;
   }
 
-  @keyframes spinReverse {
-    from { transform: rotate(360deg); }
-    to { transform: rotate(0deg); }
+  [data-theme="dark"] .bento-iso-tile {
+    background: linear-gradient(135deg, color-mix(in srgb, var(--tab-accent) 14%, rgba(255, 255, 255, 0.04)), rgba(255, 255, 255, 0.01));
+    border: 1px solid color-mix(in srgb, var(--tab-accent) 22%, rgba(255, 255, 255, 0.06));
   }
 
-  .bg-aurora-mesh {
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(circle at 14% 16%, color-mix(in srgb, var(--tab-accent) 22%, transparent) 0%, transparent 46%),
-      radial-gradient(circle at 88% 24%, color-mix(in srgb, var(--md-sys-color-tertiary) 18%, transparent) 0%, transparent 48%),
-      radial-gradient(circle at 75% 84%, color-mix(in srgb, var(--tab-accent) 18%, transparent) 0%, transparent 50%),
-      radial-gradient(circle at 20% 78%, rgba(14, 165, 233, 0.12) 0%, transparent 44%);
-    transition: background 0.6s ease;
+  .iso-tile-1 {
+    top: 64px;
+    right: -45px;
+    width: 190px;
+    height: 190px;
+    transform: perspective(600px) rotateX(24deg) rotateY(-22deg) rotateZ(12deg);
+    animation: isoFloat1 12s ease-in-out infinite alternate;
   }
 
-  #bg-energy-canvas {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+  .iso-tile-2 {
+    bottom: 90px;
+    left: -55px;
+    width: 210px;
+    height: 210px;
+    transform: perspective(600px) rotateX(20deg) rotateY(24deg) rotateZ(-14deg);
+    animation: isoFloat2 15s ease-in-out infinite alternate;
+  }
+
+  @keyframes isoFloat1 {
+    0% { transform: perspective(600px) rotateX(24deg) rotateY(-22deg) rotateZ(12deg) translateY(0); }
+    100% { transform: perspective(600px) rotateX(18deg) rotateY(-14deg) rotateZ(18deg) translateY(-18px); }
+  }
+
+  @keyframes isoFloat2 {
+    0% { transform: perspective(600px) rotateX(20deg) rotateY(24deg) rotateZ(-14deg) translateY(0); }
+    100% { transform: perspective(600px) rotateX(26deg) rotateY(16deg) rotateZ(-8deg) translateY(18px); }
+  }
+
+  @keyframes spinSlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
   }
 
   h1, h2, h3, .font-display {
     font-family: 'Outfit', sans-serif;
   }
 
+  /* Frosted Bento Top Bar */
   .top-bar {
     position: sticky;
     top: 0;
@@ -348,10 +528,10 @@
     align-items: center;
     justify-content: space-between;
     padding: 12px 16px;
-    background: color-mix(in srgb, var(--md-sys-color-surface) 74%, transparent);
-    backdrop-filter: blur(22px) saturate(160%);
-    -webkit-backdrop-filter: blur(22px) saturate(160%);
-    border-bottom: 1px solid var(--md-sys-color-outline-variant);
+    background: color-mix(in srgb, var(--bg-base) 74%, transparent);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border-bottom: 1px solid var(--bento-edge);
   }
 
   .brand-wrap {
@@ -363,9 +543,8 @@
   .brand-badge {
     width: 42px;
     height: 42px;
-    border-radius: 15px;
+    border-radius: 14px;
     background: var(--hero-gradient);
-    background-size: 240% 240%;
     color: #fff;
     display: flex;
     align-items: center;
@@ -373,11 +552,12 @@
     font-family: 'Outfit', sans-serif;
     font-weight: 900;
     font-size: 16px;
-    box-shadow: 0 8px 20px color-mix(in srgb, var(--tab-accent) 42%, transparent), inset 0 1px 1px rgba(255,255,255,0.4);
-    animation: pulseGlow 3.6s infinite ease-in-out, gradientShift 7s ease infinite;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22), inset 0 1px 1px rgba(255,255,255,0.35);
     position: relative;
-    transition: background 0.45s ease;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
+
+  .brand-badge:active { transform: scale(0.90) rotate(-6deg); }
 
   .brand-badge::after {
     content: "⚡";
@@ -385,44 +565,29 @@
     font-size: 10px;
     bottom: -4px;
     right: -4px;
-    background: var(--md-sys-color-surface-container-lowest);
+    background: var(--bento-card);
+    border: 1px solid var(--bento-edge);
     border-radius: 50%;
     width: 18px;
     height: 18px;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.22);
-    animation: zapBounce 2.5s infinite ease-in-out;
-  }
-
-  @keyframes zapBounce {
-    0%, 100% { transform: scale(1) rotate(0deg); }
-    50% { transform: scale(1.18) rotate(12deg); }
-  }
-
-  @keyframes pulseGlow {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.05); }
-  }
-
-  @keyframes gradientShift {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
+    box-shadow: 0 2px 6px rgba(0,0,0,0.16);
   }
 
   .brand-title {
     font-size: 16.5px;
     font-weight: 800;
     line-height: 1.15;
-    letter-spacing: -0.2px;
+    letter-spacing: -0.3px;
   }
 
   .brand-sub {
     font-size: 11px;
-    color: var(--md-sys-color-on-surface-variant);
+    color: var(--bento-ink-soft);
     font-weight: 600;
+    letter-spacing: 0.2px;
   }
 
   .top-actions {
@@ -432,12 +597,12 @@
   }
 
   .icon-btn {
-    border: 1px solid var(--md-sys-color-outline-variant);
-    background: var(--md-sys-color-surface-container-lowest);
-    backdrop-filter: blur(12px);
-    color: var(--md-sys-color-on-surface);
+    border: 1px solid var(--bento-edge);
+    background: var(--bento-card);
+    backdrop-filter: blur(14px);
+    color: var(--bento-ink);
     height: 36px;
-    padding: 0 11px;
+    padding: 0 12px;
     border-radius: 999px;
     font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 11.5px;
@@ -446,18 +611,11 @@
     align-items: center;
     gap: 4px;
     cursor: pointer;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
-    transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s;
   }
 
-  .icon-btn:hover {
-    box-shadow: 0 5px 14px var(--accent-glow);
-    transform: translateY(-1px);
-  }
-
-  .icon-btn:active {
-    transform: scale(0.90);
-  }
+  .icon-btn:active { transform: scale(0.92); }
 
   .icon-btn.round {
     width: 36px;
@@ -474,75 +632,42 @@
     z-index: 1;
   }
 
-  /* Expressive Hero Banner with Dynamic Tab Transition */
+  /* Apple / Nothing OS Bento Master Hero Tile */
   .hero-card {
     position: relative;
-    border-radius: 32px;
-    padding: 22px 22px 26px;
+    border-radius: 30px;
+    padding: 22px 22px 24px;
     background: var(--hero-gradient);
-    background-size: 240% 240%;
     color: #FFFFFF;
     overflow: hidden;
-    box-shadow: 0 22px 46px -12px color-mix(in srgb, var(--tab-accent) 52%, transparent);
-    margin-bottom: 18px;
-    animation: cardEntrance 0.55s cubic-bezier(0.22, 1, 0.36, 1) both, gradientShift 9s ease infinite;
-    border: 1px solid rgba(255, 255, 255, 0.24);
-    transition: background 0.5s ease, box-shadow 0.5s ease;
+    box-shadow: 0 22px 44px -12px rgba(15, 23, 42, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    margin-bottom: 14px;
+    animation: bentoSpringIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    transition: background 0.45s ease;
   }
 
   .hero-card.hero-morph {
-    animation: heroPulseMorph 0.45s cubic-bezier(0.22, 1, 0.36, 1), gradientShift 9s ease infinite;
+    animation: bentoTileTilt 0.38s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  @keyframes heroPulseMorph {
-    0% { transform: scale(0.985); filter: brightness(1.08); }
-    50% { transform: scale(1.012); filter: brightness(1.14); }
-    100% { transform: scale(1); filter: brightness(1); }
+  @keyframes bentoTileTilt {
+    0% { transform: perspective(900px) rotateX(2deg) scale(0.99); }
+    50% { transform: perspective(900px) rotateX(-1.5deg) scale(1.008); }
+    100% { transform: perspective(900px) rotateX(0deg) scale(1); }
   }
 
+  /* Subtle Dot-Matrix Overlay inside Hero Bento Card */
   .hero-orb-1 {
     position: absolute;
-    width: 210px;
-    height: 210px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0) 70%);
-    top: -75px;
-    right: -45px;
-    animation: floatOrb 7s infinite alternate ease-in-out;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+    background-size: 14px 14px;
     pointer-events: none;
   }
 
-  .hero-orb-2 {
-    position: absolute;
-    width: 160px;
-    height: 160px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(56, 224, 255, 0.32) 0%, rgba(255,255,255,0) 70%);
-    bottom: -55px;
-    left: -25px;
-    animation: floatOrb 9s infinite alternate-reverse ease-in-out;
-    pointer-events: none;
-  }
-
-  .hero-wave-svg {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 200%;
-    height: 36px;
-    opacity: 0.22;
-    pointer-events: none;
-    animation: waveScroll 6s linear infinite;
-  }
-
-  @keyframes waveScroll {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
-  }
-
-  @keyframes floatOrb {
-    0% { transform: translate(0, 0) scale(1); }
-    100% { transform: translate(-18px, 15px) scale(1.15); }
+  .hero-orb-2, .hero-wave-svg {
+    display: none;
   }
 
   .hero-grid {
@@ -558,23 +683,23 @@
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    background: rgba(255, 255, 255, 0.18);
-    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(12px);
     padding: 5px 12px;
     border-radius: 999px;
     font-size: 11px;
     font-weight: 700;
-    letter-spacing: 0.3px;
+    letter-spacing: 0.4px;
     margin-bottom: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.22);
   }
 
   .live-dot {
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: #4EE89E;
-    box-shadow: 0 0 10px #4EE89E;
+    background: #38BDF8;
+    box-shadow: 0 0 10px #38BDF8;
     animation: blinkDot 1.6s infinite ease-in-out;
   }
 
@@ -588,132 +713,183 @@
     font-weight: 900;
     line-height: 1.2;
     margin-bottom: 6px;
-    letter-spacing: -0.3px;
+    letter-spacing: -0.35px;
   }
 
   .hero-desc {
     font-size: 12.5px;
-    opacity: 0.92;
+    opacity: 0.88;
     line-height: 1.4;
     margin-bottom: 14px;
   }
 
+  /* Modular 2x2 / 4-tile Bento Sub-Grid inside Hero */
   .hero-stats-row {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  @media (max-width: 420px) {
+    .hero-stats-row {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 
   .mini-stat {
-    background: rgba(255, 255, 255, 0.16);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.24);
-    border-radius: 17px;
-    padding: 8px 11px;
-    min-width: 72px;
-    transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.2s;
+    background: rgba(255, 255, 255, 0.13);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    padding: 8px 10px;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s;
   }
 
-  .mini-stat:hover {
-    transform: translateY(-3px) scale(1.03);
-    background: rgba(255, 255, 255, 0.24);
+  .mini-stat:active {
+    transform: scale(0.95);
+    background: rgba(255, 255, 255, 0.22);
   }
 
   .mini-stat-val {
     font-family: 'Outfit', sans-serif;
-    font-size: 15px;
+    font-size: 14.5px;
     font-weight: 800;
   }
 
   .mini-stat-lbl {
     font-size: 9.5px;
-    opacity: 0.9;
+    opacity: 0.85;
     font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
   }
 
+  /* Animated Multi-Layer Circular Progress Gauge + Liquid Wave inside Hero Bento Tile */
   .hero-ring-wrap {
     position: relative;
-    width: 112px;
-    height: 112px;
+    width: 116px;
+    height: 116px;
     flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
     background: rgba(255, 255, 255, 0.10);
+    border: 1.5px solid rgba(255, 255, 255, 0.28);
     border-radius: 50%;
-    box-shadow: inset 0 0 22px rgba(255,255,255,0.16), 0 8px 24px rgba(0,0,0,0.18);
+    overflow: hidden;
+    box-shadow: inset 0 0 22px rgba(56, 189, 248, 0.28), 0 10px 26px rgba(0,0,0,0.24);
   }
 
   .hero-ring-wrap::before {
     content: "";
     position: absolute;
-    inset: -4px;
+    inset: 4px;
     border-radius: 50%;
-    border: 1.5px dashed rgba(255,255,255,0.32);
-    animation: spinSlow 18s linear infinite;
+    border: 1.5px dashed rgba(255, 255, 255, 0.38);
+    animation: spinSlow 16s linear infinite;
+    z-index: 2;
+    pointer-events: none;
   }
 
-  @keyframes spinSlow {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
+  .hero-ring-wrap::after {
+    content: "";
+    position: absolute;
+    left: -50%;
+    bottom: calc(var(--fill-pct, 0%) - 195%);
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--tab-accent) 45%, rgba(255,255,255,0.2)), color-mix(in srgb, var(--tab-accent) 72%, rgba(0,0,0,0.15)));
+    border-radius: 40%;
+    animation: liquidWaveSpin 6s linear infinite;
+    transition: bottom 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 1;
+  }
+
+  @keyframes liquidWaveSpin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
   }
 
   .hero-ring-wrap svg {
     transform: rotate(-90deg);
-    width: 112px;
-    height: 112px;
-    filter: drop-shadow(0 0 10px rgba(255,255,255,0.42));
+    width: 116px;
+    height: 116px;
+    position: relative;
+    z-index: 3;
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.45));
+  }
+
+  .hero-orbit-arm {
+    position: absolute;
+    inset: 0;
+    transform: rotate(var(--hero-deg, 0deg));
+    transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 4;
+    pointer-events: none;
+  }
+
+  .hero-orbit-dot {
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    width: 9px;
+    height: 9px;
+    margin-left: -4.5px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    box-shadow: 0 0 10px #FFFFFF, 0 0 18px #38BDF8;
+    animation: gaugeTipPulse 1.8s ease-in-out infinite;
+  }
+
+  @keyframes gaugeTipPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.35); }
   }
 
   .hero-ring-text {
     position: absolute;
     text-align: center;
+    z-index: 3;
   }
 
   .hero-ring-pct {
     font-family: 'Outfit', sans-serif;
-    font-size: 21.5px;
+    font-size: 21px;
     font-weight: 900;
     display: block;
     line-height: 1;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.3);
   }
 
   .hero-ring-sub {
-    font-size: 9.5px;
-    opacity: 0.9;
+    font-size: 9px;
+    opacity: 0.92;
     font-weight: 700;
-    letter-spacing: 0.7px;
+    letter-spacing: 0.8px;
     margin-top: 3px;
     display: block;
   }
 
-  /* Live Next Class Banner */
+  /* Modular Bento Quick-Schedule Tile */
   .next-class-banner {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    background: var(--md-sys-color-surface-container-lowest);
-    backdrop-filter: blur(16px);
-    border: 1px solid var(--glass-border);
+    background: var(--bento-card);
+    backdrop-filter: blur(22px) saturate(170%);
+    -webkit-backdrop-filter: blur(22px) saturate(170%);
+    border: 1px solid var(--bento-border);
     border-radius: 24px;
     padding: 14px 16px;
     margin-bottom: 16px;
     box-shadow: var(--card-shadow);
-    animation: cardEntrance 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
-    position: relative;
-    overflow: hidden;
+    animation: bentoSpringIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
-  .next-class-banner::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: 4px;
-    background: var(--hero-gradient);
-    transition: background 0.45s ease;
+  .next-class-banner:active {
+    transform: scale(0.985);
   }
 
   .next-class-left {
@@ -724,56 +900,47 @@
   }
 
   .next-icon-box {
-    width: 42px;
-    height: 42px;
+    width: 44px;
+    height: 44px;
     border-radius: 15px;
-    background: color-mix(in srgb, var(--tab-accent) 16%, transparent);
+    background: var(--bento-tile);
+    border: 1px solid var(--bento-edge);
     color: var(--tab-accent);
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 19px;
     flex-shrink: 0;
-    transition: background 0.4s ease, color 0.4s ease;
   }
 
   /* Tab View Transitions */
   .tab-view { display: none; }
   .tab-view.active.anim-right {
     display: block;
-    animation: slideFromRight 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: slideFromRight 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
   .tab-view.active.anim-left {
     display: block;
-    animation: slideFromLeft 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: slideFromLeft 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
   .tab-view.active.anim-zoom {
     display: block;
-    animation: zoomRise 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-  .tab-view.active.anim-flip {
-    display: block;
-    animation: flipReveal 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: bentoSpringIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   @keyframes slideFromRight {
-    from { opacity: 0; transform: translateX(28px) scale(0.985); }
+    from { opacity: 0; transform: translateX(24px) scale(0.985); }
     to { opacity: 1; transform: translateX(0) scale(1); }
   }
 
   @keyframes slideFromLeft {
-    from { opacity: 0; transform: translateX(-28px) scale(0.985); }
+    from { opacity: 0; transform: translateX(-24px) scale(0.985); }
     to { opacity: 1; transform: translateX(0) scale(1); }
   }
 
-  @keyframes zoomRise {
-    from { opacity: 0; transform: translateY(22px) scale(0.95); }
+  @keyframes bentoSpringIn {
+    from { opacity: 0; transform: translateY(16px) scale(0.97); }
     to { opacity: 1; transform: translateY(0) scale(1); }
-  }
-
-  @keyframes flipReveal {
-    from { opacity: 0; transform: perspective(800px) rotateX(-8deg) translateY(16px); }
-    to { opacity: 1; transform: perspective(800px) rotateX(0deg) translateY(0); }
   }
 
   .section-header {
@@ -786,9 +953,9 @@
   }
 
   .section-title {
-    font-size: 17.5px;
+    font-size: 17px;
     font-weight: 800;
-    letter-spacing: -0.2px;
+    letter-spacing: -0.25px;
   }
 
   .header-right-actions {
@@ -802,9 +969,9 @@
     font-weight: 800;
     padding: 5px 11px;
     border-radius: 999px;
-    background: color-mix(in srgb, var(--tab-accent) 16%, transparent);
+    background: var(--bento-tile);
     color: var(--tab-accent);
-    transition: background 0.4s ease, color 0.4s ease;
+    border: 1px solid var(--bento-edge);
   }
 
   .add-sub-chip {
@@ -817,15 +984,14 @@
     background: var(--tab-accent);
     color: #FFFFFF;
     cursor: pointer;
-    box-shadow: 0 5px 14px color-mix(in srgb, var(--tab-accent) 38%, transparent);
-    transition: transform 0.16s ease, background 0.4s ease, box-shadow 0.4s ease;
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--tab-accent) 32%, transparent);
+    transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
   [data-theme="dark"] .add-sub-chip {
-    color: #070A12;
+    color: #090B10;
   }
 
-  .add-sub-chip:hover { transform: translateY(-1px); }
   .add-sub-chip:active { transform: scale(0.92); }
 
   /* Group Selector Pill Bar */
@@ -833,12 +999,12 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: var(--md-sys-color-surface-container-lowest);
-    backdrop-filter: blur(14px);
+    background: var(--bento-card);
+    backdrop-filter: blur(18px);
     padding: 10px 14px;
     border-radius: 22px;
     margin-bottom: 12px;
-    border: 1px solid var(--glass-border);
+    border: 1px solid var(--bento-border);
     box-shadow: var(--card-shadow);
   }
 
@@ -848,75 +1014,58 @@
   }
 
   .grp-btn {
-    border: none;
+    border: 1px solid var(--bento-edge);
     padding: 7px 15px;
     border-radius: 999px;
     font-family: 'Outfit', sans-serif;
     font-size: 12.5px;
     font-weight: 700;
-    background: var(--md-sys-color-surface-container-high);
-    color: var(--md-sys-color-on-surface-variant);
+    background: var(--bento-tile);
+    color: var(--bento-ink-soft);
     cursor: pointer;
-    transition: all 0.22s ease;
+    transition: all 0.2s ease;
   }
 
   .grp-btn.active {
     background: var(--tab-accent);
     color: #FFFFFF;
-    box-shadow: 0 4px 12px color-mix(in srgb, var(--tab-accent) 38%, transparent);
+    border-color: transparent;
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--tab-accent) 32%, transparent);
   }
 
   [data-theme="dark"] .grp-btn.active {
-    color: #070A12;
+    color: #090B10;
   }
 
-  /* Animated Glassmorphic Subject Cards */
+  /* BENTO GLASS & 3D TILT SUBJECT TILES WITH LIQUID WAVE-FILL GAUGES */
   .subject-card {
-    background: var(--md-sys-color-surface-container-lowest);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid var(--glass-border);
-    border-left: 5px solid var(--card-accent, var(--md-sys-color-primary));
+    background: var(--bento-card);
+    backdrop-filter: blur(22px) saturate(175%);
+    -webkit-backdrop-filter: blur(22px) saturate(175%);
+    border: 1px solid var(--bento-border);
     border-radius: 26px;
     padding: 17px;
-    margin-bottom: 14px;
+    margin-bottom: 13px;
     box-shadow: var(--card-shadow);
-    transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.28s ease, border-color 0.3s ease;
-    animation: cardEntrance 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.24s ease;
+    animation: bentoSpringIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
     position: relative;
     overflow: hidden;
   }
 
-  .subject-card::after {
-    content: "";
-    position: absolute;
-    top: -40px;
-    right: -40px;
-    width: 110px;
-    height: 110px;
-    border-radius: 50%;
-    background: radial-gradient(circle, color-mix(in srgb, var(--card-accent, var(--md-sys-color-primary)) 12%, transparent) 0%, transparent 70%);
-    pointer-events: none;
-  }
-
   .subject-card:hover {
-    transform: translateY(-4px) scale(1.008);
+    transform: perspective(900px) rotateX(1.5deg) translateY(-3px);
     box-shadow: var(--card-shadow-hover);
   }
 
   .subject-card.pulse-pop {
-    animation: cardPop 0.36s cubic-bezier(0.2, 0.8, 0.2, 1);
+    animation: bento3DTap 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
-  @keyframes cardPop {
+  @keyframes bento3DTap {
     0% { transform: scale(1); }
-    45% { transform: scale(1.022); }
+    45% { transform: perspective(800px) rotateX(3deg) scale(0.985); }
     100% { transform: scale(1); }
-  }
-
-  @keyframes cardEntrance {
-    from { opacity: 0; transform: translateY(20px) scale(0.97); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
   }
 
   .card-top {
@@ -925,8 +1074,6 @@
     justify-content: space-between;
     gap: 12px;
     margin-bottom: 12px;
-    position: relative;
-    z-index: 2;
   }
 
   .sub-meta {
@@ -942,29 +1089,31 @@
     flex-wrap: wrap;
   }
 
+  /* Nothing OS Dot-Matrix Style Pill Tag */
   .sub-code {
     font-size: 11px;
     font-weight: 800;
     padding: 3px 9px;
-    border-radius: 9px;
-    background: var(--md-sys-color-secondary-container);
-    color: var(--md-sys-color-on-secondary-container);
-    letter-spacing: 0.2px;
+    border-radius: 8px;
+    background: var(--bento-tile);
+    color: var(--bento-ink);
+    border: 1px solid var(--bento-edge);
+    letter-spacing: 0.5px;
   }
 
   .sub-type {
     font-size: 10.5px;
     font-weight: 600;
-    color: var(--md-sys-color-on-surface-variant);
+    color: var(--bento-ink-soft);
   }
 
   .sub-name {
     font-family: 'Outfit', sans-serif;
     font-size: 16.5px;
     font-weight: 800;
-    line-height: 1.25;
+    line-height: 1.24;
     margin-bottom: 6px;
-    letter-spacing: -0.15px;
+    letter-spacing: -0.2px;
   }
 
   .sub-advice {
@@ -977,26 +1126,82 @@
     border-radius: 999px;
   }
 
-  .status-neutral { background: var(--md-sys-color-surface-container-high); color: var(--md-sys-color-on-surface-variant); }
+  .status-neutral { background: var(--bento-tile); color: var(--bento-ink-soft); }
   .status-safe { background: var(--status-safe-bg); color: var(--status-safe); }
   .status-warn { background: var(--status-warn-bg); color: var(--status-warn); }
   .status-danger { background: var(--status-danger-bg); color: var(--status-danger); }
 
+  /* Animated Circular Progress Gauge + Liquid Wave per Subject & Biometric */
   .card-gauge {
     position: relative;
-    width: 68px;
-    height: 68px;
+    width: 72px;
+    height: 72px;
     flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
+    border-radius: 50%;
+    background: var(--bento-tile);
+    border: 1.5px solid color-mix(in srgb, var(--card-accent, var(--tab-accent)) 28%, var(--bento-edge));
+    overflow: hidden;
+    box-shadow: inset 0 2px 8px rgba(15, 23, 42, 0.08), 0 4px 14px color-mix(in srgb, var(--card-accent, var(--tab-accent)) 16%, transparent);
+  }
+
+  .card-gauge::before {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border-radius: 50%;
+    border: 1px dashed color-mix(in srgb, var(--card-accent, var(--tab-accent)) 42%, transparent);
+    animation: spinSlow 14s linear infinite;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .card-gauge::after {
+    content: "";
+    position: absolute;
+    left: -50%;
+    bottom: calc(var(--liquid-level, 0%) - 196%);
+    width: 200%;
+    height: 200%;
+    background: color-mix(in srgb, var(--card-accent, var(--tab-accent)) 28%, transparent);
+    border-radius: 38%;
+    animation: liquidWaveSpin 5s linear infinite;
+    transition: bottom 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 1;
   }
 
   .card-gauge svg {
     transform: rotate(-90deg);
-    width: 68px;
-    height: 68px;
-    filter: drop-shadow(0 3px 6px rgba(0,0,0,0.08));
+    width: 72px;
+    height: 72px;
+    position: relative;
+    z-index: 3;
+    filter: drop-shadow(0 0 5px color-mix(in srgb, var(--card-accent, var(--tab-accent)) 35%, transparent));
+  }
+
+  .gauge-orbit-arm {
+    position: absolute;
+    inset: 0;
+    transform: rotate(var(--gauge-deg, 0deg));
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 4;
+    pointer-events: none;
+  }
+
+  .gauge-tip-dot {
+    position: absolute;
+    top: 3.5px;
+    left: 50%;
+    width: 7px;
+    height: 7px;
+    margin-left: -3.5px;
+    border-radius: 50%;
+    background: var(--card-accent, var(--tab-accent));
+    border: 1.5px solid #FFFFFF;
+    box-shadow: 0 0 8px var(--card-accent, var(--tab-accent));
+    animation: gaugeTipPulse 2s ease-in-out infinite;
   }
 
   .card-gauge-val {
@@ -1004,17 +1209,23 @@
     font-family: 'Outfit', sans-serif;
     font-size: 14px;
     font-weight: 900;
+    z-index: 5;
+    animation: gaugeNumberPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+
+  @keyframes gaugeNumberPop {
+    0% { transform: scale(0.75); opacity: 0.4; }
+    100% { transform: scale(1); opacity: 1; }
   }
 
   .progress-track {
     width: 100%;
-    height: 10px;
+    height: 8px;
     border-radius: 999px;
-    background: var(--md-sys-color-surface-container-high);
+    background: var(--bento-tile);
     overflow: hidden;
     margin-bottom: 14px;
     position: relative;
-    z-index: 2;
   }
 
   .progress-track::before {
@@ -1024,29 +1235,15 @@
     top: 0;
     bottom: 0;
     width: 2px;
-    background: var(--md-sys-color-on-surface);
-    opacity: 0.3;
+    background: var(--bento-ink);
+    opacity: 0.35;
     z-index: 3;
   }
 
   .progress-fill {
     height: 100%;
     border-radius: 999px;
-    transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease;
-    position: relative;
-  }
-
-  .progress-fill::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.45) 50%, rgba(255,255,255,0) 100%);
-    animation: shimmer 2.2s infinite;
-  }
-
-  @keyframes shimmer {
-    0% { transform: translateX(-100%); }
-    100% { transform: translateX(100%); }
+    transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
   }
 
   .card-actions {
@@ -1055,18 +1252,16 @@
     justify-content: space-between;
     gap: 6px;
     flex-wrap: wrap;
-    position: relative;
-    z-index: 2;
   }
 
   .count-pill {
     font-size: 12px;
     font-weight: 800;
-    color: var(--md-sys-color-on-surface-variant);
-    background: var(--md-sys-color-surface-container-low);
+    color: var(--bento-ink-soft);
+    background: var(--bento-tile);
     padding: 7px 12px;
-    border-radius: 14px;
-    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: 13px;
+    border: 1px solid var(--bento-edge);
   }
 
   .btn-group {
@@ -1076,8 +1271,8 @@
   }
 
   .act-btn {
-    border: none;
-    border-radius: 14px;
+    border: 1px solid transparent;
+    border-radius: 13px;
     padding: 9px 13px;
     font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 12px;
@@ -1086,15 +1281,19 @@
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s ease;
+    transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
-  .act-btn:active { transform: scale(0.89); }
+  .act-btn:active { transform: scale(0.90); }
 
   .btn-present {
-    background: linear-gradient(135deg, var(--md-sys-color-primary), color-mix(in srgb, var(--md-sys-color-primary) 78%, #6D28D9));
-    color: var(--md-sys-color-on-primary);
-    box-shadow: 0 4px 14px color-mix(in srgb, var(--md-sys-color-primary) 40%, transparent);
+    background: var(--tab-accent);
+    color: #FFFFFF;
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--tab-accent) 30%, transparent);
+  }
+
+  [data-theme="dark"] .btn-present {
+    color: #090B10;
   }
 
   .btn-absent {
@@ -1103,15 +1302,16 @@
   }
 
   .btn-undo {
-    background: var(--md-sys-color-surface-container-high);
-    color: var(--md-sys-color-on-surface-variant);
+    background: var(--bento-tile);
+    color: var(--bento-ink);
+    border-color: var(--bento-edge);
     padding: 9px 10px;
   }
 
   .empty-state {
-    background: var(--md-sys-color-surface-container-lowest);
-    backdrop-filter: blur(14px);
-    border: 1.5px dashed var(--md-sys-color-outline-variant);
+    background: var(--bento-card);
+    backdrop-filter: blur(18px);
+    border: 1px dashed var(--bento-edge);
     border-radius: 26px;
     padding: 28px 20px;
     text-align: center;
@@ -1121,8 +1321,8 @@
   .modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(5, 8, 18, 0.56);
-    backdrop-filter: blur(10px);
+    background: rgba(9, 11, 16, 0.6);
+    backdrop-filter: blur(14px);
     z-index: 120;
     display: none;
     align-items: center;
@@ -1133,15 +1333,15 @@
   .modal-backdrop.open { display: flex; }
 
   .modal-card {
-    background: var(--md-sys-color-surface-container-lowest);
-    color: var(--md-sys-color-on-surface);
+    background: var(--bento-card);
+    color: var(--bento-ink);
     width: 100%;
     max-width: 420px;
-    border-radius: 30px;
+    border-radius: 28px;
     padding: 24px;
-    border: 1px solid var(--glass-border);
+    border: 1px solid var(--bento-border);
     box-shadow: 0 28px 56px rgba(0,0,0,0.35);
-    animation: cardEntrance 0.28s ease both;
+    animation: bentoSpringIn 0.28s ease both;
   }
 
   .form-group { margin-bottom: 13px; }
@@ -1150,23 +1350,23 @@
     font-size: 12px;
     font-weight: 700;
     margin-bottom: 5px;
-    color: var(--md-sys-color-on-surface-variant);
+    color: var(--bento-ink-soft);
   }
 
   .form-input {
     width: 100%;
     padding: 11px 14px;
     border-radius: 14px;
-    border: 1px solid var(--md-sys-color-outline-variant);
-    background: var(--md-sys-color-surface-container-low);
-    color: var(--md-sys-color-on-surface);
+    border: 1px solid var(--bento-edge);
+    background: var(--bento-tile);
+    color: var(--bento-ink);
     font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 14px;
     outline: none;
   }
 
   .form-input:focus {
-    border-color: var(--md-sys-color-primary);
+    border-color: var(--tab-accent);
   }
 
   /* Timetable & Biometric Cards */
@@ -1182,56 +1382,51 @@
   .day-chips::-webkit-scrollbar { display: none; }
 
   .day-chip {
-    border: 1px solid var(--md-sys-color-outline-variant);
+    border: 1px solid var(--bento-edge);
     padding: 9px 17px;
     border-radius: 999px;
     font-family: 'Outfit', sans-serif;
     font-size: 13px;
     font-weight: 700;
-    background: var(--md-sys-color-surface-container-lowest);
-    color: var(--md-sys-color-on-surface-variant);
+    background: var(--bento-card);
+    color: var(--bento-ink-soft);
     cursor: pointer;
     flex-shrink: 0;
-    transition: all 0.22s ease;
+    transition: all 0.2s ease;
   }
 
   .day-chip.active {
     background: var(--tab-accent);
     color: #FFFFFF;
     border-color: transparent;
-    box-shadow: 0 5px 15px color-mix(in srgb, var(--tab-accent) 38%, transparent);
-    transform: scale(1.05);
+    box-shadow: 0 5px 14px color-mix(in srgb, var(--tab-accent) 32%, transparent);
+    transform: scale(1.04);
   }
 
   [data-theme="dark"] .day-chip.active {
-    color: #070A12;
+    color: #090B10;
   }
 
   .slot-card {
     display: flex;
     align-items: center;
     gap: 14px;
-    background: var(--md-sys-color-surface-container-lowest);
-    backdrop-filter: blur(14px);
-    border-radius: 24px;
+    background: var(--bento-card);
+    backdrop-filter: blur(18px);
+    border-radius: 22px;
     padding: 15px 16px;
-    margin-bottom: 11px;
-    border: 1px solid var(--glass-border);
+    margin-bottom: 10px;
+    border: 1px solid var(--bento-border);
     box-shadow: var(--card-shadow);
-    animation: cardEntrance 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
-    transition: transform 0.22s ease, box-shadow 0.22s ease;
-  }
-
-  .slot-card:hover {
-    transform: translateX(5px);
-    box-shadow: var(--card-shadow-hover);
+    animation: bentoSpringIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   .slot-time {
-    background: color-mix(in srgb, var(--tab-accent) 16%, transparent);
+    background: var(--bento-tile);
     color: var(--tab-accent);
+    border: 1px solid var(--bento-edge);
     padding: 9px 10px;
-    border-radius: 15px;
+    border-radius: 14px;
     font-family: 'Outfit', sans-serif;
     font-size: 11.5px;
     font-weight: 800;
@@ -1242,14 +1437,14 @@
 
   /* Syllabus Accordion Card */
   .syl-card {
-    background: var(--md-sys-color-surface-container-lowest);
-    backdrop-filter: blur(14px);
+    background: var(--bento-card);
+    backdrop-filter: blur(18px);
     border-radius: 24px;
     padding: 16px;
     margin-bottom: 12px;
-    border: 1px solid var(--glass-border);
+    border: 1px solid var(--bento-border);
     box-shadow: var(--card-shadow);
-    animation: cardEntrance 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: bentoSpringIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   .syl-header {
@@ -1263,18 +1458,13 @@
   .syl-modules {
     margin-top: 12px;
     padding-top: 10px;
-    border-top: 1px dashed var(--md-sys-color-outline-variant);
+    border-top: 1px dashed var(--bento-edge);
     display: none;
   }
 
   .syl-modules.open {
     display: block;
-    animation: fadeIn 0.28s ease;
-  }
-
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(-6px); }
-    to { opacity: 1; transform: translateY(0); }
+    animation: bentoSpringIn 0.25s ease;
   }
 
   .mod-item {
@@ -1282,14 +1472,11 @@
     align-items: flex-start;
     gap: 10px;
     padding: 10px 12px;
-    border-radius: 15px;
+    border-radius: 14px;
     margin-bottom: 7px;
-    background: var(--md-sys-color-surface-container-low);
+    background: var(--bento-tile);
     cursor: pointer;
-    transition: transform 0.16s ease, background-color 0.2s;
   }
-
-  .mod-item:active { transform: scale(0.98); }
 
   .mod-item input[type="checkbox"] {
     width: 18px;
@@ -1306,15 +1493,13 @@
 
   /* Biometric Attendance Card & Counter */
   .bio-card {
-    background: var(--md-sys-color-surface-container-lowest);
-    backdrop-filter: blur(14px);
+    background: var(--bento-card);
+    backdrop-filter: blur(18px);
     border-radius: 26px;
     padding: 18px;
     margin-bottom: 14px;
-    border: 1px solid var(--glass-border);
-    border-left: 5px solid var(--bio-accent, var(--tab-accent));
+    border: 1px solid var(--bento-border);
     box-shadow: var(--card-shadow);
-    transition: border-color 0.3s ease;
   }
 
   .bio-grid {
@@ -1325,8 +1510,8 @@
   }
 
   .bio-punch-btn {
-    border: none;
-    border-radius: 20px;
+    border: 1px solid var(--bento-edge);
+    border-radius: 18px;
     padding: 15px 12px;
     font-family: 'Outfit', sans-serif;
     font-size: 14.5px;
@@ -1336,19 +1521,17 @@
     flex-direction: column;
     align-items: center;
     gap: 4px;
-    transition: transform 0.16s ease, box-shadow 0.2s ease;
+    transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
   .bio-punch-btn:active { transform: scale(0.92); }
   .bio-in {
     background: var(--status-safe-bg);
     color: var(--status-safe);
-    box-shadow: 0 5px 16px rgba(7, 141, 82, 0.18);
   }
   .bio-out {
-    background: var(--md-sys-color-primary-container);
-    color: var(--md-sys-color-on-primary-container);
-    box-shadow: 0 5px 16px rgba(53, 88, 196, 0.18);
+    background: var(--bento-tile);
+    color: var(--tab-accent);
   }
 
   .bio-log-row {
@@ -1357,14 +1540,13 @@
     align-items: center;
     padding: 13px 15px;
     border-radius: 18px;
-    background: var(--md-sys-color-surface-container-lowest);
-    backdrop-filter: blur(12px);
-    border: 1px solid var(--glass-border);
+    background: var(--bento-card);
+    border: 1px solid var(--bento-border);
     margin-bottom: 9px;
     font-size: 12.5px;
     font-weight: 600;
     box-shadow: var(--card-shadow);
-    animation: cardEntrance 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: bentoSpringIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   /* History Sub-tabs & Filter Chips */
@@ -1376,14 +1558,14 @@
   }
 
   .hist-pill {
-    border: 1px solid var(--md-sys-color-outline-variant);
+    border: 1px solid var(--bento-edge);
     padding: 8px 14px;
     border-radius: 999px;
     font-family: 'Outfit', sans-serif;
     font-size: 12.5px;
     font-weight: 700;
-    background: var(--md-sys-color-surface-container-lowest);
-    color: var(--md-sys-color-on-surface-variant);
+    background: var(--bento-card);
+    color: var(--bento-ink-soft);
     cursor: pointer;
     transition: all 0.2s ease;
   }
@@ -1392,11 +1574,10 @@
     background: var(--tab-accent);
     color: #FFFFFF;
     border-color: transparent;
-    box-shadow: 0 4px 12px color-mix(in srgb, var(--tab-accent) 34%, transparent);
   }
 
   [data-theme="dark"] .hist-pill.active {
-    color: #070A12;
+    color: #090B10;
   }
 
   .hist-item-left {
@@ -1412,16 +1593,16 @@
     font-family: 'Outfit', sans-serif;
     font-size: 14px;
     font-weight: 700;
-    color: var(--md-sys-color-on-surface);
+    color: var(--bento-ink);
   }
 
   .hist-meta {
     font-size: 11.5px;
-    color: var(--md-sys-color-on-surface-variant);
+    color: var(--bento-ink-soft);
     font-weight: 500;
   }
 
-  /* Floating Glass Bottom Navigation with Sliding Pill Indicator */
+  /* Floating Apple/Nothing OS Dock Navigation */
   .bottom-nav {
     position: fixed;
     bottom: 10px;
@@ -1430,12 +1611,12 @@
     max-width: 656px;
     margin: 0 auto;
     z-index: 60;
-    background: color-mix(in srgb, var(--md-sys-color-surface-container-lowest) 84%, transparent);
-    backdrop-filter: blur(24px) saturate(180%);
-    -webkit-backdrop-filter: blur(24px) saturate(180%);
-    border: 1px solid var(--glass-border);
+    background: color-mix(in srgb, var(--bento-card) 82%, transparent);
+    backdrop-filter: blur(28px) saturate(190%);
+    -webkit-backdrop-filter: blur(28px) saturate(190%);
+    border: 1px solid var(--bento-border);
     border-radius: 28px;
-    box-shadow: 0 14px 36px -6px rgba(15, 23, 42, 0.22);
+    box-shadow: 0 16px 38px -6px rgba(15, 23, 42, 0.22);
     display: flex;
     justify-content: space-around;
     padding: 7px 6px;
@@ -1448,9 +1629,10 @@
     left: 6px;
     width: calc((100% - 12px) / 5);
     border-radius: 22px;
-    background: color-mix(in srgb, var(--tab-accent) 16%, transparent);
-    border: 1px solid color-mix(in srgb, var(--tab-accent) 28%, transparent);
-    transition: transform 0.36s cubic-bezier(0.34, 1.45, 0.64, 1), background 0.4s ease, border-color 0.4s ease;
+    background: var(--bento-tile);
+    border: 1px solid var(--bento-edge);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    transition: transform 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
     pointer-events: none;
     z-index: 0;
   }
@@ -1458,7 +1640,7 @@
   .nav-item {
     border: none;
     background: transparent;
-    color: var(--md-sys-color-on-surface-variant);
+    color: var(--bento-ink-soft);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1470,7 +1652,7 @@
     flex: 1;
     position: relative;
     z-index: 1;
-    transition: color 0.25s ease;
+    transition: color 0.22s ease;
   }
 
   .nav-pill {
@@ -1481,7 +1663,7 @@
     align-items: center;
     justify-content: center;
     font-size: 16px;
-    transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: transform 0.28s cubic-bezier(0.34, 1.65, 0.64, 1);
   }
 
   .nav-item.active { color: var(--tab-accent); }
@@ -1553,32 +1735,28 @@
   <div class="splash-sub">GEC Madhubani • Batch 2024</div>
 </div>
 
-<!-- ANIMATED ELECTRICAL BACKGROUND GRAPHICS LAYER -->
+<!-- MINT-TEAL AURORA CIRCUIT + BENTO DOT-MATRIX & 3D ISOMETRIC GLASS LAYER -->
 <div class="bg-graphics-layer">
-  <div class="bg-aurora-mesh"></div>
-  <div class="phasor-ring-1"></div>
-  <div class="phasor-ring-2"></div>
-  <svg class="bg-circuit-svg" viewBox="0 0 800 900" preserveAspectRatio="xMidYMid slice">
-    <path class="circuit-trace" d="M 55 0 L 55 210 L 95 250 L 95 540 L 45 590 L 45 900" />
-    <path class="circuit-pulse" d="M 55 0 L 55 210 L 95 250 L 95 540 L 45 590 L 45 900" />
-    <circle class="circuit-node" cx="55" cy="210" r="3.5" />
-    <circle class="circuit-node" cx="95" cy="250" r="3.5" />
-    <circle class="circuit-node" cx="95" cy="540" r="3.5" />
+  <div class="bg-dot-overlay"></div>
+  <div class="mint-phasor-ring"></div>
+  <svg class="bg-mint-circuit" viewBox="0 0 800 900" preserveAspectRatio="xMidYMid slice">
+    <path class="mint-trace" d="M 55 0 L 55 210 L 95 250 L 95 540 L 45 590 L 45 900" />
+    <path class="mint-pulse" d="M 55 0 L 55 210 L 95 250 L 95 540 L 45 590 L 45 900" />
+    <circle class="mint-node" cx="55" cy="210" r="3.5" />
+    <circle class="mint-node" cx="95" cy="250" r="3.5" />
 
-    <path class="circuit-trace" d="M 745 0 L 745 170 L 700 215 L 700 480 L 750 530 L 750 900" />
-    <path class="circuit-pulse delay-1" d="M 745 0 L 745 170 L 700 215 L 700 480 L 750 530 L 750 900" />
-    <circle class="circuit-node" cx="745" cy="170" r="3.5" />
-    <circle class="circuit-node" cx="700" cy="480" r="3.5" />
+    <path class="mint-trace" d="M 745 0 L 745 170 L 700 215 L 700 480 L 750 530 L 750 900" />
+    <path class="mint-pulse delay-1" d="M 745 0 L 745 170 L 700 215 L 700 480 L 750 530 L 750 900" />
+    <circle class="mint-node" cx="745" cy="170" r="3.5" />
+    <circle class="mint-node" cx="700" cy="480" r="3.5" />
 
-    <path class="circuit-trace" d="M 0 360 L 140 360 L 180 320 L 620 320 L 660 360 L 800 360" />
-    <path class="circuit-pulse delay-2" d="M 0 360 L 140 360 L 180 320 L 620 320 L 660 360 L 800 360" />
-    <path class="circuit-trace" d="M 0 690 L 190 690 L 230 650 L 570 650 L 610 690 L 800 690" />
-    <path class="circuit-pulse delay-1" d="M 0 690 L 190 690 L 230 650 L 570 650 L 610 690 L 800 690" />
-
-    <polygon class="circuit-trace" points="400,115 445,140 445,190 400,215 355,190 355,140" />
-    <polygon class="circuit-trace" points="400,715 445,740 445,790 400,815 355,790 355,740" />
+    <path class="mint-trace" d="M 0 360 L 140 360 L 180 320 L 620 320 L 660 360 L 800 360" />
+    <path class="mint-pulse" style="animation-delay:-4s;" d="M 0 360 L 140 360 L 180 320 L 620 320 L 660 360 L 800 360" />
+    <path class="mint-trace" d="M 0 690 L 190 690 L 230 650 L 570 650 L 610 690 L 800 690" />
+    <path class="mint-pulse delay-1" d="M 0 690 L 190 690 L 230 650 L 570 650 L 610 690 L 800 690" />
   </svg>
-  <canvas id="bg-energy-canvas"></canvas>
+  <div class="bento-iso-tile iso-tile-1"></div>
+  <div class="bento-iso-tile iso-tile-2"></div>
 </div>
 
 <canvas id="confetti-canvas"></canvas>
@@ -1633,11 +1811,13 @@
           </div>
         </div>
       </div>
-      <div class="hero-ring-wrap">
+      <div class="hero-ring-wrap" id="heroRingWrap">
         <svg viewBox="0 0 100 100">
-          <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="9"></circle>
-          <circle id="heroRingCircle" cx="50" cy="50" r="42" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="263.89" style="transition: stroke-dashoffset 0.8s cubic-bezier(0.22, 1, 0.36, 1);"></circle>
+          <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,0.20)" stroke-width="8"></circle>
+          <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1.5" stroke-dasharray="2 6"></circle>
+          <circle id="heroRingCircle" cx="50" cy="50" r="42" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="263.89" style="transition: stroke-dashoffset 0.85s cubic-bezier(0.22, 1, 0.36, 1);"></circle>
         </svg>
+        <div class="hero-orbit-arm" id="heroOrbitArm"><span class="hero-orbit-dot"></span></div>
         <div class="hero-ring-text">
           <span class="hero-ring-pct" id="overallPctVal">0%</span>
           <span class="hero-ring-sub">OVERALL</span>
@@ -1715,13 +1895,15 @@
           <div class="sub-name">Days Present vs Working Days</div>
           <span class="sub-advice status-neutral" id="bioAdviceBadge">Not started • 0/0 days</span>
         </div>
-        <div class="card-gauge">
+        <div class="card-gauge" id="bioCardGauge">
           <svg viewBox="0 0 64 64">
-            <circle cx="32" cy="32" r="26" fill="none" stroke="var(--md-sys-color-surface-container-high)" stroke-width="6"></circle>
-            <circle id="bioGaugeCircle" cx="32" cy="32" r="26" fill="none" stroke="#737A91" stroke-width="6" stroke-linecap="round"
+            <circle cx="32" cy="32" r="26" fill="none" stroke="var(--md-sys-color-surface-container-high)" stroke-width="5.5"></circle>
+            <circle cx="32" cy="32" r="26" fill="none" stroke="var(--md-sys-color-outline-variant)" stroke-width="1.2" stroke-dasharray="2 5"></circle>
+            <circle id="bioGaugeCircle" cx="32" cy="32" r="26" fill="none" stroke="#737A91" stroke-width="5.5" stroke-linecap="round"
               stroke-dasharray="163.36" stroke-dashoffset="163.36"
-              style="transition: stroke-dashoffset 0.6s cubic-bezier(0.22, 1, 0.36, 1);"></circle>
+              style="transition: stroke-dashoffset 0.65s cubic-bezier(0.22, 1, 0.36, 1);"></circle>
           </svg>
+          <div class="gauge-orbit-arm" id="bioOrbitArm"><span class="gauge-tip-dot"></span></div>
           <span class="card-gauge-val" id="bioGaugePct" style="color:#737A91">0%</span>
         </div>
       </div>
@@ -2412,6 +2594,7 @@ function renderSubjects() {
     card.setAttribute('data-sub-id', sub.id);
     card.style.animationDelay = `${idx * 0.04}s`;
     card.style.setProperty('--card-accent', advice.color);
+    card.style.setProperty('--liquid-level', `${Math.min(pct, 100)}%`);
     card.innerHTML = `
       <div class="card-top">
         <div class="sub-meta">
@@ -2422,13 +2605,15 @@ function renderSubjects() {
           <div class="sub-name">${sub.name}</div>
           <span class="sub-advice ${advice.cls}">${advice.text}</span>
         </div>
-        <div class="card-gauge">
+        <div class="card-gauge" style="--gauge-deg:${((Math.min(pct, 100) / 100) * 360).toFixed(1)}deg;">
           <svg viewBox="0 0 64 64">
-            <circle cx="32" cy="32" r="26" fill="none" stroke="var(--md-sys-color-surface-container-high)" stroke-width="6"></circle>
-            <circle cx="32" cy="32" r="26" fill="none" stroke="${advice.color}" stroke-width="6" stroke-linecap="round"
+            <circle cx="32" cy="32" r="26" fill="none" stroke="var(--md-sys-color-surface-container-high)" stroke-width="5.5"></circle>
+            <circle cx="32" cy="32" r="26" fill="none" stroke="var(--md-sys-color-outline-variant)" stroke-width="1.2" stroke-dasharray="2 5"></circle>
+            <circle cx="32" cy="32" r="26" fill="none" stroke="${advice.color}" stroke-width="5.5" stroke-linecap="round"
               stroke-dasharray="${circ.toFixed(2)}" stroke-dashoffset="${offset.toFixed(2)}"
-              style="transition: stroke-dashoffset 0.6s cubic-bezier(0.22, 1, 0.36, 1);"></circle>
+              style="transition: stroke-dashoffset 0.65s cubic-bezier(0.22, 1, 0.36, 1);"></circle>
           </svg>
+          <div class="gauge-orbit-arm"><span class="gauge-tip-dot"></span></div>
           <span class="card-gauge-val" style="color:${advice.color}">${Math.round(pct)}%</span>
         </div>
       </div>
@@ -2455,16 +2640,26 @@ function renderSubjects() {
   const heroCirc = 2 * Math.PI * 42;
   const heroOffset = heroCirc - (Math.min(overallPct, 100) / 100) * heroCirc;
   document.getElementById('heroRingCircle').style.strokeDashoffset = heroOffset.toFixed(2);
+  const heroRingBox = document.getElementById('heroRingWrap');
+  if (heroRingBox) {
+    const clampedOverall = Math.min(overallPct, 100);
+    heroRingBox.style.setProperty('--fill-pct', `${clampedOverall}%`);
+    heroRingBox.style.setProperty('--hero-deg', `${((clampedOverall / 100) * 360).toFixed(1)}deg`);
+  }
 
   const heroGreet = document.getElementById('heroGreeting');
   const heroText = document.getElementById('heroStatusText');
   if (sumTot === 0) {
+    document.body.setAttribute('data-health', 'neutral');
     heroGreet.textContent = 'Ready to Track! ⚡';
     heroText.textContent = 'Starting fresh from 0/0. Tap + Present or + Add Subject as classes happen.';
   } else if (overallPct >= 75) {
+    const canMissOverall = Math.floor((sumAtt - 0.75 * sumTot) / 0.75);
+    document.body.setAttribute('data-health', canMissOverall > 0 ? 'safe' : 'warn');
     heroGreet.textContent = 'Above 75% Target! ✅';
     heroText.textContent = 'Great consistency! Your BEU end-sem attendance eligibility is safe.';
   } else {
+    document.body.setAttribute('data-health', 'danger');
     heroGreet.textContent = 'Attendance Alert ⚠️';
     heroText.textContent = 'Attend upcoming lectures in DH-02 to push your aggregate back to 75%.';
   }
@@ -2684,7 +2879,11 @@ function renderBiometric() {
   if (heroBioEl) heroBioEl.textContent = `${bPres}/${bTot}`;
 
   const bioCard = document.getElementById('bioStatsCard');
-  if (bioCard) bioCard.style.setProperty('--bio-accent', advice.color);
+  if (bioCard) {
+    bioCard.style.setProperty('--bio-accent', advice.color);
+    bioCard.style.setProperty('--card-accent', advice.color);
+    bioCard.style.setProperty('--liquid-level', `${Math.min(bPct, 100)}%`);
+  }
 
   const adviceEl = document.getElementById('bioAdviceBadge');
   if (adviceEl) {
@@ -2702,6 +2901,10 @@ function renderBiometric() {
   if (gaugeCircle) {
     gaugeCircle.style.stroke = advice.color;
     gaugeCircle.style.strokeDashoffset = offset.toFixed(2);
+  }
+  const bioGaugeEl = document.getElementById('bioCardGauge');
+  if (bioGaugeEl) {
+    bioGaugeEl.style.setProperty('--gauge-deg', `${((Math.min(bPct, 100) / 100) * 360).toFixed(1)}deg`);
   }
   if (gaugePct) {
     gaugePct.style.color = advice.color;
@@ -2975,72 +3178,7 @@ function triggerConfetti() {
   draw();
 }
 
-// Live Ambient Energy Particle & Wave Canvas for Background
-(function initEnergyBackground() {
-  const canvas = document.getElementById('bg-energy-canvas');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  let w, h, particles = [];
-
-  function resize() {
-    w = canvas.width = window.innerWidth;
-    h = canvas.height = window.innerHeight;
-  }
-  window.addEventListener('resize', resize);
-  resize();
-
-  const count = 24;
-  for (let i = 0; i < count; i++) {
-    particles.push({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      r: 1.4 + Math.random() * 2.2,
-      vx: -0.25 + Math.random() * 0.5,
-      vy: -0.35 - Math.random() * 0.45,
-      alpha: 0.18 + Math.random() * 0.35
-    });
-  }
-
-  function animateBg() {
-    ctx.clearRect(0, 0, w, h);
-    const accent = getComputedStyle(document.body).getPropertyValue('--tab-accent').trim() || '#3558C4';
-    ctx.fillStyle = accent;
-    ctx.strokeStyle = accent;
-
-    for (let i = 0; i < particles.length; i++) {
-      const p = particles[i];
-      p.x += p.vx;
-      p.y += p.vy;
-      if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
-      if (p.x < -10) p.x = w + 10;
-      if (p.x > w + 10) p.x = -10;
-
-      ctx.globalAlpha = p.alpha;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fill();
-
-      for (let j = i + 1; j < particles.length; j++) {
-        const p2 = particles[j];
-        const dx = p.x - p2.x;
-        const dy = p.y - p2.y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < 110) {
-          ctx.globalAlpha = (1 - dist / 110) * 0.12;
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.moveTo(p.x, p.y);
-          ctx.lineTo(p2.x, p2.y);
-          ctx.stroke();
-        }
-      }
-    }
-    ctx.globalAlpha = 1;
-    requestAnimationFrame(animateBg);
-  }
-  animateBg();
-})();
-
+// Bento Dot-Matrix & Liquid Wave CSS Animations Active
 function renderAll() {
   renderSubjects();
   renderTimetable();
