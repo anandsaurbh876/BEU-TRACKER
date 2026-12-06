@@ -5396,6 +5396,66 @@
     word-break: break-word;
   }
 
+  /* Fingerprint & PIN Unlock UI */
+  .fp-setup-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 16px;
+    border: 1.5px solid var(--bento-edge);
+    background: var(--bento-tile);
+    margin-bottom: 12px;
+  }
+  .fp-status-pill {
+    font-size: 10.5px;
+    font-weight: 800;
+    color: var(--bento-ink-soft);
+  }
+  .fp-status-pill.on {
+    color: var(--status-safe);
+  }
+  .unlock-fp-btn {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 16px;
+    border: 1.5px solid color-mix(in srgb, var(--tab-accent) 42%, var(--bento-edge));
+    background: color-mix(in srgb, var(--tab-accent) 12%, var(--bento-tile));
+    color: var(--tab-accent);
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.15s ease, background 0.2s ease;
+  }
+  .unlock-fp-btn:active {
+    transform: scale(0.96);
+  }
+  .unlock-divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 12px 0;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--bento-ink-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+  }
+  .unlock-divider::before,
+  .unlock-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--bento-edge);
+  }
+
 </style>
 </head>
 <body data-workspace="overview" data-active-tab="overview">
@@ -5686,6 +5746,9 @@
       Select a profile below to open its private data. Nothing is displayed when logged out.
     </p>
     <div class="login-gate-slots" id="loginGateSlotsRow"></div>
+    <button type="button" class="unlock-fp-btn" id="loginGateQuickFpBtn" style="display:none; margin-bottom:10px;" onclick="triggerQuickGateFingerprint()">
+      👆 Login with Fingerprint
+    </button>
     <button type="button" class="add-sub-chip" style="width:100%; padding:11px 16px; font-size:13px;" onclick="openProfileModal()">
       ✏️ Edit / Setup Profile Details
     </button>
@@ -6371,8 +6434,18 @@
       </div>
     </div>
     <div class="form-group">
-      <label class="form-label">Passcode / PIN (Optional)</label>
-      <input type="password" id="profPinInput" class="form-input" placeholder="••••">
+      <label class="form-label">Password / PIN (Optional)</label>
+      <input type="password" id="profPinInput" class="form-input" placeholder="Enter Password or PIN">
+    </div>
+    <div class="fp-setup-box">
+      <div style="min-width:0;">
+        <div style="font-size:12.5px; font-weight:800;">👆 Fingerprint Unlock</div>
+        <div class="fp-status-pill" id="profFpStatusText">Not enabled for this profile</div>
+      </div>
+      <div style="display:flex; gap:6px; flex-shrink:0;">
+        <button type="button" class="act-btn btn-present" id="profFpRegisterBtn" style="padding:7px 11px; font-size:11.5px;" onclick="registerProfileFingerprint()">👆 Enable</button>
+        <button type="button" class="act-btn btn-absent" id="profFpDisableBtn" style="display:none; padding:7px 10px; font-size:11.5px;" onclick="disableProfileFingerprint()">Off</button>
+      </div>
     </div>
 
     <div style="display:flex; gap:6px; justify-content:space-between; flex-wrap:wrap; margin-top:14px;">
@@ -6385,6 +6458,35 @@
         <button class="act-btn btn-present" id="profSaveBtn" onclick="saveStudentProfile()">✅ Login &amp; Save</button>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- Profile Unlock Modal (Password / PIN + Fingerprint) -->
+<div class="modal-backdrop" id="unlockAuthModal" onclick="if(event.target===this) closeUnlockAuthModal()">
+  <div class="modal-card" style="max-width:390px; text-align:center;">
+    <div style="display:flex; justify-content:flex-end; margin-bottom:-6px;">
+      <button class="act-btn btn-undo" style="padding:5px 9px;" onclick="closeUnlockAuthModal()">✕</button>
+    </div>
+    <div class="profile-avatar-lg" id="unlockAvatar" style="margin:0 auto 10px;">EE</div>
+    <h3 class="font-display" id="unlockTitle" style="font-size:19px; font-weight:900; margin-bottom:3px;">Unlock Profile</h3>
+    <p id="unlockSub" style="font-size:12px; color:var(--bento-ink-soft); font-weight:600; margin-bottom:14px;">
+      Use your Password / PIN or Fingerprint to login
+    </p>
+
+    <div class="form-group" style="text-align:left; margin-bottom:10px;">
+      <label class="form-label">Password / PIN</label>
+      <input type="password" id="unlockPinInput" class="form-input" placeholder="Enter Password or PIN" onkeydown="if(event.key==='Enter') submitUnlockPin()">
+    </div>
+    <button type="button" class="act-btn btn-present" style="width:100%; justify-content:center; padding:11px; font-size:13.5px;" onclick="submitUnlockPin()">
+      🔓 Unlock with Password / PIN
+    </button>
+
+    <div class="unlock-divider">OR</div>
+
+    <button type="button" class="unlock-fp-btn" id="unlockFpBtn" onclick="submitUnlockFingerprint()">
+      👆 Unlock with Fingerprint
+    </button>
+    <p id="unlockFpHint" style="font-size:11px; color:var(--bento-ink-soft); font-weight:600; margin-top:8px;"></p>
   </div>
 </div>
 
@@ -7020,6 +7122,7 @@ document.addEventListener('keydown', (e) => {
     closeAddShModal();
     closeShHardwareModal();
     closeProfileModal();
+    closeUnlockAuthModal();
   }
 });
 
@@ -10975,6 +11078,8 @@ function createEmptyProfileSlot(idx) {
     college: 'GEC Madhubani',
     goal: 'GATE EE & PSU',
     pin: '',
+    biometricEnabled: false,
+    biometricCredId: '',
     lastLogin: ''
   };
 }
@@ -10988,6 +11093,8 @@ function createDefaultPrimaryProfile() {
     college: 'GEC Madhubani',
     goal: 'GATE EE & PSU',
     pin: '',
+    biometricEnabled: false,
+    biometricCredId: '',
     lastLogin: ''
   };
 }
@@ -11285,22 +11392,98 @@ function getProfileInitials(name, fallbackIdx) {
 }
 
 // One-tap profile switching: switches IMMEDIATELY to Profile 1, 2, or 3 even WITHOUT Name/Reg No.
-function selectProfileSlot(idx, closeModalAfter = false) {
-  const slotIdx = Math.max(0, Math.min(MAX_STUDENT_PROFILES - 1, Number(idx) || 0));
+let pendingUnlockContext = null;
+
+function bufToBase64Url(buf) {
+  const bytes = new Uint8Array(buf);
+  let bin = '';
+  for (let i = 0; i < bytes.byteLength; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function base64UrlToBuf(b64) {
+  const pad = '='.repeat((4 - (b64.length % 4)) % 4);
+  const std = (b64 + pad).replace(/-/g, '+').replace(/_/g, '/');
+  const bin = atob(std);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return bytes.buffer;
+}
+
+function isWebAuthnAvailable() {
+  return !!(window.PublicKeyCredential && navigator.credentials && typeof navigator.credentials.create === 'function' && window.isSecureContext);
+}
+
+async function registerProfileFingerprint() {
+  const idx = profileStore.editingIndex;
+  const prof = profileStore.profiles[idx] || createEmptyProfileSlot(idx);
+  const dispName = getProfileDisplayName(prof, idx);
+
+  if (!isWebAuthnAvailable()) {
+    showToast('⚠️ Fingerprint requires HTTPS (GitHub Pages / Chrome) on a biometric-enabled phone');
+    return;
+  }
+
+  try {
+    const challenge = new Uint8Array(32);
+    crypto.getRandomValues(challenge);
+    const userId = new TextEncoder().encode(`beu_ee_profile_${idx + 1}`);
+    const cred = await navigator.credentials.create({
+      publicKey: {
+        challenge,
+        rp: { name: 'BEU 5th Sem EE Tracker' },
+        user: {
+          id: userId,
+          name: prof.email || `profile${idx + 1}@beu.local`,
+          displayName: dispName
+        },
+        pubKeyCredParams: [
+          { type: 'public-key', alg: -7 },
+          { type: 'public-key', alg: -257 }
+        ],
+        authenticatorSelection: {
+          authenticatorAttachment: 'platform',
+          userVerification: 'required'
+        },
+        timeout: 60000,
+        attestation: 'none'
+      }
+    });
+
+    if (cred && cred.rawId) {
+      prof.biometricEnabled = true;
+      prof.biometricCredId = bufToBase64Url(cred.rawId);
+      profileStore.profiles[idx] = prof;
+      saveStudentProfileState();
+      populateProfileModalFields();
+      renderLoginGateScreen();
+      showToast(`👆 Fingerprint enabled for ${dispName}!`);
+    }
+  } catch (err) {
+    if (err && err.name === 'NotAllowedError') {
+      showToast('Fingerprint registration cancelled');
+    } else {
+      showToast('⚠️ Device fingerprint sensor unavailable in this browser/WebView');
+    }
+  }
+}
+
+function disableProfileFingerprint() {
+  const idx = profileStore.editingIndex;
+  const prof = profileStore.profiles[idx] || createEmptyProfileSlot(idx);
+  prof.biometricEnabled = false;
+  prof.biometricCredId = '';
+  profileStore.profiles[idx] = prof;
+  saveStudentProfileState();
+  populateProfileModalFields();
+  renderLoginGateScreen();
+  showToast('Fingerprint unlock disabled');
+}
+
+function completeProfileSlotLogin(slotIdx, closeModalAfter = false) {
   const target = profileStore.profiles[slotIdx] || createEmptyProfileSlot(slotIdx);
   const displayName = getProfileDisplayName(target, slotIdx);
 
-  // Check optional PIN only if a PIN is set on that slot and we are entering it
-  if (target.pin && (!profileStore.loggedIn || profileStore.activeIndex !== slotIdx)) {
-    const entered = prompt(`Enter PIN for ${displayName}:`);
-    if (entered === null) return;
-    if (entered.trim() !== String(target.pin).trim()) {
-      showToast('❌ Incorrect PIN');
-      return;
-    }
-  }
-
-  // Persist outgoing profile data if currently logged in
   if (profileStore.loggedIn) {
     saveAllActiveProfileData();
   }
@@ -11325,6 +11508,133 @@ function selectProfileSlot(idx, closeModalAfter = false) {
     }
   }
   showToast(`👤 Opened ${displayName}`);
+}
+
+function openUnlockAuthModal(slotIdx, closeModalAfter) {
+  const target = profileStore.profiles[slotIdx] || createEmptyProfileSlot(slotIdx);
+  const displayName = getProfileDisplayName(target, slotIdx);
+  pendingUnlockContext = { slotIdx, closeModalAfter };
+
+  const avEl = document.getElementById('unlockAvatar');
+  const titleEl = document.getElementById('unlockTitle');
+  const subEl = document.getElementById('unlockSub');
+  const pinInp = document.getElementById('unlockPinInput');
+  const fpBtn = document.getElementById('unlockFpBtn');
+  const fpHint = document.getElementById('unlockFpHint');
+
+  if (avEl) avEl.textContent = getProfileInitials(target.name, slotIdx);
+  if (titleEl) titleEl.textContent = displayName;
+  if (subEl) subEl.textContent = target.regNo ? `Reg: ${target.regNo} • Enter Password/PIN or Fingerprint` : 'Enter Password / PIN or use Fingerprint';
+  if (pinInp) {
+    pinInp.value = '';
+    setTimeout(() => pinInp.focus(), 120);
+  }
+  if (fpBtn) {
+    fpBtn.textContent = target.biometricEnabled ? '👆 Unlock with Fingerprint' : '👆 Fingerprint (Not Enabled Yet)';
+  }
+  if (fpHint) {
+    fpHint.textContent = target.biometricEnabled
+      ? 'Tap Fingerprint button above to verify with your phone sensor'
+      : 'Enable Fingerprint inside Profile Settings to unlock with one touch';
+  }
+
+  const m = document.getElementById('unlockAuthModal');
+  if (m) m.classList.add('open');
+}
+
+function closeUnlockAuthModal() {
+  pendingUnlockContext = null;
+  const m = document.getElementById('unlockAuthModal');
+  if (m) m.classList.remove('open');
+}
+
+function submitUnlockPin() {
+  if (!pendingUnlockContext) return;
+  const { slotIdx, closeModalAfter } = pendingUnlockContext;
+  const target = profileStore.profiles[slotIdx] || createEmptyProfileSlot(slotIdx);
+  const pinInp = document.getElementById('unlockPinInput');
+  const entered = pinInp ? pinInp.value.trim() : '';
+
+  if (target.pin && entered !== String(target.pin).trim()) {
+    showToast('❌ Incorrect Password / PIN');
+    if (pinInp) {
+      pinInp.value = '';
+      pinInp.focus();
+    }
+    return;
+  }
+
+  closeUnlockAuthModal();
+  completeProfileSlotLogin(slotIdx, closeModalAfter);
+}
+
+async function submitUnlockFingerprint() {
+  if (!pendingUnlockContext) return;
+  const { slotIdx, closeModalAfter } = pendingUnlockContext;
+  const target = profileStore.profiles[slotIdx] || createEmptyProfileSlot(slotIdx);
+
+  if (!target.biometricEnabled || !target.biometricCredId) {
+    showToast('ℹ️ Enable Fingerprint in Profile Settings first (or use Password/PIN)');
+    return;
+  }
+
+  if (!isWebAuthnAvailable()) {
+    showToast('⚠️ Fingerprint requires HTTPS (GitHub Pages / Chrome); use Password/PIN');
+    return;
+  }
+
+  try {
+    const challenge = new Uint8Array(32);
+    crypto.getRandomValues(challenge);
+    const assertion = await navigator.credentials.get({
+      publicKey: {
+        challenge,
+        allowCredentials: [{
+          id: base64UrlToBuf(target.biometricCredId),
+          type: 'public-key',
+          transports: ['internal']
+        }],
+        userVerification: 'required',
+        timeout: 60000
+      }
+    });
+
+    if (assertion) {
+      triggerHaptic(18);
+      closeUnlockAuthModal();
+      completeProfileSlotLogin(slotIdx, closeModalAfter);
+    }
+  } catch (err) {
+    if (err && err.name === 'NotAllowedError') {
+      showToast('Fingerprint cancelled — you can use Password/PIN');
+    } else {
+      showToast('⚠️ Fingerprint failed — please unlock with Password/PIN');
+    }
+  }
+}
+
+function triggerQuickGateFingerprint() {
+  const fpIdx = profileStore.profiles.findIndex(p => p && p.biometricEnabled && p.biometricCredId);
+  if (fpIdx === -1) {
+    showToast('Enable Fingerprint in Profile Settings first');
+    return;
+  }
+  openUnlockAuthModal(fpIdx, true);
+  submitUnlockFingerprint();
+}
+
+function selectProfileSlot(idx, closeModalAfter = false) {
+  const slotIdx = Math.max(0, Math.min(MAX_STUDENT_PROFILES - 1, Number(idx) || 0));
+  const target = profileStore.profiles[slotIdx] || createEmptyProfileSlot(slotIdx);
+
+  // If Password/PIN or Fingerprint is configured on this slot and we are entering it, open Unlock Modal
+  const needsAuth = !!(target.pin || (target.biometricEnabled && target.biometricCredId));
+  if (needsAuth && (!profileStore.loggedIn || profileStore.activeIndex !== slotIdx)) {
+    openUnlockAuthModal(slotIdx, closeModalAfter);
+    return;
+  }
+
+  completeProfileSlotLogin(slotIdx, closeModalAfter);
 }
 
 function populateProfileModalFields() {
@@ -11367,6 +11677,17 @@ function populateProfileModalFields() {
   if (saveBtn) saveBtn.textContent = `✅ Enter / Save ${dispName}`;
   if (heading) heading.textContent = dispName;
   if (avatar) avatar.textContent = getProfileInitials(prof.name, idx);
+
+  const fpStatus = document.getElementById('profFpStatusText');
+  const fpRegBtn = document.getElementById('profFpRegisterBtn');
+  const fpDisBtn = document.getElementById('profFpDisableBtn');
+  const hasFp = !!(prof.biometricEnabled && prof.biometricCredId);
+  if (fpStatus) {
+    fpStatus.textContent = hasFp ? '🟢 Fingerprint active for quick unlock' : 'Not enabled • Tap Enable to link sensor';
+    fpStatus.classList.toggle('on', hasFp);
+  }
+  if (fpRegBtn) fpRegBtn.textContent = hasFp ? '🔄 Re-link' : '👆 Enable';
+  if (fpDisBtn) fpDisBtn.style.display = hasFp ? 'inline-flex' : 'none';
 }
 
 function openProfileModal() {
@@ -11389,6 +11710,7 @@ function saveStudentProfile() {
     saveAllActiveProfileData();
   }
 
+  const prevProf = profileStore.profiles[idx] || createEmptyProfileSlot(idx);
   profileStore.profiles[idx] = {
     id: 'prof_' + (idx + 1),
     name,
@@ -11397,6 +11719,8 @@ function saveStudentProfile() {
     college: document.getElementById('profCollegeInput').value.trim() || 'GEC Madhubani',
     goal: document.getElementById('profGoalInput').value.trim() || 'GATE EE & PSU',
     pin: document.getElementById('profPinInput').value.trim(),
+    biometricEnabled: !!prevProf.biometricEnabled,
+    biometricCredId: prevProf.biometricCredId || '',
     lastLogin: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })
   };
   profileStore.activeIndex = idx;
@@ -11442,8 +11766,11 @@ function renderLoginGateScreen() {
   gateRow.innerHTML = profileStore.profiles.map((p, i) => {
     const dispName = getProfileDisplayName(p, i);
     const hasName = !!(p && p.name && p.name.trim());
+    const hasFp = !!(p && p.biometricEnabled && p.biometricCredId);
+    const hasPin = !!(p && p.pin);
+    const lockTag = hasFp && hasPin ? '🔒👆' : (hasFp ? '👆' : (hasPin ? '🔒' : ''));
     const subTxt = hasName
-      ? (p.regNo ? p.regNo : 'Tap to Open')
+      ? (p.regNo ? `${lockTag ? lockTag + ' ' : ''}${p.regNo}` : (lockTag ? `${lockTag} Tap to Unlock` : 'Tap to Open'))
       : 'Tap to Setup';
     return `
       <button type="button" class="prof-slot-card ${hasName ? 'active' : ''}" onclick="selectProfileSlot(${i}, true)">
@@ -11453,6 +11780,18 @@ function renderLoginGateScreen() {
       </button>
     `;
   }).join('');
+
+  const quickFpBtn = document.getElementById('loginGateQuickFpBtn');
+  if (quickFpBtn) {
+    const fpProfIdx = profileStore.profiles.findIndex(p => p && p.biometricEnabled && p.biometricCredId);
+    if (fpProfIdx !== -1) {
+      const fpName = getProfileDisplayName(profileStore.profiles[fpProfIdx], fpProfIdx);
+      quickFpBtn.textContent = `👆 Fingerprint Login (${fpName.split(/\s+/)[0]})`;
+      quickFpBtn.style.display = 'inline-flex';
+    } else {
+      quickFpBtn.style.display = 'none';
+    }
+  }
 }
 
 function renderStudentProfileUI() {
