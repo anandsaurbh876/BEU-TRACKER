@@ -5242,15 +5242,11 @@
   body[data-logged-in="false"] #tab-circuit,
   body[data-logged-in="false"] .bottom-nav,
   body[data-logged-in="false"] .sh-bottom-room-dock,
-  body[data-logged-in="false"] .top-actions .icon-btn:not(#themeBtn):not(#threeDotBtn),
+  body[data-logged-in="false"] #threeBarBtn,
+  body[data-logged-in="false"] #threeDotBtn,
+  body[data-logged-in="false"] .top-actions .icon-btn:not(#themeBtn),
   body[data-logged-in="false"] .net-status-pill {
     display: none !important;
-  }
-
-  #threeBarBtn,
-  #threeDotBtn {
-    display: inline-flex !important;
-    flex-shrink: 0;
   }
 
   #loginGateScreen {
@@ -8049,11 +8045,6 @@ document.addEventListener('click', (e) => {
 });
 
 function shiftWorkspace(mode) {
-  if (typeof profileStore !== 'undefined' && !profileStore.loggedIn) {
-    showToast('🔒 Please select a profile first');
-    openProfileModal();
-    return;
-  }
   const navButtons = document.querySelectorAll('.nav-item');
   if (mode === 'overview') {
     document.body.setAttribute('data-workspace', 'overview');
@@ -11385,11 +11376,6 @@ function renderStudentProfileUI() {
 
 
 function openRsLogixWorkspace() {
-  if (typeof profileStore !== 'undefined' && !profileStore.loggedIn) {
-    showToast('🔒 Please select a profile first');
-    openProfileModal();
-    return;
-  }
   document.body.setAttribute('data-workspace', 'circuit');
   document.body.setAttribute('data-active-tab', 'circuit');
   document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active', 'anim-right', 'anim-left', 'anim-zoom', 'anim-glide'));
