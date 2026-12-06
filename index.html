@@ -5242,11 +5242,88 @@
   body[data-logged-in="false"] #tab-circuit,
   body[data-logged-in="false"] .bottom-nav,
   body[data-logged-in="false"] .sh-bottom-room-dock,
-  body[data-logged-in="false"] #threeBarBtn,
-  body[data-logged-in="false"] #threeDotBtn,
-  body[data-logged-in="false"] .top-actions .icon-btn:not(#themeBtn),
+  body[data-logged-in="false"] .top-actions .icon-btn:not(#themeBtn):not(#threeDotBtn),
   body[data-logged-in="false"] .net-status-pill {
     display: none !important;
+  }
+
+  #threeBarBtn,
+  #threeDotBtn {
+    display: inline-flex !important;
+    flex-shrink: 0;
+  }
+
+  /* Keep left ☰ and right ⋮ strictly visible inside mobile screen width */
+  .brand-wrap {
+    min-width: 0;
+    flex: 1;
+  }
+  .brand-wrap > div {
+    min-width: 0;
+    overflow: hidden;
+  }
+  .brand-title,
+  .brand-sub {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .top-actions {
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 580px) {
+    .top-bar {
+      padding: 10px 10px;
+      gap: 6px;
+    }
+    .brand-wrap {
+      gap: 7px;
+    }
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      font-size: 13px;
+      border-radius: 11px;
+      flex-shrink: 0;
+    }
+    .brand-badge::after {
+      width: 15px;
+      height: 15px;
+      font-size: 9px;
+    }
+    .brand-title {
+      font-size: 14px;
+    }
+    .brand-sub {
+      font-size: 10px;
+    }
+    .top-actions {
+      gap: 4px;
+    }
+    .top-actions .net-status-pill {
+      display: none !important;
+    }
+    .profile-chip-btn {
+      padding: 0 7px 0 4px;
+      height: 34px;
+      font-size: 11px;
+      max-width: 92px;
+    }
+    .profile-chip-btn #topProfileName {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .icon-btn {
+      height: 34px;
+      padding: 0 8px;
+      font-size: 11px;
+    }
+    .icon-btn.round {
+      width: 34px;
+      height: 34px;
+    }
   }
 
   #loginGateScreen {
@@ -5298,6 +5375,25 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px;
     margin: 18px 0 16px;
+  }
+
+  .login-gate-slots .prof-slot-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 11px 7px;
+    gap: 3px;
+  }
+
+  .login-gate-slots .prof-slot-name {
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    line-height: 1.25;
+    font-size: 11px;
+    word-break: break-word;
   }
 
 </style>
@@ -8045,6 +8141,11 @@ document.addEventListener('click', (e) => {
 });
 
 function shiftWorkspace(mode) {
+  if (typeof profileStore !== 'undefined' && !profileStore.loggedIn) {
+    showToast('🔒 Please select a profile first');
+    openProfileModal();
+    return;
+  }
   const navButtons = document.querySelectorAll('.nav-item');
   if (mode === 'overview') {
     document.body.setAttribute('data-workspace', 'overview');
@@ -10878,6 +10979,19 @@ function createEmptyProfileSlot(idx) {
   };
 }
 
+function createDefaultPrimaryProfile() {
+  return {
+    id: 'prof_1',
+    name: 'SAURABH KUMAR ANAND',
+    regNo: '25103150905',
+    email: 'anandsaurabh876@gmail.com',
+    college: 'GEC Madhubani',
+    goal: 'GATE EE & PSU',
+    pin: '',
+    lastLogin: ''
+  };
+}
+
 let profileStore = (function initMultiProfileStore() {
   try {
     const rawV2 = localStorage.getItem('beu_student_profiles_v2');
@@ -10887,31 +11001,34 @@ let profileStore = (function initMultiProfileStore() {
         while (parsed.profiles.length < MAX_STUDENT_PROFILES) {
           parsed.profiles.push(createEmptyProfileSlot(parsed.profiles.length));
         }
+        const slots = parsed.profiles.slice(0, MAX_STUDENT_PROFILES);
+        const anyNamed = slots.some(p => p && p.name && p.name.trim());
+        if (!anyNamed && (!slots[0] || !slots[0].name)) {
+          slots[0] = createDefaultPrimaryProfile();
+        }
         return {
-          loggedIn: !!parsed.loggedIn,
+          loggedIn: false,
           activeIndex: Math.max(0, Math.min(MAX_STUDENT_PROFILES - 1, Number(parsed.activeIndex) || 0)),
           editingIndex: Math.max(0, Math.min(MAX_STUDENT_PROFILES - 1, Number(parsed.activeIndex) || 0)),
-          profiles: parsed.profiles.slice(0, MAX_STUDENT_PROFILES)
+          profiles: slots
         };
       }
     }
     const rawV1 = localStorage.getItem('beu_student_profile_v1');
-    const slots = [createEmptyProfileSlot(0), createEmptyProfileSlot(1), createEmptyProfileSlot(2)];
-    let wasLoggedIn = false;
+    const slots = [createDefaultPrimaryProfile(), createEmptyProfileSlot(1), createEmptyProfileSlot(2)];
     if (rawV1) {
       const p1 = JSON.parse(rawV1);
       if (p1 && p1.name) {
         slots[0] = { ...slots[0], ...p1, id: 'prof_1' };
-        wasLoggedIn = !!p1.loggedIn;
       }
     }
-    return { loggedIn: wasLoggedIn, activeIndex: 0, editingIndex: 0, profiles: slots };
+    return { loggedIn: false, activeIndex: 0, editingIndex: 0, profiles: slots };
   } catch {
     return {
       loggedIn: false,
       activeIndex: 0,
       editingIndex: 0,
-      profiles: [createEmptyProfileSlot(0), createEmptyProfileSlot(1), createEmptyProfileSlot(2)]
+      profiles: [createDefaultPrimaryProfile(), createEmptyProfileSlot(1), createEmptyProfileSlot(2)]
     };
   }
 })();
@@ -11201,8 +11318,13 @@ function selectProfileSlot(idx, closeModalAfter = false) {
 
   if (closeModalAfter) {
     closeProfileModal();
+    if (!document.body.getAttribute('data-workspace')) {
+      shiftWorkspace('overview');
+    } else {
+      renderAllModesOverview();
+    }
   }
-  showToast(`👤 Switched to ${displayName}`);
+  showToast(`👤 Opened ${displayName}`);
 }
 
 function populateProfileModalFields() {
@@ -11320,11 +11442,14 @@ function renderLoginGateScreen() {
   gateRow.innerHTML = profileStore.profiles.map((p, i) => {
     const dispName = getProfileDisplayName(p, i);
     const hasName = !!(p && p.name && p.name.trim());
+    const subTxt = hasName
+      ? (p.regNo ? p.regNo : 'Tap to Open')
+      : 'Tap to Setup';
     return `
-      <button type="button" class="prof-slot-card" onclick="selectProfileSlot(${i}, true)">
+      <button type="button" class="prof-slot-card ${hasName ? 'active' : ''}" onclick="selectProfileSlot(${i}, true)">
         <div class="prof-slot-av">${getProfileInitials(p && p.name, i)}</div>
         <div class="prof-slot-name">${dispName}</div>
-        <div class="prof-slot-sub">${hasName && p.regNo ? p.regNo : 'Tap to Login'}</div>
+        <div class="prof-slot-sub">${subTxt}</div>
       </button>
     `;
   }).join('');
@@ -11376,6 +11501,11 @@ function renderStudentProfileUI() {
 
 
 function openRsLogixWorkspace() {
+  if (typeof profileStore !== 'undefined' && !profileStore.loggedIn) {
+    showToast('🔒 Please select a profile first');
+    openProfileModal();
+    return;
+  }
   document.body.setAttribute('data-workspace', 'circuit');
   document.body.setAttribute('data-active-tab', 'circuit');
   document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active', 'anim-right', 'anim-left', 'anim-zoom', 'anim-glide'));
