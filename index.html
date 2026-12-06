@@ -1,4 +1,4 @@
-!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -5230,6 +5230,80 @@
     font-weight: 900;
   }
 
+
+  /* =====================================================================
+     PER-PROFILE DATA ISOLATION & LOGIN GATE (Logged-Out = Show Nothing)
+     ===================================================================== */
+  body[data-logged-in="false"] main.container,
+  body[data-logged-in="false"] #tab-home,
+  body[data-logged-in="false"] #tab-gate,
+  body[data-logged-in="false"] #tab-campus,
+  body[data-logged-in="false"] #tab-sensors,
+  body[data-logged-in="false"] #tab-circuit,
+  body[data-logged-in="false"] .bottom-nav,
+  body[data-logged-in="false"] .sh-bottom-room-dock,
+  body[data-logged-in="false"] .top-actions .icon-btn:not(#themeBtn):not(#threeDotBtn),
+  body[data-logged-in="false"] .net-status-pill {
+    display: none !important;
+  }
+
+  #threeBarBtn,
+  #threeDotBtn {
+    display: inline-flex !important;
+    flex-shrink: 0;
+  }
+
+  #loginGateScreen {
+    display: none;
+    min-height: calc(100vh - 82px);
+    padding: 24px 16px 40px;
+    position: relative;
+    z-index: 5;
+    align-items: center;
+    justify-content: center;
+  }
+
+  body[data-logged-in="false"] #loginGateScreen {
+    display: flex;
+  }
+
+  .login-gate-card {
+    width: 100%;
+    max-width: 440px;
+    background: var(--bento-card);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border: 1.5px solid var(--bento-border);
+    border-radius: 30px;
+    padding: 26px 22px 24px;
+    box-shadow: var(--card-shadow);
+    text-align: center;
+    animation: bentoSpringIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .login-gate-logo {
+    width: 62px;
+    height: 62px;
+    margin: 0 auto 12px;
+    border-radius: 20px;
+    background: var(--hero-gradient);
+    color: #FFFFFF;
+    font-family: 'Outfit', sans-serif;
+    font-size: 24px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.28);
+  }
+
+  .login-gate-slots {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 18px 0 16px;
+  }
+
 </style>
 </head>
 <body data-workspace="overview" data-active-tab="overview">
@@ -5509,6 +5583,25 @@
     </div>
   </aside>
 </div>
+
+
+<!-- LOGIN GATE SCREEN (Visible ONLY when Logged Out — Hides All App Data Until Logged In) -->
+<section id="loginGateScreen" aria-label="Profile Login Gate">
+  <div class="login-gate-card">
+    <div class="login-gate-logo">EE</div>
+    <h2 class="font-display" style="font-size:21px; font-weight:900; margin-bottom:4px;">Profile Login Required</h2>
+    <p style="font-size:12.5px; color:var(--bento-ink-soft); font-weight:600; line-height:1.45;">
+      Select a profile below to open its private data. Nothing is displayed when logged out.
+    </p>
+    <div class="login-gate-slots" id="loginGateSlotsRow"></div>
+    <button type="button" class="add-sub-chip" style="width:100%; padding:11px 16px; font-size:13px;" onclick="openProfileModal()">
+      ✏️ Edit / Setup Profile Details
+    </button>
+    <p style="font-size:11px; color:var(--bento-ink-soft); font-weight:600; margin-top:10px;">
+      Tip: Tap Profile 1, 2, or 3 directly to switch — Name &amp; Reg No. are optional.
+    </p>
+  </div>
+</section>
 
 <main class="container">
 
@@ -6154,21 +6247,21 @@
         <div class="profile-avatar-lg" id="modalProfileAvatar" style="width:42px; height:42px; font-size:16px;">EE</div>
         <div>
           <h3 style="font-size:18px; font-weight:800;" id="profileModalHeading">Student Profiles &amp; Login</h3>
-          <p style="font-size:11px; color:var(--bento-ink-soft); font-weight:600;" id="profileModalSub">Switch between up to 3 profiles • Saved app data stays intact.</p>
+          <p style="font-size:11px; color:var(--bento-ink-soft); font-weight:600;" id="profileModalSub">Each profile keeps its own private data. Tap any slot to switch directly.</p>
         </div>
       </div>
       <button class="act-btn btn-undo" style="padding:6px 10px;" onclick="closeProfileModal()">✕</button>
     </div>
 
-    <div class="form-label" style="margin-bottom:6px;">Saved Profiles (Tap to Switch or Add up to 3)</div>
+    <div class="form-label" style="margin-bottom:6px;">Switch Profile (Tap Profile 1, 2, or 3 directly)</div>
     <div class="prof-slots-row" id="profileSlotsRow"></div>
 
     <div class="form-group">
-      <label class="form-label">Full Name *</label>
+      <label class="form-label">Full Name (Optional)</label>
       <input type="text" id="profNameInput" class="form-input" placeholder="e.g., Rahul Kumar">
     </div>
     <div class="form-group">
-      <label class="form-label">BEU Registration No. / Roll No. *</label>
+      <label class="form-label">BEU Registration No. / Roll No. (Optional)</label>
       <input type="text" id="profRegInput" class="form-input" placeholder="e.g., 24103128001">
     </div>
     <div class="form-group">
@@ -7956,6 +8049,11 @@ document.addEventListener('click', (e) => {
 });
 
 function shiftWorkspace(mode) {
+  if (typeof profileStore !== 'undefined' && !profileStore.loggedIn) {
+    showToast('🔒 Please select a profile first');
+    openProfileModal();
+    return;
+  }
   const navButtons = document.querySelectorAll('.nav-item');
   if (mode === 'overview') {
     document.body.setAttribute('data-workspace', 'overview');
@@ -10806,7 +10904,6 @@ let profileStore = (function initMultiProfileStore() {
         };
       }
     }
-    // Migrate single v1 profile seamlessly into Slot 1 if present
     const rawV1 = localStorage.getItem('beu_student_profile_v1');
     const slots = [createEmptyProfileSlot(0), createEmptyProfileSlot(1), createEmptyProfileSlot(2)];
     let wasLoggedIn = false;
@@ -10828,6 +10925,230 @@ let profileStore = (function initMultiProfileStore() {
   }
 })();
 
+// =====================================================================
+// PER-PROFILE ISOLATED STORAGE ENGINE (Profile 1, Profile 2, Profile 3)
+// =====================================================================
+function getProfileStorageKey(baseKey, slotIdx) {
+  const idx = typeof slotIdx === 'number' ? slotIdx : profileStore.activeIndex;
+  const safeIdx = Math.max(0, Math.min(MAX_STUDENT_PROFILES - 1, idx));
+  return `${baseKey}__p${safeIdx + 1}`;
+}
+
+function createFreshAppState(themeKeep) {
+  return {
+    subjects: JSON.parse(JSON.stringify(DEFAULT_BEU_5TH_EE_SUBJECTS)),
+    history: [],
+    completedUnits: {},
+    biometricLogs: [],
+    biometricDaysPresent: 0,
+    biometricTotalWorkingDays: 0,
+    biometricDayHistory: [],
+    group: 'G1',
+    theme: themeKeep || 'light'
+  };
+}
+
+function createFreshShState() {
+  return {
+    devices: JSON.parse(JSON.stringify(DEFAULT_HOME_EQUIPMENT)),
+    espUrl: '',
+    tariff: 7.5
+  };
+}
+
+function createFreshGateState() {
+  return {
+    subjects: JSON.parse(JSON.stringify(DEFAULT_GATE_SUBJECTS)),
+    pyqs: []
+  };
+}
+
+function createFreshCampusState() {
+  return {
+    tasks: JSON.parse(JSON.stringify(DEFAULT_CAMPUS_TASKS))
+  };
+}
+
+function createFreshSensorState() {
+  return {
+    tempC: 26.4,
+    humidity: 58,
+    voltageV: 231.5,
+    currentA: 1.85,
+    lastSample: '--:--'
+  };
+}
+
+function createFreshPlcState() {
+  return {
+    subMode: 'schematic',
+    title: RS500_PRESETS.rs500_motor.title,
+    labels: { ...RS500_PRESETS.rs500_motor.labels },
+    code: RS500_PRESETS.rs500_motor.code,
+    inputs: { 'I0.0': 0, 'I0.1': 0, 'I0.2': 0, 'I0.3': 0, 'I0.4': 0, 'I0.5': 0, 'I0.6': 0, 'I0.7': 0 },
+    outputs: { 'Q0.0': 0, 'Q0.1': 0, 'Q0.2': 0, 'Q0.3': 0, 'Q0.4': 0, 'Q0.5': 0 },
+    mem: { 'M0.0': 0, 'M0.1': 0, 'M0.2': 0, 'M0.3': 0, 'M0.4': 0, 'M0.5': 0, 'M0.6': 0, 'M0.7': 0 },
+    n7: 0
+  };
+}
+
+function migrateLegacyDataToProfile1Once() {
+  try {
+    const pairs = [
+      'beu_5th_ee_gec_v4',
+      'beu_smart_home_v1',
+      'beu_gate_ee_v1',
+      'beu_campus_util_v1',
+      'beu_sensor_mon_v1',
+      'beu_circuit_sim_v1',
+      'beu_plc_sim_v1'
+    ];
+    pairs.forEach(baseKey => {
+      const p1Key = getProfileStorageKey(baseKey, 0);
+      if (!localStorage.getItem(p1Key)) {
+        const legacyVal = localStorage.getItem(baseKey);
+        if (legacyVal) {
+          localStorage.setItem(p1Key, legacyVal);
+        }
+      }
+    });
+  } catch {}
+}
+
+migrateLegacyDataToProfile1Once();
+
+// Override all state savers to write into the ACTIVE profile's isolated namespace
+saveState = function() {
+  try {
+    localStorage.setItem(getProfileStorageKey('beu_5th_ee_gec_v4'), JSON.stringify(appState));
+  } catch {}
+};
+
+saveShState = function() {
+  try {
+    localStorage.setItem(getProfileStorageKey('beu_smart_home_v1'), JSON.stringify(shState));
+  } catch {}
+};
+
+saveGateState = function() {
+  try {
+    localStorage.setItem(getProfileStorageKey('beu_gate_ee_v1'), JSON.stringify(gateState));
+  } catch {}
+};
+
+saveCampusState = function() {
+  try {
+    localStorage.setItem(getProfileStorageKey('beu_campus_util_v1'), JSON.stringify(campusState));
+  } catch {}
+};
+
+saveSensorState = function() {
+  try {
+    localStorage.setItem(getProfileStorageKey('beu_sensor_mon_v1'), JSON.stringify(sensorState));
+  } catch {}
+};
+
+saveCircuitState = function() {
+  try {
+    localStorage.setItem(getProfileStorageKey('beu_circuit_sim_v1'), JSON.stringify(circuitState));
+  } catch {}
+};
+
+savePlcState = function() {
+  try {
+    localStorage.setItem(getProfileStorageKey('beu_plc_sim_v1'), JSON.stringify(plcState));
+  } catch {}
+};
+
+function saveAllActiveProfileData() {
+  saveState();
+  saveShState();
+  saveGateState();
+  saveCampusState();
+  saveSensorState();
+  saveCircuitState();
+  savePlcState();
+}
+
+function loadProfileWorkspaceData(slotIdx) {
+  const idx = Math.max(0, Math.min(MAX_STUDENT_PROFILES - 1, Number(slotIdx) || 0));
+  const currentTheme = (appState && appState.theme) ? appState.theme : 'light';
+
+  try {
+    const rawApp = localStorage.getItem(getProfileStorageKey('beu_5th_ee_gec_v4', idx));
+    appState = rawApp ? JSON.parse(rawApp) : createFreshAppState(currentTheme);
+    if (!Array.isArray(appState.subjects)) appState.subjects = JSON.parse(JSON.stringify(DEFAULT_BEU_5TH_EE_SUBJECTS));
+    if (typeof appState.biometricDaysPresent !== 'number') {
+      appState.biometricDaysPresent = 0;
+      appState.biometricTotalWorkingDays = 0;
+      appState.biometricDayHistory = [];
+    }
+  } catch {
+    appState = createFreshAppState(currentTheme);
+  }
+
+  try {
+    const rawSh = localStorage.getItem(getProfileStorageKey('beu_smart_home_v1', idx));
+    shState = rawSh ? JSON.parse(rawSh) : createFreshShState();
+    if (!Array.isArray(shState.devices)) shState.devices = JSON.parse(JSON.stringify(DEFAULT_HOME_EQUIPMENT));
+  } catch {
+    shState = createFreshShState();
+  }
+  shSelectedRoom = 'All';
+
+  try {
+    const rawGate = localStorage.getItem(getProfileStorageKey('beu_gate_ee_v1', idx));
+    gateState = rawGate ? JSON.parse(rawGate) : createFreshGateState();
+    if (!Array.isArray(gateState.subjects)) gateState.subjects = JSON.parse(JSON.stringify(DEFAULT_GATE_SUBJECTS));
+    if (!Array.isArray(gateState.pyqs)) gateState.pyqs = [];
+  } catch {
+    gateState = createFreshGateState();
+  }
+
+  try {
+    const rawCampus = localStorage.getItem(getProfileStorageKey('beu_campus_util_v1', idx));
+    campusState = rawCampus ? JSON.parse(rawCampus) : createFreshCampusState();
+    if (!Array.isArray(campusState.tasks)) campusState.tasks = JSON.parse(JSON.stringify(DEFAULT_CAMPUS_TASKS));
+  } catch {
+    campusState = createFreshCampusState();
+  }
+
+  try {
+    const rawSensor = localStorage.getItem(getProfileStorageKey('beu_sensor_mon_v1', idx));
+    sensorState = rawSensor ? JSON.parse(rawSensor) : createFreshSensorState();
+  } catch {
+    sensorState = createFreshSensorState();
+  }
+
+  try {
+    const rawCir = localStorage.getItem(getProfileStorageKey('beu_circuit_sim_v1', idx));
+    circuitState = rawCir ? JSON.parse(rawCir) : createPresetData('divider_led');
+    if (!circuitState || !Array.isArray(circuitState.components)) circuitState = createPresetData('divider_led');
+  } catch {
+    circuitState = createPresetData('divider_led');
+  }
+
+  try {
+    const rawPlc = localStorage.getItem(getProfileStorageKey('beu_plc_sim_v1', idx));
+    plcState = rawPlc ? JSON.parse(rawPlc) : createFreshPlcState();
+    if (typeof plcState.n7 !== 'number') plcState.n7 = 0;
+  } catch {
+    plcState = createFreshPlcState();
+  }
+
+  const plcEd = document.getElementById('plcCodeEditor');
+  if (plcEd) plcEd.value = plcState.code || '';
+  parsePlcProgram(plcState.code || '', true);
+
+  applyTheme();
+  renderAll();
+  renderGatePrep();
+  renderCampusUtility();
+  renderSensorMonitor();
+  renderCircuitBench();
+  syncWorkspaceSwitcherUI();
+}
+
 function saveStudentProfileState() {
   try {
     localStorage.setItem('beu_student_profiles_v2', JSON.stringify({
@@ -10842,37 +11163,55 @@ function getActiveStudentProfile() {
   return profileStore.profiles[profileStore.activeIndex] || profileStore.profiles[0];
 }
 
-function getProfileInitials(name) {
+function getProfileDisplayName(prof, idx) {
+  const clean = prof && prof.name ? String(prof.name).trim() : '';
+  return clean || ('Profile ' + (idx + 1));
+}
+
+function getProfileInitials(name, fallbackIdx) {
   const clean = String(name || '').trim();
-  if (!clean) return 'EE';
+  if (!clean) return typeof fallbackIdx === 'number' ? ('P' + (fallbackIdx + 1)) : 'EE';
   const parts = clean.split(/\s+/);
   if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
   return clean.slice(0, 2).toUpperCase();
 }
 
-function selectProfileSlot(idx) {
+// One-tap profile switching: switches IMMEDIATELY to Profile 1, 2, or 3 even WITHOUT Name/Reg No.
+function selectProfileSlot(idx, closeModalAfter = false) {
   const slotIdx = Math.max(0, Math.min(MAX_STUDENT_PROFILES - 1, Number(idx) || 0));
-  const target = profileStore.profiles[slotIdx];
-  profileStore.editingIndex = slotIdx;
+  const target = profileStore.profiles[slotIdx] || createEmptyProfileSlot(slotIdx);
+  const displayName = getProfileDisplayName(target, slotIdx);
 
-  // If this slot already has a saved profile, switch active session right away (checking optional PIN if set)
-  if (target && target.name && target.regNo) {
-    if (target.pin && profileStore.activeIndex !== slotIdx) {
-      const entered = prompt(`Enter PIN for ${target.name}:`);
-      if (entered === null) return;
-      if (entered.trim() !== String(target.pin).trim()) {
-        showToast('❌ Incorrect PIN');
-        return;
-      }
+  // Check optional PIN only if a PIN is set on that slot and we are entering it
+  if (target.pin && (!profileStore.loggedIn || profileStore.activeIndex !== slotIdx)) {
+    const entered = prompt(`Enter PIN for ${displayName}:`);
+    if (entered === null) return;
+    if (entered.trim() !== String(target.pin).trim()) {
+      showToast('❌ Incorrect PIN');
+      return;
     }
-    profileStore.activeIndex = slotIdx;
-    profileStore.loggedIn = true;
-    target.lastLogin = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
-    saveStudentProfileState();
-    renderStudentProfileUI();
-    showToast(`👤 Switched to ${target.name}`);
   }
+
+  // Persist outgoing profile data if currently logged in
+  if (profileStore.loggedIn) {
+    saveAllActiveProfileData();
+  }
+
+  profileStore.activeIndex = slotIdx;
+  profileStore.editingIndex = slotIdx;
+  profileStore.loggedIn = true;
+  target.lastLogin = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+  profileStore.profiles[slotIdx] = target;
+
+  saveStudentProfileState();
+  loadProfileWorkspaceData(slotIdx);
+  renderStudentProfileUI();
   populateProfileModalFields();
+
+  if (closeModalAfter) {
+    closeProfileModal();
+  }
+  showToast(`👤 Switched to ${displayName}`);
 }
 
 function populateProfileModalFields() {
@@ -10882,14 +11221,14 @@ function populateProfileModalFields() {
   const slotsRow = document.getElementById('profileSlotsRow');
   if (slotsRow) {
     slotsRow.innerHTML = profileStore.profiles.map((p, i) => {
-      const hasData = !!(p && p.name);
-      const isSelected = i === idx;
-      const isCurrentActive = profileStore.loggedIn && i === profileStore.activeIndex && hasData;
+      const dispName = getProfileDisplayName(p, i);
+      const hasName = !!(p && p.name && p.name.trim());
+      const isCurrentActive = profileStore.loggedIn && i === profileStore.activeIndex;
       return `
-        <button type="button" class="prof-slot-card ${isSelected ? 'active' : ''}" onclick="selectProfileSlot(${i})">
-          <div class="prof-slot-av">${hasData ? getProfileInitials(p.name) : '+' + (i + 1)}</div>
-          <div class="prof-slot-name">${hasData ? p.name : 'Profile ' + (i + 1)}</div>
-          <div class="prof-slot-sub">${isCurrentActive ? '● Active' : (hasData ? p.regNo : 'Empty Slot')}</div>
+        <button type="button" class="prof-slot-card ${i === idx ? 'active' : ''}" onclick="selectProfileSlot(${i}, false)">
+          <div class="prof-slot-av">${getProfileInitials(p && p.name, i)}</div>
+          <div class="prof-slot-name">${dispName}</div>
+          <div class="prof-slot-sub">${isCurrentActive ? '● Active' : (hasName && p.regNo ? p.regNo : 'Tap to Switch')}</div>
         </button>
       `;
     }).join('');
@@ -10908,12 +11247,13 @@ function populateProfileModalFields() {
   const heading = document.getElementById('profileModalHeading');
   const avatar = document.getElementById('modalProfileAvatar');
 
-  const hasSaved = !!(prof.name && prof.regNo);
+  const dispName = getProfileDisplayName(prof, idx);
+  const hasCustomInfo = !!(prof.name || prof.regNo || prof.email || prof.pin);
   if (logoutBtn) logoutBtn.style.display = profileStore.loggedIn ? 'inline-flex' : 'none';
-  if (deleteBtn) deleteBtn.style.display = hasSaved ? 'inline-flex' : 'none';
-  if (saveBtn) saveBtn.textContent = hasSaved ? `💾 Save Profile ${idx + 1}` : `✅ Login Profile ${idx + 1}`;
-  if (heading) heading.textContent = hasSaved ? `Profile ${idx + 1} • ${prof.name}` : `Add Profile ${idx + 1}`;
-  if (avatar) avatar.textContent = hasSaved ? getProfileInitials(prof.name) : `P${idx + 1}`;
+  if (deleteBtn) deleteBtn.style.display = hasCustomInfo ? 'inline-flex' : 'none';
+  if (saveBtn) saveBtn.textContent = `✅ Enter / Save ${dispName}`;
+  if (heading) heading.textContent = dispName;
+  if (avatar) avatar.textContent = getProfileInitials(prof.name, idx);
 }
 
 function openProfileModal() {
@@ -10930,11 +11270,12 @@ function closeProfileModal() {
 function saveStudentProfile() {
   const name = document.getElementById('profNameInput').value.trim();
   const regNo = document.getElementById('profRegInput').value.trim();
-  if (!name || !regNo) {
-    showToast('⚠️ Enter Name and BEU Registration No.');
-    return;
-  }
   const idx = profileStore.editingIndex;
+
+  if (profileStore.loggedIn && profileStore.activeIndex !== idx) {
+    saveAllActiveProfileData();
+  }
+
   profileStore.profiles[idx] = {
     id: 'prof_' + (idx + 1),
     name,
@@ -10949,83 +11290,106 @@ function saveStudentProfile() {
   profileStore.loggedIn = true;
 
   saveStudentProfileState();
+  loadProfileWorkspaceData(idx);
   renderStudentProfileUI();
   closeProfileModal();
-  showToast(`✅ Logged in as ${name} (Profile ${idx + 1})`);
+  const dispName = getProfileDisplayName(profileStore.profiles[idx], idx);
+  showToast(`✅ Logged in as ${dispName}`);
 }
 
 function deleteCurrentProfileSlot() {
   const idx = profileStore.editingIndex;
   const prof = profileStore.profiles[idx];
-  if (!prof || !prof.name) return;
-  if (!confirm(`Remove "${prof.name}" from Profile ${idx + 1}? (Your tracker data will NOT be deleted)`)) return;
+  const dispName = getProfileDisplayName(prof, idx);
+  if (!confirm(`Clear profile details for "${dispName}"?`)) return;
 
   profileStore.profiles[idx] = createEmptyProfileSlot(idx);
-  const nextValid = profileStore.profiles.findIndex(p => p && p.name && p.regNo);
-  if (nextValid >= 0) {
-    profileStore.activeIndex = nextValid;
-    profileStore.editingIndex = nextValid;
-  } else {
-    profileStore.activeIndex = 0;
-    profileStore.editingIndex = 0;
-    profileStore.loggedIn = false;
-  }
   saveStudentProfileState();
   renderStudentProfileUI();
   populateProfileModalFields();
-  showToast('🗑️ Profile removed (Tracker data preserved)');
+  showToast(`🗑️ Cleared details for Profile ${idx + 1}`);
 }
 
 function logoutStudentProfile() {
+  if (profileStore.loggedIn) {
+    saveAllActiveProfileData();
+  }
   profileStore.loggedIn = false;
   saveStudentProfileState();
   renderStudentProfileUI();
   closeProfileModal();
-  showToast('🚪 Logged out (All saved data preserved)');
+  closeWorkspaceDrawer();
+  closeThreeDotMenu();
+  showToast('🚪 Logged out • Login to view your profile data');
+}
+
+function renderLoginGateScreen() {
+  const gateRow = document.getElementById('loginGateSlotsRow');
+  if (!gateRow) return;
+  gateRow.innerHTML = profileStore.profiles.map((p, i) => {
+    const dispName = getProfileDisplayName(p, i);
+    const hasName = !!(p && p.name && p.name.trim());
+    return `
+      <button type="button" class="prof-slot-card" onclick="selectProfileSlot(${i}, true)">
+        <div class="prof-slot-av">${getProfileInitials(p && p.name, i)}</div>
+        <div class="prof-slot-name">${dispName}</div>
+        <div class="prof-slot-sub">${hasName && p.regNo ? p.regNo : 'Tap to Login'}</div>
+      </button>
+    `;
+  }).join('');
 }
 
 function renderStudentProfileUI() {
+  const isIn = !!profileStore.loggedIn;
+  document.body.setAttribute('data-logged-in', isIn ? 'true' : 'false');
+  renderLoginGateScreen();
+
+  const activeIdx = profileStore.activeIndex;
   const activeProf = getActiveStudentProfile();
-  const isIn = !!profileStore.loggedIn && !!activeProf && !!activeProf.name;
-  const savedCount = profileStore.profiles.filter(p => p && p.name).length;
-  const initials = isIn ? getProfileInitials(activeProf.name) : '👤';
-  const firstName = isIn ? activeProf.name.split(/\s+/)[0] : 'Login';
+  const dispName = isIn ? getProfileDisplayName(activeProf, activeIdx) : 'Login';
+  const initials = isIn ? getProfileInitials(activeProf && activeProf.name, activeIdx) : '👤';
+  const shortName = isIn ? dispName.split(/\s+/)[0] : 'Login';
 
   const topInit = document.getElementById('topProfileInitial');
   const topName = document.getElementById('topProfileName');
   if (topInit) topInit.textContent = initials;
-  if (topName) topName.textContent = firstName;
+  if (topName) topName.textContent = shortName;
 
   const dotBadge = document.getElementById('dotProfileBadge');
-  if (dotBadge) dotBadge.textContent = isIn ? `${firstName} (${savedCount}/3)` : `${savedCount}/3 Saved`;
+  if (dotBadge) dotBadge.textContent = isIn ? shortName : 'Logged Out';
 
   const dAv = document.getElementById('drawerProfileAvatar');
   const dTitle = document.getElementById('drawerProfileTitle');
   const dSub = document.getElementById('drawerProfileSub');
   if (dAv) dAv.textContent = initials;
-  if (dTitle) dTitle.textContent = isIn ? `${activeProf.name} (Profile ${profileStore.activeIndex + 1})` : 'Student Profiles & Login';
+  if (dTitle) dTitle.textContent = isIn ? dispName : 'Student Login';
   if (dSub) dSub.textContent = isIn
-    ? `Reg: ${activeProf.regNo} • ${savedCount}/3 Profiles Saved`
-    : `${savedCount}/3 Profiles • Tap to switch or sign in`;
+    ? (activeProf.regNo ? `Reg: ${activeProf.regNo}` : `${activeProf.college || 'GEC Madhubani'} • Active Profile`)
+    : 'Tap to login to your profile';
 
   const ovAv = document.getElementById('ovProfileAvatar');
   const ovStatus = document.getElementById('ovProfileStatus');
   const ovName = document.getElementById('ovProfileName');
   const ovDet = document.getElementById('ovProfileDetails');
   const ovBtn = document.getElementById('ovProfileActionBtn');
-  if (ovAv) ovAv.textContent = isIn ? getProfileInitials(activeProf.name) : 'EE';
+  if (ovAv) ovAv.textContent = isIn ? initials : 'EE';
   if (ovStatus) ovStatus.textContent = isIn
-    ? `PROFILE ${profileStore.activeIndex + 1} OF 3 • REG ${activeProf.regNo}`
-    : `GUEST SESSION • ${savedCount}/3 SAVED PROFILES`;
-  if (ovName) ovName.textContent = isIn ? activeProf.name : 'Select or Add Student Profile (3 Slots)';
+    ? (activeProf.regNo ? `ACTIVE PROFILE • REG ${activeProf.regNo}` : `ACTIVE PROFILE`)
+    : `LOGGED OUT`;
+  if (ovName) ovName.textContent = isIn ? dispName : 'Login Required';
   if (ovDet) ovDet.textContent = isIn
-    ? `${activeProf.college} • ${activeProf.goal || 'BEU 5th Sem EE'}`
-    : 'GEC Madhubani • Switch profiles anytime without losing data';
-  if (ovBtn) ovBtn.textContent = isIn ? 'Switch ▾' : 'Profiles →';
+    ? `${activeProf.college || 'GEC Madhubani'} • ${activeProf.goal || 'BEU 5th Sem EE'}`
+    : 'Sign in to view your private data';
+  if (ovBtn) ovBtn.textContent = isIn ? 'Switch ▾' : 'Login →';
 }
 
 
 function openRsLogixWorkspace() {
+  if (typeof profileStore !== 'undefined' && !profileStore.loggedIn) {
+    showToast('🔒 Please select a profile first');
+    openProfileModal();
+    return;
+  }
   document.body.setAttribute('data-workspace', 'circuit');
   document.body.setAttribute('data-active-tab', 'circuit');
   document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active', 'anim-right', 'anim-left', 'anim-zoom', 'anim-glide'));
@@ -11119,8 +11483,12 @@ function renderAll() {
   renderAllModesOverview();
 }
 
-applyTheme();
-updateNetworkStatusPill();
-renderAll();</script>
+if (profileStore.loggedIn) {
+  loadProfileWorkspaceData(profileStore.activeIndex);
+} else {
+  applyTheme();
+  renderStudentProfileUI();
+}
+updateNetworkStatusPill();</script>
 </body>
 </html>
