@@ -5456,6 +5456,361 @@
     background: var(--bento-edge);
   }
 
+
+  /* Interactive Monthly Attendance Calendar (History Tab) */
+  .att-cal-card {
+    background: var(--bento-card);
+    backdrop-filter: blur(20px) saturate(175%);
+    -webkit-backdrop-filter: blur(20px) saturate(175%);
+    border: 1.5px solid var(--bento-border);
+    border-radius: 24px;
+    padding: 15px 14px 14px;
+    margin-bottom: 14px;
+    box-shadow: var(--card-shadow);
+  }
+  .att-cal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .att-cal-month {
+    font-family: 'Outfit', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.2px;
+  }
+  .att-cal-nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .att-cal-btn {
+    border: 1px solid var(--bento-edge);
+    background: var(--bento-tile);
+    color: var(--bento-ink);
+    border-radius: 10px;
+    padding: 5px 10px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 11.5px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.14s ease;
+  }
+  .att-cal-btn:active { transform: scale(0.92); }
+  .att-cal-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 5px;
+    margin-bottom: 6px;
+    text-align: center;
+    font-size: 10.5px;
+    font-weight: 800;
+    color: var(--bento-ink-soft);
+    text-transform: uppercase;
+  }
+  .att-cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 5px;
+  }
+  .att-cal-cell {
+    aspect-ratio: 1 / 1;
+    min-height: 38px;
+    border-radius: 12px;
+    border: 1px solid var(--bento-edge);
+    background: var(--bento-tile);
+    color: var(--bento-ink);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease;
+    font-variant-numeric: tabular-nums;
+  }
+  .att-cal-cell:active { transform: scale(0.92); }
+  .att-cal-cell.empty {
+    background: transparent;
+    border-color: transparent;
+    cursor: default;
+    pointer-events: none;
+  }
+  .att-cal-cell.cal-present {
+    background: var(--status-safe-bg);
+    color: var(--status-safe);
+    border-color: color-mix(in srgb, var(--status-safe) 42%, transparent);
+  }
+  .att-cal-cell.cal-absent {
+    background: var(--status-danger-bg);
+    color: var(--status-danger);
+    border-color: color-mix(in srgb, var(--status-danger) 42%, transparent);
+  }
+  .att-cal-cell.cal-mixed {
+    background: var(--status-warn-bg);
+    color: var(--status-warn);
+    border-color: color-mix(in srgb, var(--status-warn) 42%, transparent);
+  }
+  .att-cal-cell.cal-today {
+    box-shadow: inset 0 0 0 2px var(--tab-accent);
+  }
+  .att-cal-cell.cal-selected {
+    outline: 2px solid var(--tab-accent);
+    outline-offset: 1px;
+    transform: scale(1.04);
+  }
+  .att-cal-dot {
+    font-size: 8.5px;
+    font-weight: 900;
+    line-height: 1;
+    opacity: 0.9;
+  }
+  .att-cal-legend {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+    padding-top: 9px;
+    border-top: 1px dashed var(--bento-edge);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--bento-ink-soft);
+  }
+  .att-cal-leg-items {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .att-cal-leg-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+  .att-cal-detail {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: var(--bento-tile);
+    border: 1px solid var(--bento-edge);
+    font-size: 12px;
+  }
+  .att-cal-sub-bar {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .att-cal-sub-bar.show {
+    display: flex;
+  }
+  .att-cal-sub-select {
+    flex: 1;
+    width: 100%;
+    padding: 8px 12px;
+    border-radius: 12px;
+    border: 1.5px solid var(--bento-edge);
+    background: var(--bento-tile);
+    color: var(--bento-ink);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    outline: none;
+  }
+  .att-cal-sub-select:focus {
+    border-color: var(--tab-accent);
+  }
+
+
+  /* =====================================================================
+     VISUAL BEAUTIFICATION LAYER (CSS-Only — Zero Logic/Layout Changes)
+     ===================================================================== */
+  /* Crisp text rendering & smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Subtle animated ambient sheen on Hero Cards */
+  .hero-card {
+    position: relative;
+    isolation: isolate;
+  }
+  .hero-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      115deg,
+      rgba(255, 255, 255, 0) 20%,
+      rgba(255, 255, 255, 0.14) 48%,
+      rgba(255, 255, 255, 0) 76%
+    );
+    transform: translateX(-120%);
+    animation: heroSheenGlide 7.5s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 1;
+  }
+  @keyframes heroSheenGlide {
+    0%, 55% { transform: translateX(-120%); }
+    100% { transform: translateX(140%); }
+  }
+
+  /* Refined Top Bar Frosted Sheen */
+  .top-bar {
+    border-bottom: 1px solid color-mix(in srgb, var(--tab-accent) 18%, var(--bento-edge));
+    box-shadow: 0 8px 24px -10px rgba(15, 23, 42, 0.12);
+  }
+
+  /* Soft Glow & Depth on Mini Stat Tiles inside Hero */
+  .mini-stat {
+    backdrop-filter: blur(14px) saturate(160%);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, border-color 0.2s ease;
+  }
+  .mini-stat:hover {
+    background: rgba(255, 255, 255, 0.20);
+    border-color: rgba(255, 255, 255, 0.42);
+  }
+
+  /* Elegant Progress Bar Gloss Highlight */
+  .progress-fill {
+    position: relative;
+    overflow: hidden;
+  }
+  .progress-fill::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.32) 50%, rgba(255,255,255,0) 100%);
+    pointer-events: none;
+  }
+
+  /* Polished Calendar Cells & Hover States */
+  .att-cal-card {
+    background-image: linear-gradient(
+      165deg,
+      rgba(255, 255, 255, 0.35) 0%,
+      rgba(255, 255, 255, 0.04) 45%,
+      rgba(15, 23, 42, 0.02) 100%
+    );
+  }
+  [data-theme="dark"] .att-cal-card {
+    background-image: linear-gradient(
+      165deg,
+      rgba(255, 255, 255, 0.08) 0%,
+      rgba(255, 255, 255, 0.01) 45%,
+      rgba(0, 0, 0, 0.16) 100%
+    );
+  }
+  .att-cal-cell {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  }
+  [data-theme="dark"] .att-cal-cell {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  }
+  .att-cal-cell:not(.empty):hover {
+    border-color: color-mix(in srgb, var(--tab-accent) 55%, var(--bento-edge));
+    transform: translateY(-1px);
+  }
+  .att-cal-sub-select {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 2px 6px rgba(15, 23, 42, 0.04);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .att-cal-sub-select:focus {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--tab-accent) 20%, transparent);
+  }
+
+  /* Elevated Toast Notification */
+  .toast {
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    letter-spacing: 0.15px;
+  }
+
+  /* Smooth Modal Backdrop & Card Specular Rim */
+  .modal-card {
+    box-shadow:
+      0 32px 64px -12px rgba(0, 0, 0, 0.42),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.75);
+  }
+  [data-theme="dark"] .modal-card {
+    box-shadow:
+      0 32px 64px -12px rgba(0, 0, 0, 0.80),
+      inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  }
+
+  /* Crisp Section Header Accent Glow */
+  .section-header {
+    box-shadow:
+      var(--card-shadow),
+      -3px 0 14px -4px color-mix(in srgb, var(--tab-accent) 32%, transparent);
+  }
+
+
+  /* Auto College Geofence Biometric Punch Card */
+  .bio-geo-card {
+    background: var(--bento-card);
+    backdrop-filter: blur(20px);
+    border: 1.5px solid var(--bento-border);
+    border-radius: 26px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    box-shadow: var(--card-shadow);
+  }
+  .bio-geo-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .bio-geo-status-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 9px 12px;
+    border-radius: 14px;
+    background: var(--bento-tile);
+    border: 1px solid var(--bento-edge);
+    margin-bottom: 10px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .bio-geo-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .bio-geo-rad-select {
+    padding: 7px 10px;
+    border-radius: 12px;
+    border: 1px solid var(--bento-edge);
+    background: var(--bento-tile);
+    color: var(--bento-ink);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 11.5px;
+    font-weight: 800;
+    outline: none;
+  }
+
 </style>
 </head>
 <body data-workspace="overview" data-active-tab="overview">
@@ -5867,6 +6222,7 @@
       <h2 class="section-title">5th Sem Courses (2024 Batch)</h2>
       <div class="header-right-actions">
         <span class="target-chip">Target: 75%</span>
+        <button class="icon-btn" onclick="openPastDateModal()" title="Mark Present/Absent for a past date">📅 Past Date</button>
         <button class="add-sub-chip" onclick="openAddSubjectModal()">+ Add Subject</button>
       </div>
     </div>
@@ -5903,7 +6259,10 @@
   <section id="tab-biometric" class="tab-view">
     <div class="section-header">
       <h2 class="section-title">Biometric Attendance &amp; Punch</h2>
-      <span class="target-chip">75% Rule</span>
+      <div class="header-right-actions">
+        <span class="target-chip">75% Rule</span>
+        <button class="icon-btn" onclick="openBioPastDateModal()" title="Mark Biometric Present/Absent for a past date">📅 Past Date</button>
+      </div>
     </div>
 
     <!-- Biometric Days Present vs Total Working Days Counter Card -->
@@ -5937,6 +6296,7 @@
         <div class="btn-group">
           <button class="act-btn btn-present" onclick="markBiometricDay(true)">+ Present Day</button>
           <button class="act-btn btn-absent" onclick="markBiometricDay(false)">+ Absent Day</button>
+          <button class="act-btn btn-undo" onclick="openBioPastDateModal()" title="Mark biometric day for a past date">📅</button>
           <button class="act-btn btn-undo" onclick="undoBiometricDay()" title="Undo last biometric day">↩</button>
         </div>
       </div>
@@ -5962,6 +6322,37 @@
         </button>
       </div>
     </div>
+    <!-- Automatic College Entry / Exit Biometric Geofence Card -->
+    <div class="bio-geo-card" id="bioAutoGeoCard">
+      <div class="bio-geo-top">
+        <div>
+          <h3 style="font-size:15.5px; font-weight:800;">📍 Auto College Punch (GPS)</h3>
+          <p style="font-size:11.5px; color:var(--md-sys-color-on-surface-variant);" id="bioGeoCoordSub">GEC Madhubani • Auto IN on entry, Auto OUT on exit</p>
+        </div>
+        <label class="sh-switch" title="Enable automatic Punch IN on college entry & Punch OUT on exit">
+          <input type="checkbox" id="bioAutoGeoToggle" onchange="toggleAutoGeoPunch(this.checked)">
+          <span class="sh-slider"></span>
+        </label>
+      </div>
+      <div class="bio-geo-status-row">
+        <span id="bioGeoStatusBadge" class="sub-advice status-neutral">⏸️ Auto-Punch Off</span>
+        <span id="bioGeoDistText" style="font-size:11.5px; color:var(--bento-ink-soft); font-variant-numeric:tabular-nums;">--</span>
+      </div>
+      <div class="bio-geo-controls">
+        <div class="btn-group" style="flex-wrap:wrap;">
+          <button type="button" class="act-btn btn-present" style="padding:8px 11px; font-size:11.5px;" onclick="setCurrentLocationAsCollege()">📍 Set College Here</button>
+          <button type="button" class="act-btn btn-undo" style="padding:8px 11px; font-size:11.5px;" onclick="checkCollegeGeofenceNow(false)">📡 Check Now</button>
+          <button type="button" class="act-btn btn-undo" style="padding:8px 10px; font-size:11.5px;" onclick="editCollegeCoordsManual()" title="Enter or paste Google Maps Lat, Lng">✏️ Lat/Lng</button>
+        </div>
+        <select id="bioGeoRadiusSel" class="bio-geo-rad-select" onchange="updateAutoGeoRadius(this.value)" title="College Geofence Radius">
+          <option value="100">Radius: 100m</option>
+          <option value="150" selected>Radius: 150m</option>
+          <option value="250">Radius: 250m</option>
+          <option value="500">Radius: 500m</option>
+        </select>
+      </div>
+    </div>
+
     <div id="bioHistoryContainer"></div>
   </section>
 
@@ -5975,6 +6366,32 @@
       <button class="hist-pill active" id="filterAllBtn" onclick="setHistoryFilter('all')">All Logs</button>
       <button class="hist-pill" id="filterClassBtn" onclick="setHistoryFilter('class')">📊 Class Attendance</button>
       <button class="hist-pill" id="filterBioBtn" onclick="setHistoryFilter('biometric')">👆 Biometric</button>
+    </div>
+    <div class="att-cal-card" id="historyCalendarCard">
+      <div class="att-cal-head">
+        <div class="att-cal-month" id="histCalMonthLabel">Month Year</div>
+        <div class="att-cal-nav">
+          <button type="button" class="att-cal-btn" onclick="changeHistoryCalMonth(-1)" title="Previous Month">◀</button>
+          <button type="button" class="att-cal-btn" onclick="jumpHistoryCalToday()" title="Current Month">Today</button>
+          <button type="button" class="att-cal-btn" onclick="changeHistoryCalMonth(1)" title="Next Month">▶</button>
+        </div>
+      </div>
+      <div class="att-cal-sub-bar" id="histCalSubjectBar">
+        <select id="histCalSubjectSelect" class="att-cal-sub-select" onchange="setHistorySubjectFilter(this.value)" aria-label="Select Subject for Calendar"></select>
+      </div>
+      <div class="att-cal-weekdays">
+        <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+      </div>
+      <div class="att-cal-grid" id="histCalGrid"></div>
+      <div class="att-cal-legend">
+        <div class="att-cal-leg-items">
+          <span><span class="att-cal-leg-dot" style="background:var(--status-safe);"></span>Present</span>
+          <span><span class="att-cal-leg-dot" style="background:var(--status-danger);"></span>Absent</span>
+          <span><span class="att-cal-leg-dot" style="background:var(--status-warn);"></span>Mixed</span>
+        </div>
+        <span id="histCalMonthSummary">0 P • 0 A</span>
+      </div>
+      <div class="att-cal-detail" id="histCalDayDetail" style="display:none;"></div>
     </div>
     <div id="fullHistoryContainer"></div>
   </section>
@@ -6510,6 +6927,52 @@
     <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:16px;">
       <button class="act-btn btn-undo" onclick="closeAddSubjectModal()">Cancel</button>
       <button class="act-btn btn-present" onclick="saveNewSubject()">Add Subject</button>
+    </div>
+  </div>
+</div>
+
+<!-- Mark Past Date Attendance Modal -->
+<div class="modal-backdrop" id="pastDateModal" onclick="if(event.target===this) closePastDateModal()">
+  <div class="modal-card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+      <h3 style="font-size:19px; font-weight:800;">📅 Mark Past Date Attendance</h3>
+      <button class="act-btn btn-undo" style="padding:6px 10px;" onclick="closePastDateModal()">✕</button>
+    </div>
+    <p style="font-size:12px; color:var(--md-sys-color-on-surface-variant); margin-bottom:14px;">
+      Forgot to mark a class earlier? Select the subject and past date to mark Present or Absent.
+    </p>
+    <div class="form-group">
+      <label class="form-label">Subject / Lab *</label>
+      <select id="pastDateSubSelect" class="form-input"></select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Select Date *</label>
+      <input type="date" id="pastDateInput" class="form-input">
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:16px;">
+      <button class="act-btn btn-present" style="justify-content:center; padding:11px;" onclick="savePastDateAttendance(true)">✅ Mark Present</button>
+      <button class="act-btn btn-absent" style="justify-content:center; padding:11px;" onclick="savePastDateAttendance(false)">❌ Mark Absent</button>
+    </div>
+  </div>
+</div>
+
+<!-- Mark Past Date Biometric Modal -->
+<div class="modal-backdrop" id="bioPastDateModal" onclick="if(event.target===this) closeBioPastDateModal()">
+  <div class="modal-card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+      <h3 style="font-size:19px; font-weight:800;">📅 Past Date Biometric Day</h3>
+      <button class="act-btn btn-undo" style="padding:6px 10px;" onclick="closeBioPastDateModal()">✕</button>
+    </div>
+    <p style="font-size:12px; color:var(--md-sys-color-on-surface-variant); margin-bottom:14px;">
+      Forgot to mark your biometric attendance earlier? Pick the past date and mark it Present or Absent.
+    </p>
+    <div class="form-group">
+      <label class="form-label">Select Date *</label>
+      <input type="date" id="bioPastDateInput" class="form-input">
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:16px;">
+      <button class="act-btn btn-present" style="justify-content:center; padding:11px;" onclick="saveBioPastDate(true)">✅ Present Day</button>
+      <button class="act-btn btn-absent" style="justify-content:center; padding:11px;" onclick="saveBioPastDate(false)">❌ Absent Day</button>
     </div>
   </div>
 </div>
@@ -7118,6 +7581,8 @@ document.addEventListener('keydown', (e) => {
     closeWorkspaceDrawer();
     closeThreeDotMenu();
     closeAddSubjectModal();
+    closePastDateModal();
+    closeBioPastDateModal();
     closeBackupModal();
     closeAddShModal();
     closeShHardwareModal();
@@ -7237,6 +7702,105 @@ function markAttendance(subId, isPresent) {
   }
 
   showToast(isPresent ? `✅ Marked Present (${sub.attended}/${sub.total})` : `❌ Marked Absent (${sub.attended}/${sub.total})`);
+  if (isPresent && sub.total > 1 && prevPct < 75 && newPct >= 75) {
+    triggerConfetti();
+    showToast(`🎉 75% Reached in ${sub.code}!`);
+  }
+}
+
+function openPastDateModal(preselectSubId = '') {
+  const sel = document.getElementById('pastDateSubSelect');
+  const dateInp = document.getElementById('pastDateInput');
+  if (!sel || !dateInp) return;
+
+  if (!appState.subjects || appState.subjects.length === 0) {
+    showToast('⚠️ Add a subject first');
+    return;
+  }
+
+  sel.innerHTML = appState.subjects.map(s =>
+    `<option value="${s.id}">${s.code} • ${s.name}</option>`
+  ).join('');
+
+  if (preselectSubId && appState.subjects.some(s => s.id === preselectSubId)) {
+    sel.value = preselectSubId;
+  }
+
+  const today = new Date();
+  const yyyy = today.getFullYear();
+  const mm = String(today.getMonth() + 1).padStart(2, '0');
+  const dd = String(today.getDate()).padStart(2, '0');
+  const todayIso = `${yyyy}-${mm}-${dd}`;
+  dateInp.max = todayIso;
+
+  // Default to yesterday if empty
+  const yest = new Date(today.getTime() - 86400000);
+  const yIso = `${yest.getFullYear()}-${String(yest.getMonth() + 1).padStart(2, '0')}-${String(yest.getDate()).padStart(2, '0')}`;
+  dateInp.value = yIso;
+
+  document.getElementById('pastDateModal').classList.add('open');
+}
+
+function closePastDateModal() {
+  const m = document.getElementById('pastDateModal');
+  if (m) m.classList.remove('open');
+}
+
+function savePastDateAttendance(isPresent) {
+  const sel = document.getElementById('pastDateSubSelect');
+  const dateInp = document.getElementById('pastDateInput');
+  if (!sel || !dateInp) return;
+
+  const subId = sel.value;
+  const rawDate = dateInp.value;
+  if (!subId || !rawDate) {
+    showToast('⚠️ Please select both subject and date');
+    return;
+  }
+
+  const sub = appState.subjects.find(s => s.id === subId);
+  if (!sub) return;
+
+  triggerHaptic(isPresent ? 12 : 18);
+  const prevPct = sub.total > 0 ? (sub.attended / sub.total) * 100 : 0;
+
+  const parts = rawDate.split('-').map(Number);
+  const pickedDate = new Date(parts[0], (parts[1] || 1) - 1, parts[2] || 1, 12, 0, 0);
+  const dateStr = pickedDate.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+
+  appState.history.push({
+    id: 'att_past_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+    subId,
+    subCode: sub.code,
+    subName: sub.name,
+    status: isPresent ? 'Present' : 'Absent',
+    date: dateStr,
+    time: 'Past Date',
+    timestamp: pickedDate.getTime(),
+    prevAttended: sub.attended,
+    prevTotal: sub.total
+  });
+  if (appState.history.length > 200) appState.history.shift();
+
+  sub.total += 1;
+  if (isPresent) sub.attended += 1;
+  const newPct = (sub.attended / sub.total) * 100;
+
+  saveState();
+  closePastDateModal();
+  renderAll();
+
+  const targetCard = document.querySelector(`[data-sub-id="${subId}"]`);
+  if (targetCard) {
+    targetCard.classList.remove('pulse-pop');
+    void targetCard.offsetWidth;
+    targetCard.classList.add('pulse-pop');
+  }
+
+  showToast(isPresent
+    ? `📅 Marked Present for ${dateStr} (${sub.attended}/${sub.total})`
+    : `📅 Marked Absent for ${dateStr} (${sub.attended}/${sub.total})`);
+
   if (isPresent && sub.total > 1 && prevPct < 75 && newPct >= 75) {
     triggerConfetti();
     showToast(`🎉 75% Reached in ${sub.code}!`);
@@ -7382,6 +7946,7 @@ function renderSubjects() {
         <div class="btn-group">
           <button class="act-btn btn-present" onclick="markAttendance('${sub.id}', true)">+ Present</button>
           <button class="act-btn btn-absent" onclick="markAttendance('${sub.id}', false)">+ Absent</button>
+          <button class="act-btn btn-undo" onclick="openPastDateModal('${sub.id}')" title="Mark for a past date">📅</button>
           <button class="act-btn btn-undo" onclick="undoAttendance('${sub.id}')" title="Undo last mark">↩</button>
           <button class="act-btn btn-undo" onclick="deleteSubject('${sub.id}')" title="Remove subject">🗑️</button>
         </div>
@@ -7580,6 +8145,75 @@ function markBiometricDay(isPresent, silent = false) {
   }
 }
 
+function openBioPastDateModal() {
+  const dateInp = document.getElementById('bioPastDateInput');
+  if (!dateInp) return;
+  const today = new Date();
+  const todayIso = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+  dateInp.max = todayIso;
+
+  const yest = new Date(today.getTime() - 86400000);
+  const yIso = `${yest.getFullYear()}-${String(yest.getMonth() + 1).padStart(2, '0')}-${String(yest.getDate()).padStart(2, '0')}`;
+  dateInp.value = yIso;
+
+  document.getElementById('bioPastDateModal').classList.add('open');
+}
+
+function closeBioPastDateModal() {
+  const m = document.getElementById('bioPastDateModal');
+  if (m) m.classList.remove('open');
+}
+
+function saveBioPastDate(isPresent) {
+  const dateInp = document.getElementById('bioPastDateInput');
+  if (!dateInp || !dateInp.value) {
+    showToast('⚠️ Please select a date');
+    return;
+  }
+
+  triggerHaptic(12);
+  const prevPct = appState.biometricTotalWorkingDays > 0
+    ? (appState.biometricDaysPresent / appState.biometricTotalWorkingDays) * 100
+    : 0;
+
+  const parts = dateInp.value.split('-').map(Number);
+  const pickedDate = new Date(parts[0], (parts[1] || 1) - 1, parts[2] || 1, 12, 0, 0);
+  const dateStr = pickedDate.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+
+  appState.biometricDayHistory = appState.biometricDayHistory || [];
+  appState.biometricDayHistory.push({
+    prevPresent: appState.biometricDaysPresent,
+    prevTotal: appState.biometricTotalWorkingDays
+  });
+  if (appState.biometricDayHistory.length > 100) appState.biometricDayHistory.shift();
+
+  appState.biometricTotalWorkingDays += 1;
+  if (isPresent) appState.biometricDaysPresent += 1;
+
+  appState.biometricLogs.unshift({
+    id: 'bio_past_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+    date: dateStr,
+    time: 'Past Date',
+    type: isPresent ? 'DAY_PRESENT' : 'DAY_ABSENT',
+    timestamp: pickedDate.getTime()
+  });
+  if (appState.biometricLogs.length > 200) appState.biometricLogs.pop();
+
+  const newPct = (appState.biometricDaysPresent / appState.biometricTotalWorkingDays) * 100;
+  saveState();
+  closeBioPastDateModal();
+  renderAll();
+
+  showToast(isPresent
+    ? `📅 Biometric Present for ${dateStr} (${appState.biometricDaysPresent}/${appState.biometricTotalWorkingDays} days)`
+    : `📅 Biometric Absent for ${dateStr} (${appState.biometricDaysPresent}/${appState.biometricTotalWorkingDays} days)`);
+
+  if (isPresent && appState.biometricTotalWorkingDays > 1 && prevPct < 75 && newPct >= 75) {
+    triggerConfetti();
+    showToast('🎉 75% Biometric Attendance Reached!');
+  }
+}
+
 function undoBiometricDay() {
   if (!appState.biometricDayHistory || appState.biometricDayHistory.length === 0) {
     showToast('Nothing to undo in biometric days');
@@ -7593,8 +8227,9 @@ function undoBiometricDay() {
   showToast('↩️ Last biometric day undone');
 }
 
-function logBiometric(type) {
+function logBiometric(type, source = 'MANUAL') {
   triggerHaptic(12);
+  const isAuto = source === 'AUTO';
   const now = new Date();
   const dateStr = now.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
   const timeStr = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
@@ -7606,6 +8241,7 @@ function logBiometric(type) {
     date: dateStr,
     time: timeStr,
     type,
+    auto: isAuto,
     timestamp: now.getTime()
   });
   if (appState.biometricLogs.length > 200) appState.biometricLogs.pop();
@@ -7618,9 +8254,15 @@ function logBiometric(type) {
     });
     appState.biometricTotalWorkingDays += 1;
     appState.biometricDaysPresent += 1;
-    showToast(`🟢 Punched IN at ${timeStr} • +1 Biometric Day Counted!`);
+    showToast(isAuto
+      ? `📍 Entered College • Auto Punched IN at ${timeStr} (+1 Day)`
+      : `🟢 Punched IN at ${timeStr} • +1 Biometric Day Counted!`);
   } else {
-    showToast(`👆 Biometric ${type} punched at ${timeStr}`);
+    showToast(isAuto
+      ? (type === 'OUT'
+          ? `🚶 Exited College • Auto Punched OUT at ${timeStr}`
+          : `📍 Entered College • Auto Punched IN at ${timeStr}`)
+      : `👆 Biometric ${type} punched at ${timeStr}`);
   }
 
   saveState();
@@ -7682,14 +8324,15 @@ function renderBiometric() {
   document.getElementById('bioTotalDaysBadge').textContent = `${punchCount} Punch${punchCount === 1 ? '' : 'es'}`;
 
   const wrap = document.getElementById('bioHistoryContainer');
+  if (typeof renderAutoGeoUI === 'function') renderAutoGeoUI();
   if (appState.biometricLogs.length === 0) {
     wrap.innerHTML = `<div class="bio-card" style="text-align:center; color:var(--md-sys-color-on-surface-variant); font-size:13px;">0 biometric entries logged yet. Tap + Present Day or Punch IN when you reach GEC Madhubani!</div>`;
     return;
   }
   wrap.innerHTML = appState.biometricLogs.slice(0, 15).map(log => {
     let label = '';
-    if (log.type === 'IN') label = '🟢 Punch IN';
-    else if (log.type === 'OUT') label = '🔵 Punch OUT';
+    if (log.type === 'IN') label = log.auto ? '🟢 Auto Punch IN (GPS)' : '🟢 Punch IN';
+    else if (log.type === 'OUT') label = log.auto ? '🔵 Auto Punch OUT (GPS)' : '🔵 Punch OUT';
     else if (log.type === 'DAY_PRESENT') label = '✅ Biometric Day Present';
     else label = '❌ Biometric Day Absent';
     return `
@@ -7699,12 +8342,299 @@ function renderBiometric() {
       </div>
     `;
   }).join('');
+  if (typeof renderAutoGeoUI === 'function') renderAutoGeoUI();
+}
+
+function deleteHistoryEntry(category, entryId, rawIndex) {
+  triggerHaptic(14);
+  if (category === 'class') {
+    const arr = appState.history || [];
+    let idx = entryId ? arr.findIndex(h => h.id === entryId) : -1;
+    if (idx === -1 && typeof rawIndex === 'number' && arr[rawIndex]) idx = rawIndex;
+    if (idx === -1) return;
+
+    const item = arr[idx];
+    const label = `${item.subCode ? item.subCode + ' • ' : ''}${item.subName || 'Class'} (${item.status || 'Marked'} on ${item.date || 'entry'})`;
+    if (!confirm(`Delete this class log?\n${label}\n\nYour attendance count will be adjusted automatically.`)) return;
+
+    arr.splice(idx, 1);
+
+    const sub = appState.subjects.find(s => s.id === item.subId);
+    if (sub) {
+      sub.total = Math.max(0, (sub.total || 0) - 1);
+      if (item.status === 'Present') {
+        sub.attended = Math.max(0, (sub.attended || 0) - 1);
+      }
+      if (sub.attended > sub.total) sub.attended = sub.total;
+    }
+
+    // Keep subsequent undo snapshots for the same subject aligned
+    for (let i = idx; i < arr.length; i++) {
+      if (arr[i].subId === item.subId) {
+        if (typeof arr[i].prevTotal === 'number') {
+          arr[i].prevTotal = Math.max(0, arr[i].prevTotal - 1);
+        }
+        if (item.status === 'Present' && typeof arr[i].prevAttended === 'number') {
+          arr[i].prevAttended = Math.max(0, arr[i].prevAttended - 1);
+        }
+      }
+    }
+
+    saveState();
+    renderAll();
+    showToast('🗑️ Class entry deleted & count updated');
+    return;
+  }
+
+  if (category === 'biometric') {
+    const arr = appState.biometricLogs || [];
+    let idx = entryId ? arr.findIndex(b => b.id === entryId) : -1;
+    if (idx === -1 && typeof rawIndex === 'number' && arr[rawIndex]) idx = rawIndex;
+    if (idx === -1) return;
+
+    const item = arr[idx];
+    const typeMap = {
+      DAY_PRESENT: 'Present Day',
+      DAY_ABSENT: 'Absent Day',
+      IN: 'Punch IN',
+      OUT: 'Punch OUT'
+    };
+    const label = `Biometric ${typeMap[item.type] || item.type} (${item.date || ''} ${item.time || ''})`;
+    if (!confirm(`Delete this biometric log?\n${label}\n\nYour biometric count will be adjusted automatically.`)) return;
+
+    arr.splice(idx, 1);
+
+    if (item.type === 'DAY_PRESENT') {
+      appState.biometricTotalWorkingDays = Math.max(0, (appState.biometricTotalWorkingDays || 0) - 1);
+      appState.biometricDaysPresent = Math.max(0, (appState.biometricDaysPresent || 0) - 1);
+    } else if (item.type === 'DAY_ABSENT') {
+      appState.biometricTotalWorkingDays = Math.max(0, (appState.biometricTotalWorkingDays || 0) - 1);
+    } else if (item.type === 'IN') {
+      const anotherInSameDay = arr.some(b => b.date === item.date && b.type === 'IN');
+      if (!anotherInSameDay) {
+        appState.biometricTotalWorkingDays = Math.max(0, (appState.biometricTotalWorkingDays || 0) - 1);
+        appState.biometricDaysPresent = Math.max(0, (appState.biometricDaysPresent || 0) - 1);
+      }
+    }
+    if ((appState.biometricDaysPresent || 0) > (appState.biometricTotalWorkingDays || 0)) {
+      appState.biometricDaysPresent = appState.biometricTotalWorkingDays;
+    }
+
+    saveState();
+    renderAll();
+    showToast('🗑️ Biometric entry deleted & count updated');
+  }
+}
+
+let histCalYear = new Date().getFullYear();
+let histCalMonth = new Date().getMonth();
+let histCalSelectedIso = '';
+let historySubjectFilter = 'all';
+
+function setHistorySubjectFilter(subId) {
+  triggerHaptic(8);
+  historySubjectFilter = subId || 'all';
+  renderFullHistory();
+}
+
+function syncHistorySubjectDropdown() {
+  const bar = document.getElementById('histCalSubjectBar');
+  const sel = document.getElementById('histCalSubjectSelect');
+  if (!bar || !sel) return;
+
+  const showBar = historyFilter === 'class';
+  bar.classList.toggle('show', showBar);
+  if (!showBar) return;
+
+  const subs = appState.subjects || [];
+  if (historySubjectFilter !== 'all' && !subs.some(s => s.id === historySubjectFilter)) {
+    historySubjectFilter = 'all';
+  }
+
+  sel.innerHTML = `<option value="all">📚 All Subjects (${subs.length})</option>` + subs.map(s =>
+    `<option value="${s.id}">${s.code ? s.code + ' • ' : ''}${s.name}</option>`
+  ).join('');
+  sel.value = historySubjectFilter;
+}
+
+function toLocalIsoDate(d) {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+function getLogIsoDate(entry) {
+  if (entry && typeof entry.timestamp === 'number' && entry.timestamp > 0) {
+    const dt = new Date(entry.timestamp);
+    if (!isNaN(dt.getTime())) return toLocalIsoDate(dt);
+  }
+  if (entry && entry.date) {
+    const parsed = new Date(entry.date);
+    if (!isNaN(parsed.getTime())) return toLocalIsoDate(parsed);
+  }
+  return '';
+}
+
+function changeHistoryCalMonth(delta) {
+  histCalMonth += delta;
+  if (histCalMonth < 0) {
+    histCalMonth = 11;
+    histCalYear -= 1;
+  } else if (histCalMonth > 11) {
+    histCalMonth = 0;
+    histCalYear += 1;
+  }
+  renderHistoryCalendar();
+}
+
+function jumpHistoryCalToday() {
+  const now = new Date();
+  histCalYear = now.getFullYear();
+  histCalMonth = now.getMonth();
+  histCalSelectedIso = toLocalIsoDate(now);
+  renderHistoryCalendar();
+}
+
+function selectHistoryCalDate(isoDate) {
+  triggerHaptic(8);
+  histCalSelectedIso = (histCalSelectedIso === isoDate) ? '' : isoDate;
+  renderHistoryCalendar();
+}
+
+function renderHistoryCalendar() {
+  const grid = document.getElementById('histCalGrid');
+  const label = document.getElementById('histCalMonthLabel');
+  const summaryEl = document.getElementById('histCalMonthSummary');
+  const detailEl = document.getElementById('histCalDayDetail');
+  if (!grid || !label) return;
+
+  const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  label.textContent = `${monthNames[histCalMonth]} ${histCalYear}`;
+
+  // Collect Present / Absent counts per YYYY-MM-DD based on active historyFilter
+  const dayMap = {};
+  function addRecord(iso, isPresent, text, badgeCls) {
+    if (!iso) return;
+    if (!dayMap[iso]) dayMap[iso] = { present: 0, absent: 0, items: [] };
+    if (isPresent) dayMap[iso].present += 1;
+    else dayMap[iso].absent += 1;
+    dayMap[iso].items.push({ text, badgeCls });
+  }
+
+  if (historyFilter === 'all' || historyFilter === 'class') {
+    (appState.history || []).forEach(h => {
+      if (historyFilter === 'class' && historySubjectFilter !== 'all' && h.subId !== historySubjectFilter) {
+        return;
+      }
+      const iso = getLogIsoDate(h);
+      const isP = h.status === 'Present';
+      const subObj = appState.subjects.find(s => s.id === h.subId);
+      const code = h.subCode || (subObj ? subObj.code : '');
+      const name = h.subName || (subObj ? subObj.name : 'Class');
+      addRecord(iso, isP, `${isP ? '✅' : '❌'} ${code ? code + ' • ' : ''}${name}`, isP ? 'status-safe' : 'status-danger');
+    });
+  }
+
+  if (historyFilter === 'all' || historyFilter === 'biometric') {
+    (appState.biometricLogs || []).forEach(b => {
+      if (b.type === 'OUT') return;
+      const iso = getLogIsoDate(b);
+      if (b.type === 'DAY_PRESENT' || b.type === 'IN') {
+        addRecord(iso, true, `👆 Biometric Present (${b.time || ''})`, 'status-safe');
+      } else if (b.type === 'DAY_ABSENT') {
+        addRecord(iso, false, `👆 Biometric Absent (${b.time || ''})`, 'status-danger');
+      }
+    });
+  }
+
+  const firstDay = new Date(histCalYear, histCalMonth, 1).getDay();
+  const daysInMonth = new Date(histCalYear, histCalMonth + 1, 0).getDate();
+  const todayIso = toLocalIsoDate(new Date());
+
+  let monthPresentDays = 0;
+  let monthAbsentDays = 0;
+  let html = '';
+
+  for (let i = 0; i < firstDay; i++) {
+    html += `<div class="att-cal-cell empty"></div>`;
+  }
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const iso = `${histCalYear}-${String(histCalMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    const rec = dayMap[iso];
+    let cls = 'att-cal-cell';
+    let subDot = '';
+
+    if (rec) {
+      if (rec.present > 0 && rec.absent > 0) {
+        cls += ' cal-mixed';
+        subDot = `${rec.present}P/${rec.absent}A`;
+        monthPresentDays += 1;
+      } else if (rec.present > 0) {
+        cls += ' cal-present';
+        subDot = 'P';
+        monthPresentDays += 1;
+      } else if (rec.absent > 0) {
+        cls += ' cal-absent';
+        subDot = 'A';
+        monthAbsentDays += 1;
+      }
+    }
+
+    if (iso === todayIso) cls += ' cal-today';
+    if (iso === histCalSelectedIso) cls += ' cal-selected';
+
+    html += `
+      <button type="button" class="${cls}" onclick="selectHistoryCalDate('${iso}')" title="${iso}">
+        <span>${d}</span>
+        ${subDot ? `<span class="att-cal-dot">${subDot}</span>` : ''}
+      </button>
+    `;
+  }
+
+  grid.innerHTML = html;
+  if (summaryEl) {
+    summaryEl.textContent = `${monthPresentDays} Present • ${monthAbsentDays} Absent`;
+  }
+
+  if (detailEl) {
+    if (!histCalSelectedIso) {
+      detailEl.style.display = 'none';
+      detailEl.innerHTML = '';
+    } else {
+      const rec = dayMap[histCalSelectedIso];
+      const parts = histCalSelectedIso.split('-').map(Number);
+      const niceDate = new Date(parts[0], parts[1] - 1, parts[2]).toLocaleDateString('en-IN', {
+        weekday: 'short', day: '2-digit', month: 'short', year: 'numeric'
+      });
+      detailEl.style.display = 'block';
+      if (!rec || rec.items.length === 0) {
+        detailEl.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <strong>📅 ${niceDate}</strong>
+            <button type="button" class="att-cal-btn" onclick="selectHistoryCalDate('')">✕</button>
+          </div>
+          <div style="color:var(--bento-ink-soft); margin-top:4px; font-weight:600;">No attendance marked on this date.</div>
+        `;
+      } else {
+        detailEl.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <strong>📅 ${niceDate} (${rec.present}P / ${rec.absent}A)</strong>
+            <button type="button" class="att-cal-btn" onclick="selectHistoryCalDate('')">✕</button>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:4px;">
+            ${rec.items.map(it => `<div style="font-weight:700; font-size:11.5px;">${it.text}</div>`).join('')}
+          </div>
+        `;
+      }
+    }
+  }
 }
 
 function renderFullHistory() {
   document.getElementById('filterAllBtn').classList.toggle('active', historyFilter === 'all');
   document.getElementById('filterClassBtn').classList.toggle('active', historyFilter === 'class');
   document.getElementById('filterBioBtn').classList.toggle('active', historyFilter === 'biometric');
+  syncHistorySubjectDropdown();
+  renderHistoryCalendar();
 
   const classLogs = (appState.history || []).map((h, index) => {
     const subObj = appState.subjects.find(s => s.id === h.subId);
@@ -7713,6 +8643,9 @@ function renderFullHistory() {
     const status = h.status || 'Marked';
     return {
       category: 'class',
+      subId: h.subId || '',
+      entryId: h.id || '',
+      rawIndex: index,
       title: code ? `${code} • ${title}` : title,
       subtitle: `${h.date || 'Logged Entry'} ${h.time ? '• ' + h.time : ''}`,
       badgeText: status === 'Present' ? '✅ Present' : (status === 'Absent' ? '❌ Absent' : '📌 ' + status),
@@ -7722,7 +8655,7 @@ function renderFullHistory() {
   });
 
   const bioLogs = (appState.biometricLogs || []).map((b, index) => {
-    let title = `Biometric Punch ${b.type}`;
+    let title = b.auto ? `Auto Biometric Punch ${b.type} (GPS)` : `Biometric Punch ${b.type}`;
     let badgeText = b.type === 'IN' ? '🟢 IN' : '🔵 OUT';
     let badgeCls = b.type === 'IN' ? 'status-safe' : 'status-warn';
     if (b.type === 'DAY_PRESENT') {
@@ -7736,6 +8669,8 @@ function renderFullHistory() {
     }
     return {
       category: 'biometric',
+      entryId: b.id || '',
+      rawIndex: index,
       title,
       subtitle: `${b.date} • ${b.time}`,
       badgeText,
@@ -7748,7 +8683,10 @@ function renderFullHistory() {
   if (historyFilter === 'all') {
     combined = [...classLogs, ...bioLogs].sort((a, b) => b.timestamp - a.timestamp);
   } else if (historyFilter === 'class') {
-    combined = [...classLogs].reverse();
+    combined = (historySubjectFilter === 'all'
+      ? [...classLogs]
+      : classLogs.filter(item => item.subId === historySubjectFilter)
+    ).reverse();
   } else {
     combined = [...bioLogs];
   }
@@ -7767,15 +8705,21 @@ function renderFullHistory() {
     return;
   }
 
-  wrap.innerHTML = combined.map((item, idx) => `
-    <div class="bio-log-row" style="animation-delay:${Math.min(idx * 0.03, 0.4)}s;">
-      <div class="hist-item-left">
-        <span class="hist-title">${item.title}</span>
-        <span class="hist-meta">${item.subtitle}</span>
+  wrap.innerHTML = combined.map((item, idx) => {
+    const safeId = String(item.entryId || '').replace(/'/g, "\'");
+    return `
+      <div class="bio-log-row" style="animation-delay:${Math.min(idx * 0.03, 0.4)}s; gap:8px;">
+        <div class="hist-item-left">
+          <span class="hist-title">${item.title}</span>
+          <span class="hist-meta">${item.subtitle}</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+          <span class="sub-advice ${item.badgeCls}" style="flex-shrink:0;">${item.badgeText}</span>
+          <button class="act-btn btn-undo" style="padding:6px 8px; font-size:12px;" onclick="deleteHistoryEntry('${item.category}', '${safeId}', ${item.rawIndex})" title="Delete this log entry">🗑️</button>
+        </div>
       </div>
-      <span class="sub-advice ${item.badgeCls}" style="flex-shrink:0;">${item.badgeText}</span>
-    </div>
-  `).join('');
+    `;
+  }).join('');
 }
 
 function openBackupModal() {
@@ -11414,24 +12358,42 @@ function isWebAuthnAvailable() {
   return !!(window.PublicKeyCredential && navigator.credentials && typeof navigator.credentials.create === 'function' && window.isSecureContext);
 }
 
+function getValidRpId() {
+  const h = (location && location.hostname) ? location.hostname.trim() : '';
+  if (!h || /^[0-9.]+$/.test(h) || h.includes(':')) return undefined;
+  return h;
+}
+
 async function registerProfileFingerprint() {
   const idx = profileStore.editingIndex;
   const prof = profileStore.profiles[idx] || createEmptyProfileSlot(idx);
   const dispName = getProfileDisplayName(prof, idx);
 
   if (!isWebAuthnAvailable()) {
-    showToast('⚠️ Fingerprint requires HTTPS (GitHub Pages / Chrome) on a biometric-enabled phone');
+    showToast('⚠️ Fingerprint केवल HTTPS (GitHub Pages / Chrome) पर काम करता है, local file या WebIntoApp WebView में नहीं');
     return;
   }
 
   try {
+    if (typeof PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable === 'function') {
+      const supported = await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable();
+      if (!supported) {
+        showToast('⚠️ इस ब्राउज़र/APK WebView में Fingerprint सेंसर उपलब्ध नहीं है। Chrome में GitHub लिंक खोलें।');
+        return;
+      }
+    }
+
     const challenge = new Uint8Array(32);
     crypto.getRandomValues(challenge);
-    const userId = new TextEncoder().encode(`beu_ee_profile_${idx + 1}`);
+    const userId = new TextEncoder().encode(`beu_ee_profile_${idx + 1}_${Date.now()}`);
+    const rpObj = { name: 'BEU 5th Sem EE Tracker' };
+    const rpId = getValidRpId();
+    if (rpId) rpObj.id = rpId;
+
     const cred = await navigator.credentials.create({
       publicKey: {
         challenge,
-        rp: { name: 'BEU 5th Sem EE Tracker' },
+        rp: rpObj,
         user: {
           id: userId,
           name: prof.email || `profile${idx + 1}@beu.local`,
@@ -11443,6 +12405,7 @@ async function registerProfileFingerprint() {
         ],
         authenticatorSelection: {
           authenticatorAttachment: 'platform',
+          residentKey: 'preferred',
           userVerification: 'required'
         },
         timeout: 60000,
@@ -11461,9 +12424,11 @@ async function registerProfileFingerprint() {
     }
   } catch (err) {
     if (err && err.name === 'NotAllowedError') {
-      showToast('Fingerprint registration cancelled');
+      showToast('Fingerprint cancelled — कृपया दोबारा प्रयास करें');
+    } else if (err && err.name === 'SecurityError') {
+      showToast('⚠️ SecurityError: कृपया GitHub Pages HTTPS लिंक को Chrome में खोलें');
     } else {
-      showToast('⚠️ Device fingerprint sensor unavailable in this browser/WebView');
+      showToast('⚠️ WebView/APK में Fingerprint ब्लॉक है — Chrome से "Add to Home Screen" यूज़ करें');
     }
   }
 }
@@ -11586,17 +12551,20 @@ async function submitUnlockFingerprint() {
   try {
     const challenge = new Uint8Array(32);
     crypto.getRandomValues(challenge);
+    const getOpts = {
+      challenge,
+      allowCredentials: [{
+        id: base64UrlToBuf(target.biometricCredId),
+        type: 'public-key'
+      }],
+      userVerification: 'required',
+      timeout: 60000
+    };
+    const rpId = getValidRpId();
+    if (rpId) getOpts.rpId = rpId;
+
     const assertion = await navigator.credentials.get({
-      publicKey: {
-        challenge,
-        allowCredentials: [{
-          id: base64UrlToBuf(target.biometricCredId),
-          type: 'public-key',
-          transports: ['internal']
-        }],
-        userVerification: 'required',
-        timeout: 60000
-      }
+      publicKey: getOpts
     });
 
     if (assertion) {
@@ -11748,6 +12716,7 @@ function deleteCurrentProfileSlot() {
 }
 
 function logoutStudentProfile() {
+  if (typeof stopCollegeGeoWatcher === 'function') stopCollegeGeoWatcher();
   if (profileStore.loggedIn) {
     saveAllActiveProfileData();
   }
@@ -11927,6 +12896,319 @@ document.addEventListener('click', () => {
   closeCcwDropdown();
 });
 
+
+// ============================================================================
+// AUTOMATIC COLLEGE ENTRY (PUNCH IN) & EXIT (PUNCH OUT) GEOFENCE ENGINE
+// ============================================================================
+let bioGeoWatchId = null;
+
+function ensureBioAutoGeo() {
+  if (!appState.biometricAutoGeo || typeof appState.biometricAutoGeo !== 'object') {
+    appState.biometricAutoGeo = {
+      enabled: false,
+      collegeLat: 26.3537,
+      collegeLng: 86.0717,
+      collegeName: 'GEC Madhubani',
+      radiusMeters: 150,
+      insideCollege: false,
+      lastDistance: null,
+      lastChecked: ''
+    };
+  }
+  return appState.biometricAutoGeo;
+}
+
+function haversineDistanceMeters(lat1, lon1, lat2, lon2) {
+  const R = 6371000;
+  const toRad = d => (d * Math.PI) / 180;
+  const dLat = toRad(lat2 - lat1);
+  const dLon = toRad(lon2 - lon1);
+  const a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+    Math.sin(dLon / 2) * Math.sin(dLon / 2);
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+function formatGeoDistance(meters) {
+  if (typeof meters !== 'number' || isNaN(meters)) return '--';
+  if (meters < 1000) return `${Math.round(meters)} m from college`;
+  return `${(meters / 1000).toFixed(2)} km from college`;
+}
+
+function getTodayPunchState() {
+  const todayStr = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+  const todayPunches = (appState.biometricLogs || []).filter(l => l.date === todayStr && (l.type === 'IN' || l.type === 'OUT'));
+  const latest = todayPunches.length > 0 ? todayPunches[0] : null;
+  const hasInToday = todayPunches.some(l => l.type === 'IN');
+  return { todayStr, latest, hasInToday };
+}
+
+function processGeofencePosition(position, isManualCheck = false) {
+  if (!position || !position.coords) return;
+  const geo = ensureBioAutoGeo();
+  const lat = position.coords.latitude;
+  const lng = position.coords.longitude;
+  const dist = haversineDistanceMeters(lat, lng, geo.collegeLat, geo.collegeLng);
+  const nowTime = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+
+  geo.lastDistance = Math.round(dist);
+  geo.lastChecked = nowTime;
+
+  const radius = Number(geo.radiusMeters) || 150;
+  const exitThreshold = radius + 30; // 30m hysteresis buffer prevents gate jitter
+  const { latest, hasInToday } = getTodayPunchState();
+
+  if (geo.enabled) {
+    if (dist <= radius) {
+      const wasInside = !!geo.insideCollege;
+      geo.insideCollege = true;
+      // Auto Punch IN when entering college (if not already punched IN as latest action today)
+      if (!hasInToday || (!wasInside && latest && latest.type === 'OUT')) {
+        saveState();
+        logBiometric('IN', 'AUTO');
+        return;
+      }
+    } else if (dist > exitThreshold) {
+      const wasInside = !!geo.insideCollege;
+      geo.insideCollege = false;
+      // Auto Punch OUT when exiting college (only if currently punched IN today)
+      if ((wasInside || hasInToday) && latest && latest.type === 'IN') {
+        saveState();
+        logBiometric('OUT', 'AUTO');
+        return;
+      }
+    }
+  } else {
+    geo.insideCollege = dist <= radius;
+  }
+
+  saveState();
+  renderAutoGeoUI();
+  if (isManualCheck) {
+    showToast(dist <= radius
+      ? `📍 Inside College (${Math.round(dist)} m)`
+      : `📡 Outside College (${formatGeoDistance(dist)})`);
+  }
+}
+
+function stopCollegeGeoWatcher() {
+  if (bioGeoWatchId !== null && navigator.geolocation) {
+    try { navigator.geolocation.clearWatch(bioGeoWatchId); } catch {}
+  }
+  bioGeoWatchId = null;
+}
+
+function startCollegeGeoWatcher() {
+  stopCollegeGeoWatcher();
+  const geo = ensureBioAutoGeo();
+  if (!geo.enabled) return;
+  if (typeof profileStore !== 'undefined' && !profileStore.loggedIn) return;
+  if (!navigator.geolocation) {
+    showToast('⚠️ GPS not supported on this device');
+    return;
+  }
+  try {
+    bioGeoWatchId = navigator.geolocation.watchPosition(
+      pos => processGeofencePosition(pos, false),
+      err => {
+        const badge = document.getElementById('bioGeoStatusBadge');
+        if (badge) {
+          badge.className = 'sub-advice status-warn';
+          badge.textContent = err && err.code === 1 ? '⚠️ Allow Location Permission' : '⚠️ Waiting for GPS signal';
+        }
+      },
+      { enableHighAccuracy: true, maximumAge: 15000, timeout: 20000 }
+    );
+  } catch {}
+}
+
+function toggleAutoGeoPunch(enabled) {
+  triggerHaptic(10);
+  const geo = ensureBioAutoGeo();
+  geo.enabled = !!enabled;
+  saveState();
+  if (geo.enabled) {
+    startCollegeGeoWatcher();
+    checkCollegeGeofenceNow(false);
+    showToast('📍 Auto College Punch IN/OUT Enabled');
+  } else {
+    stopCollegeGeoWatcher();
+    showToast('⏸️ Auto College Punch Paused');
+  }
+  renderAutoGeoUI();
+}
+
+function isGeoBlockedByLocalFile() {
+  const proto = (window.location && window.location.protocol) ? window.location.protocol : '';
+  return !window.isSecureContext || proto === 'content:' || proto === 'file:';
+}
+
+function getGeoErrorText(err) {
+  if (isGeoBlockedByLocalFile()) {
+    return '🔒 Android blocks GPS on local content:// files. Open via HTTPS (GitHub/Netlify) or APK.';
+  }
+  if (!err) return '⚠️ Could not get GPS. Turn on phone Location & allow permission.';
+  if (err.code === 1) return '⚠️ Location permission denied. Allow Location in browser/app settings.';
+  if (err.code === 2) return '⚠️ GPS signal unavailable. Turn on phone Location (GPS) & try again.';
+  if (err.code === 3) return '⚠️ GPS timed out. Move near a window or turn on High Accuracy.';
+  return '⚠️ Could not get GPS. Turn on phone Location & allow permission.';
+}
+
+function requestPositionWithFallback(onSuccess, onError, maxAgeMs = 5000) {
+  if (isGeoBlockedByLocalFile()) {
+    if (onError) onError({ code: 0, localBlocked: true });
+    return;
+  }
+  if (!navigator.geolocation) {
+    if (onError) onError({ code: 2 });
+    return;
+  }
+  navigator.geolocation.getCurrentPosition(
+    onSuccess,
+    err => {
+      // If high-accuracy GPS fails/times out indoors, retry with Network/Wi-Fi location
+      if (err && err.code !== 1) {
+        navigator.geolocation.getCurrentPosition(
+          onSuccess,
+          err2 => { if (onError) onError(err2 || err); },
+          { enableHighAccuracy: false, timeout: 12000, maximumAge: 60000 }
+        );
+      } else {
+        if (onError) onError(err);
+      }
+    },
+    { enableHighAccuracy: true, timeout: 10000, maximumAge: maxAgeMs }
+  );
+}
+
+function editCollegeCoordsManual() {
+  triggerHaptic(10);
+  const geo = ensureBioAutoGeo();
+  const current = `${geo.collegeLat}, ${geo.collegeLng}`;
+  const input = prompt('Enter College Latitude, Longitude (copy from Google Maps):', current);
+  if (input === null) return;
+  const parts = input.split(/[,\s]+/).map(s => Number(s.trim())).filter(n => !isNaN(n));
+  if (parts.length < 2 || Math.abs(parts[0]) > 90 || Math.abs(parts[1]) > 180) {
+    showToast('⚠️ Enter valid coordinates like: 26.3537, 86.0717');
+    return;
+  }
+  geo.collegeLat = Number(parts[0].toFixed(6));
+  geo.collegeLng = Number(parts[1].toFixed(6));
+  saveState();
+  renderAutoGeoUI();
+  showToast(`✅ College GPS updated (${geo.collegeLat}, ${geo.collegeLng})`);
+}
+
+function setCurrentLocationAsCollege() {
+  triggerHaptic(12);
+  if (isGeoBlockedByLocalFile()) {
+    renderAutoGeoUI();
+    showToast('🔒 Open via HTTPS (GitHub/Netlify) or APK for GPS, or tap ✏️ Lat/Lng');
+    return;
+  }
+  if (!navigator.geolocation) {
+    showToast('⚠️ GPS not available on this device');
+    return;
+  }
+  showToast('📡 Detecting your college GPS location...');
+  requestPositionWithFallback(
+    pos => {
+      const geo = ensureBioAutoGeo();
+      geo.collegeLat = Number(pos.coords.latitude.toFixed(6));
+      geo.collegeLng = Number(pos.coords.longitude.toFixed(6));
+      geo.lastDistance = 0;
+      geo.insideCollege = true;
+      geo.lastChecked = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+      saveState();
+      renderAutoGeoUI();
+      showToast(`✅ College GPS saved (${geo.collegeLat}, ${geo.collegeLng})`);
+    },
+    err => {
+      showToast(getGeoErrorText(err));
+    },
+    0
+  );
+}
+
+function updateAutoGeoRadius(val) {
+  const geo = ensureBioAutoGeo();
+  geo.radiusMeters = Math.max(50, Number(val) || 150);
+  saveState();
+  renderAutoGeoUI();
+  showToast(`📏 College geofence radius set to ${geo.radiusMeters}m`);
+}
+
+function checkCollegeGeofenceNow(isSilent = false) {
+  if (isGeoBlockedByLocalFile()) {
+    renderAutoGeoUI();
+    if (!isSilent) showToast('🔒 Open via HTTPS (GitHub/Netlify) or APK to use GPS');
+    return;
+  }
+  if (!navigator.geolocation) {
+    if (!isSilent) showToast('⚠️ GPS not available on this device');
+    return;
+  }
+  if (!isSilent) triggerHaptic(8);
+  requestPositionWithFallback(
+    pos => processGeofencePosition(pos, !isSilent),
+    err => {
+      if (!isSilent) showToast(getGeoErrorText(err));
+    },
+    5000
+  );
+}
+
+function renderAutoGeoUI() {
+  const geo = ensureBioAutoGeo();
+  const toggleEl = document.getElementById('bioAutoGeoToggle');
+  const badgeEl = document.getElementById('bioGeoStatusBadge');
+  const distEl = document.getElementById('bioGeoDistText');
+  const coordSub = document.getElementById('bioGeoCoordSub');
+  const radSel = document.getElementById('bioGeoRadiusSel');
+  const localBlocked = isGeoBlockedByLocalFile();
+
+  if (toggleEl) toggleEl.checked = !!geo.enabled;
+  if (radSel) radSel.value = String(geo.radiusMeters || 150);
+  if (coordSub) {
+    coordSub.textContent = `${geo.collegeName || 'GEC Madhubani'} (${Number(geo.collegeLat).toFixed(4)}, ${Number(geo.collegeLng).toFixed(4)})`;
+  }
+  if (distEl) {
+    if (localBlocked) {
+      distEl.textContent = 'Open via GitHub/Netlify HTTPS or APK for GPS';
+    } else {
+      distEl.textContent = geo.lastDistance !== null
+        ? `${formatGeoDistance(geo.lastDistance)}${geo.lastChecked ? ' • ' + geo.lastChecked : ''}`
+        : 'Tap Check Now or Set College Here';
+    }
+  }
+  if (badgeEl) {
+    if (localBlocked) {
+      badgeEl.className = 'sub-advice status-warn';
+      badgeEl.textContent = '🔒 GPS Needs HTTPS / APK';
+    } else if (!geo.enabled) {
+      badgeEl.className = 'sub-advice status-neutral';
+      badgeEl.textContent = '⏸️ Auto-Punch Off';
+    } else if (geo.insideCollege) {
+      badgeEl.className = 'sub-advice status-safe';
+      badgeEl.textContent = '🟢 Inside College • Auto IN Active';
+    } else {
+      badgeEl.className = 'sub-advice status-warn';
+      badgeEl.textContent = '⚪ Outside College • Ready for Entry';
+    }
+  }
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') {
+    const geo = ensureBioAutoGeo();
+    if (geo.enabled && (typeof profileStore === 'undefined' || profileStore.loggedIn)) {
+      startCollegeGeoWatcher();
+      checkCollegeGeofenceNow(true);
+    }
+  }
+});
+
 function renderAll() {
   renderSubjects();
   renderTimetable();
@@ -11940,6 +13222,7 @@ function renderAll() {
 
 if (profileStore.loggedIn) {
   loadProfileWorkspaceData(profileStore.activeIndex);
+  if (ensureBioAutoGeo().enabled) startCollegeGeoWatcher();
 } else {
   applyTheme();
   renderStudentProfileUI();
